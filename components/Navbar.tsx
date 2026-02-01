@@ -1,0 +1,38 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import ThemeToggle from './ThemeToggle';
+import SocialLinks from './SocialLinks';
+
+export default function Navbar() {
+    return (
+        <nav className="fixed top-0 w-full z-50 bg-white/70 dark:bg-black/60 backdrop-blur-lg border-b border-gray-200 dark:border-white/5 transition-colors">
+            <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <Link href="/" className="flex items-center space-x-3">
+                    <Image
+                        src="/logo.png"
+                        alt="Vouchap Logo"
+                        width={64}
+                        height={64}
+                        className="w-16 h-16 object-contain"
+                        priority
+                    />
+                    <span className="text-2xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+                        Vouchap
+                    </span>
+                </Link>
+
+                <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300">
+                    <Link href="#features" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Features</Link>
+                    <Link href="#audience" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Who it's for</Link>
+                    <Link href="#roadmap" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Integration</Link>
+                </div>
+
+                <div className="flex items-center space-x-6">
+                    <SocialLinks className="hidden sm:flex" iconClassName="w-7 h-7" />
+                    <div className="w-px h-6 bg-gray-200 dark:bg-white/10 hidden sm:block" />
+                    <ThemeToggle />
+                </div>
+            </div>
+        </nav>
+    );
+}

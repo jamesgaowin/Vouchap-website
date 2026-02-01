@@ -1,0 +1,26 @@
+# Vercel Ignore
+node_modules
+.next
+.git
+*.log
+*.txt
+
+# Caches
+.cache
+.local_cache
+.npm-cache
+.npm-local
+.npm-local-2
+.npm-local-cache
+.npx-local-cache
+.yarn-cache
+npm-cache
+yarn-cache
+
+# Test/Preview folders
+preview_root
+node_modules_test
+test_fs.js
+
+# Environment files
+.env*.local

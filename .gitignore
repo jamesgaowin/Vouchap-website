@@ -1,0 +1,38 @@
+# 写入一个干净、标准的 .gitignore
+cat > .gitignore <<EOF
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+npm-cache/
+.npm-cache/
+.npm-local/
+.npm-local-2/
+.npx-local-cache/
+.yarn-cache/
+yarn-cache/
+
+# testing
+coverage/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+*.log
+*.txt
+
+# env files
+.env
+.env*.local
+
+# vercel
+.vercel/
+deploy_clean/
+EOF
