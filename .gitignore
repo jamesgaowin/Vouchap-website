@@ -1,5 +1,3 @@
-# 写入一个干净、标准的 .gitignore
-cat > .gitignore <<EOF
 # dependencies
 node_modules/
 .pnp
@@ -26,7 +24,6 @@ build/
 .DS_Store
 *.pem
 *.log
-*.txt
 
 # env files
 .env
@@ -35,4 +32,3 @@ build/
 # vercel
 .vercel/
 deploy_clean/
-EOF
