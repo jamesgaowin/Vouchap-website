@@ -24,7 +24,7 @@ export default function TargetAudience() {
 
             <div className="max-w-7xl mx-auto px-6">
                 <div className="mb-16">
-                    <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm">Who is Vouchap for?</span>
+                    <span className="text-[#7C3AED] font-bold tracking-wider uppercase text-sm">Who is <span className="font-poppins font-bold">Vouchap</span> for?</span>
                     <h2 className="text-4xl lg:text-5xl font-bold font-heading mt-2 text-gray-900 dark:text-white text-balance">Built for the Ambitious</h2>
                 </div>
 

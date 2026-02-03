@@ -16,7 +16,7 @@ export default function Navbar() {
                         className="w-16 h-16 object-contain"
                         priority
                     />
-                    <span className="text-2xl font-bold font-heading tracking-tight text-gray-900 dark:text-white">
+                    <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
                         Vouchap
                     </span>
                 </Link>

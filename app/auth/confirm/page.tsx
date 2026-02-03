@@ -145,7 +145,7 @@ function ConfirmContent() {
                             <Image src="/logo.png" alt="Vouchap" width={64} height={64} className="w-12 h-12 object-contain" />
                         </div>
                     </div>
-                    <span className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Vouchap</span>
+                    <span className="text-xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">Vouchap</span>
                 </div>
 
                 <h1 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-purple-600 to-gray-900 dark:from-white dark:via-purple-400 dark:to-white mb-2">

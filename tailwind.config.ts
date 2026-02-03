@@ -17,6 +17,7 @@ const config: Config = {
             fontFamily: {
                 heading: ['var(--font-outfit)'],
                 sans: ['var(--font-inter)'],
+                poppins: ['var(--font-poppins)'],
             },
         },
     },

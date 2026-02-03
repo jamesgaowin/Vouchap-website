@@ -25,9 +25,9 @@ export default function Hero() {
               <span className="text-sm font-medium text-gray-300">New: Multi-Currency Support</span>
             </div>
 
-            <h1 className="text-4xl lg:text-6xl font-bold font-heading leading-tight mb-6 text-gray-900 dark:text-white text-balance">
-              Snap Vouchers, <br />
-              <span className="text-gradient">Master Accounting.</span>
+            <h1 className="text-3xl lg:text-5xl font-black font-poppins leading-tight mb-6 text-gray-900 dark:text-white pb-1 pr-4">
+              <span className="block whitespace-nowrap">Snap Vouchers,</span>
+              <span className="block whitespace-nowrap text-gradient py-1">Master Accounting.</span>
             </h1>
 
             <p className="text-xl text-gray-400 mb-8 max-w-lg leading-relaxed">
@@ -61,7 +61,7 @@ export default function Hero() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative h-[600px] w-full flex items-center justify-center"
+            className="relative h-[300px] sm:h-[450px] lg:h-[600px] w-full flex items-center justify-center scale-[0.45] sm:scale-75 lg:scale-100 origin-center -mt-16 sm:mt-0"
           >
             {/* Center Home Screen - Dominant */}
             <div className="absolute z-20 w-[280px] rounded-[32px] overflow-hidden border-4 border-gray-800 shadow-2xl shadow-purple-500/20 transform hover:scale-105 transition-transform duration-500">
@@ -70,7 +70,7 @@ export default function Hero() {
                 alt="Vouchap Home"
                 width={280}
                 height={600}
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-cover -translate-y-[30px]"
                 priority
               />
             </div>
@@ -87,7 +87,7 @@ export default function Hero() {
                 alt="Vouchap Lists"
                 width={260}
                 height={560}
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-cover -translate-y-[30px]"
               />
             </motion.div>
 
@@ -103,7 +103,7 @@ export default function Hero() {
                 alt="Vouchap Chat"
                 width={260}
                 height={560}
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-cover -translate-y-[30px]"
               />
             </motion.div>
           </motion.div>

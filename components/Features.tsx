@@ -28,7 +28,7 @@ export default function Features() {
         <section id="features" className="py-24 bg-gray-50/50 dark:bg-black/50">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl lg:text-5xl font-bold font-heading mb-4 text-gray-900 dark:text-white">Why Vouchap?</h2>
+                    <h2 className="text-3xl lg:text-5xl font-bold font-heading mb-4 text-gray-900 dark:text-white">Why <span className="font-poppins font-bold">Vouchap</span>?</h2>
                     <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-balance">
                         Experience the future of bookkeeping with features designed to save you hours every month.
                     </p>
