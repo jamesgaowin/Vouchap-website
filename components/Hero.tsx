@@ -64,46 +64,53 @@ export default function Hero() {
             className="relative h-[300px] sm:h-[450px] lg:h-[600px] w-full flex items-center justify-center scale-[0.45] sm:scale-75 lg:scale-100 origin-center -mt-16 sm:mt-0"
           >
             {/* Center Home Screen - Dominant */}
-            <div className="absolute z-20 w-[280px] rounded-[32px] overflow-hidden border-4 border-gray-800 shadow-2xl shadow-purple-500/20 transform hover:scale-105 transition-transform duration-500">
+            <motion.div
+              style={{ zIndex: 20 }}
+              whileHover={{ scale: 1.05, zIndex: 50 }}
+              transition={{ duration: 0.5 }}
+              className="absolute w-[280px] rounded-[32px] overflow-hidden border-4 border-gray-800 shadow-2xl shadow-purple-500/20"
+            >
               <Image
                 src="/app-home.jpg"
                 alt="Vouchap Home"
                 width={280}
                 height={600}
-                className="w-full h-auto object-cover -translate-y-[30px]"
+                className="w-full h-auto object-cover -mt-[30px]"
                 priority
               />
-            </div>
+            </motion.div>
 
             {/* Left Screen - List - Tilted */}
             <motion.div
-              initial={{ x: 0, rotate: 0 }}
+              initial={{ x: 0, rotate: 0, zIndex: 10 }}
               animate={{ x: -160, rotate: -12, y: 40 }}
+              whileHover={{ scale: 1.05, zIndex: 50, opacity: 1 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="absolute z-10 w-[260px] rounded-[32px] overflow-hidden border-4 border-gray-800/80 shadow-xl opacity-80"
+              className="absolute w-[260px] rounded-[32px] overflow-hidden border-4 border-gray-800/80 shadow-xl opacity-80"
             >
               <Image
                 src="/app-list.jpg"
                 alt="Vouchap Lists"
                 width={260}
                 height={560}
-                className="w-full h-auto object-cover -translate-y-[30px]"
+                className="w-full h-auto object-cover -mt-[30px]"
               />
             </motion.div>
 
             {/* Right Screen - Chat/Details - Tilted */}
             <motion.div
-              initial={{ x: 0, rotate: 0 }}
+              initial={{ x: 0, rotate: 0, zIndex: 10 }}
               animate={{ x: 160, rotate: 12, y: 40 }}
+              whileHover={{ scale: 1.05, zIndex: 50, opacity: 1 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="absolute z-10 w-[260px] rounded-[32px] overflow-hidden border-4 border-gray-800/80 shadow-xl opacity-80"
+              className="absolute w-[260px] rounded-[32px] overflow-hidden border-4 border-gray-800/80 shadow-xl opacity-80"
             >
               <Image
                 src="/app-chat.jpg"
                 alt="Vouchap Chat"
                 width={260}
                 height={560}
-                className="w-full h-auto object-cover -translate-y-[30px]"
+                className="w-full h-auto object-cover -mt-[30px]"
               />
             </motion.div>
           </motion.div>
