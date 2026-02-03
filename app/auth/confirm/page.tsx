@@ -140,9 +140,9 @@ function ConfirmContent() {
 
                 {/* Logo & App Name */}
                 <div className="flex flex-col items-center justify-center mb-8">
-                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-blue-600 p-0.5 shadow-lg mb-4">
+                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-600 to-blue-600 p-0.5 shadow-lg mb-4">
                         <div className="w-full h-full bg-white dark:bg-gray-900 rounded-[14px] flex items-center justify-center overflow-hidden">
-                            <Image src="/logo.png" alt="Vouchap" width={64} height={64} className="w-12 h-12 object-contain" />
+                            <Image src="/logo.png" alt="Vouchap" width={80} height={80} className="w-full h-full object-cover" />
                         </div>
                     </div>
                     <span className="text-xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">Vouchap</span>

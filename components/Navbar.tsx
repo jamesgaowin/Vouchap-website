@@ -13,7 +13,7 @@ export default function Navbar() {
                         alt="Vouchap Logo"
                         width={64}
                         height={64}
-                        className="w-16 h-16 object-contain"
+                        className="w-12 h-12 object-contain"
                         priority
                     />
                     <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
