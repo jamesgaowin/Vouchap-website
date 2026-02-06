@@ -26,8 +26,8 @@ export default function Hero() {
             </div>
 
             <h1 className="text-3xl lg:text-5xl font-black font-poppins leading-tight mb-6 text-gray-900 dark:text-white pb-1 pr-4">
-              <span className="block whitespace-nowrap">Snap Vouchers,</span>
-              <span className="block whitespace-nowrap text-gradient py-1">Master Accounting.</span>
+              <span className="block whitespace-nowrap">Voucher Snapping,</span>
+              <span className="block whitespace-nowrap text-gradient py-1">Balance Clarity.</span>
             </h1>
 
             <p className="text-xl text-gray-400 mb-8 max-w-lg leading-relaxed">
