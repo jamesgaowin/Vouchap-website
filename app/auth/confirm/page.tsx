@@ -3,7 +3,13 @@
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
-import { Copy, Check, Smartphone } from "lucide-react";
+import { Copy, Check, ExternalLink } from "lucide-react";
+
+// Web 应用 auth 确认页地址，用于桌面端直接跳转完成确认（密码重置/邮箱确认等）
+const WEB_APP_AUTH_CONFIRM =
+    typeof process !== "undefined" && process.env.NEXT_PUBLIC_WEB_APP_URL
+        ? `${process.env.NEXT_PUBLIC_WEB_APP_URL.replace(/\/$/, "")}/auth/confirm`
+        : "https://platform.vouchap.com/auth/confirm";
 
 function ConfirmContent() {
     const searchParams = useSearchParams();
@@ -78,6 +84,12 @@ function ConfirmContent() {
         navigator.clipboard.writeText(currentUrl);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
+    };
+
+    // 跳转到 Web 应用直接完成确认（密码重置、邮箱确认等）
+    const openInWebApp = () => {
+        const hash = typeof window !== "undefined" ? window.location.hash : "";
+        window.location.href = `${WEB_APP_AUTH_CONFIRM}${hash}`;
     };
 
     const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}`;
@@ -160,35 +172,46 @@ function ConfirmContent() {
                     <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed text-left inline-block">
                         {params.type === 'recovery' ? (
                             <>
-                                Password reset required in app.<br />
-                                Scan the QR code to proceed.
+                                Complete password reset in your browser, or scan the QR code to open the app.
                             </>
                         ) : params.type === 'signup' ? (
                             <>
-                                Email verification required in app.<br />
-                                Scan the QR code to proceed.
+                                Confirm your email in your browser, or scan the QR code to open the app.
                             </>
                         ) : params.type === 'invite' ? (
                             <>
-                                Pending invitation found in app.<br />
+                                Pending invitation in app.<br />
                                 Scan the QR code to proceed.
                             </>
                         ) : params.type === 'email_change' ? (
                             <>
-                                Confirm new email address in app.<br />
-                                Scan the QR code to finalize.
+                                Confirm new email in your browser, or scan the QR code to open the app.
                             </>
                         ) : (
                             <>
-                                Action required in mobile app.<br />
-                                Scan the QR code to continue.
+                                Complete this step in your browser, or scan the QR code to open the app.
                             </>
                         )}
                     </p>
                 </div>
 
+                {/* 直接跳转 Web 应用完成确认（主操作） */}
+                <button
+                    onClick={openInWebApp}
+                    className="w-full flex items-center justify-center gap-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-3.5 rounded-xl transition-all active:scale-[0.98] font-medium text-sm shadow-lg shadow-purple-500/30 mb-6"
+                >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Complete in Web</span>
+                </button>
+
+                <div className="flex items-center gap-4 mb-6">
+                    <div className="h-[1px] flex-1 bg-gray-200 dark:bg-gray-800"></div>
+                    <span className="text-xs text-gray-400 font-medium uppercase tracking-wider">or</span>
+                    <div className="h-[1px] flex-1 bg-gray-200 dark:bg-gray-800"></div>
+                </div>
+
                 {/* QR Code Container */}
-                <div className="relative group mx-auto w-fit mb-8">
+                <div className="relative group mx-auto w-fit mb-6">
                     <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
                     <div className="relative bg-white p-4 rounded-xl shadow-inner border border-gray-100">
                         {currentUrl ? (
@@ -203,16 +226,10 @@ function ConfirmContent() {
                             <div className="w-[180px] h-[180px] bg-gray-100 animate-pulse rounded-lg" />
                         )}
                     </div>
-                    <p className="text-xs text-gray-400 mt-3 font-medium">Scan with your camera</p>
+                    <p className="text-xs text-gray-400 mt-3 font-medium">Scan with your camera (app)</p>
                 </div>
 
-                <div className="flex items-center gap-4 mb-8">
-                    <div className="h-[1px] flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                    <span className="text-xs text-gray-400 font-medium uppercase tracking-wider">or</span>
-                    <div className="h-[1px] flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-
-                {/* Copy Link */}
+                {/* Copy Link（备用） */}
                 <button
                     onClick={copyToClipboard}
                     className="w-full flex items-center justify-center gap-2 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 py-3 rounded-xl transition-all active:scale-[0.98] border border-gray-200 dark:border-gray-700 group mb-8"
