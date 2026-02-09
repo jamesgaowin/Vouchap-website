@@ -31,6 +31,12 @@ export default function Navbar() {
                     <SocialLinks className="hidden sm:flex" iconClassName="w-7 h-7" />
                     <div className="w-px h-6 bg-gray-200 dark:bg-white/10 hidden sm:block" />
                     <ThemeToggle />
+                    <Link 
+                        href="https://platform.vouchap.com" 
+                        className="px-5 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all transform hover:scale-105"
+                    >
+                        Login
+                    </Link>
                 </div>
             </div>
         </nav>
