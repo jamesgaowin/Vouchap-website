@@ -127,7 +127,7 @@ function ConfirmContent() {
 
                     {redirectFailed && (
                         <div className="pt-8 space-y-4 animate-fade-in">
-                            <p className="text-sm text-gray-500">Don't have the app yet?</p>
+                            <p className="text-sm text-gray-500">Don&apos;t have the app yet?</p>
                             <div className="flex flex-col gap-3">
                                 <a href="#" className="bg-black text-white px-6 py-2.5 rounded-xl flex items-center justify-center gap-2 hover:opacity-80 transition-opacity">
                                     {/* Apple Icon */}
@@ -139,6 +139,17 @@ function ConfirmContent() {
                                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.3,13.1L21.7,12.3C22.1,12.1 22.1,11.9 21.7,11.7L20.3,10.9L17.65,13.55L20.3,13.1M16.81,8.88L14.54,11.15L6.05,2.66L16.81,8.88Z" /></svg>
                                     <span className="font-medium">Google Play</span>
                                 </a>
+                            </div>
+                            <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+                                <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Or complete in this browser</p>
+                                <button
+                                    type="button"
+                                    onClick={() => { window.location.href = getPlatformConfirmUrl(); }}
+                                    className="w-full flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 py-2.5 rounded-xl transition-all font-medium text-sm"
+                                >
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                    {params.type === "recovery" ? "Set password in browser" : "Continue in browser"}
+                                </button>
                             </div>
                         </div>
                     )}
@@ -211,13 +222,13 @@ function ConfirmContent() {
                     <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
                 </div>
 
-                {/* Go to Platform */}
+                {/* Go to Platform / Set password in browser */}
                 <button
                     onClick={openInWebApp}
                     className="w-full flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 py-2.5 rounded-xl transition-all active:scale-[0.98] font-medium text-sm border border-gray-200 dark:border-gray-600"
                 >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Go to Platform</span>
+                    <span>{params.type === "recovery" ? "Set password in browser" : "Go to Platform"}</span>
                 </button>
                 <button
                     onClick={copyToClipboard}
