@@ -81,16 +81,23 @@ function ConfirmContent() {
         }
     }, [searchParams]);
 
+    // Build platform URL with current page's query + hash (token may be in either)
+    const getPlatformConfirmUrl = () => {
+        if (typeof window === "undefined") return WEB_APP_AUTH_CONFIRM;
+        const search = window.location.search || "";
+        const hash = window.location.hash || "";
+        return `${WEB_APP_AUTH_CONFIRM}${search}${hash}`;
+    };
+
     const copyToClipboard = () => {
-        navigator.clipboard.writeText(currentUrl);
+        const urlToCopy = getPlatformConfirmUrl();
+        navigator.clipboard.writeText(urlToCopy);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
 
-    // 跳转到 Web 应用直接完成确认（密码重置、邮箱确认等）
     const openInWebApp = () => {
-        const hash = typeof window !== "undefined" ? window.location.hash : "";
-        window.location.href = `${WEB_APP_AUTH_CONFIRM}${hash}`;
+        window.location.href = getPlatformConfirmUrl();
     };
 
     const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(currentUrl)}`;
@@ -151,7 +158,7 @@ function ConfirmContent() {
 
             <div className="relative z-10 w-full max-w-sm bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border border-white/20 dark:border-gray-800 rounded-2xl shadow-2xl p-5 text-center animate-fade-in-up">
 
-                {/* Logo + 标题：紧凑，首选移动端 */}
+                {/* Logo + title: compact, mobile-first */}
                 <div className="flex items-center justify-center gap-2 mb-2">
                     <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-blue-600 p-0.5 shadow flex-shrink-0">
                         <div className="w-full h-full bg-white dark:bg-gray-900 rounded-[10px] flex items-center justify-center overflow-hidden">
@@ -161,27 +168,27 @@ function ConfirmContent() {
                     <span className="text-lg font-bold font-poppins tracking-tight text-gray-900 dark:text-white">Vouchap</span>
                 </div>
                 <h1 className="text-base font-semibold text-gray-700 dark:text-gray-200 mb-3">
-                    {params.type === 'recovery' ? '重置密码' :
-                        params.type === 'signup' ? '确认邮箱' :
-                            params.type === 'invite' ? '接受邀请' :
-                                params.type === 'email_change' ? '确认更换邮箱' :
-                                    '请完成验证'}
+                    {params.type === 'recovery' ? 'Reset Password' :
+                        params.type === 'signup' ? 'Confirm Email' :
+                            params.type === 'invite' ? 'Accept Invitation' :
+                                params.type === 'email_change' ? 'Confirm Email Change' :
+                                    'Complete Verification'}
                 </h1>
 
-                {/* 首选：扫码打开 App */}
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">扫码用 App 打开</p>
+                {/* Primary: Scan to open in App */}
+                <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Scan to open in App</p>
                 <div className="flex justify-center mb-3">
                     <div className="relative bg-white dark:bg-gray-800 p-2 rounded-xl border border-gray-100 dark:border-gray-700">
                         {currentUrl ? (
-                            <img src={qrCodeUrl} alt="扫码打开" width={140} height={140} className="rounded-lg" />
+                            <img src={qrCodeUrl} alt="Scan to open" width={140} height={140} className="rounded-lg" />
                         ) : (
                             <div className="w-[140px] h-[140px] bg-gray-100 dark:bg-gray-700 animate-pulse rounded-lg" />
                         )}
                     </div>
                 </div>
 
-                {/* 下载 App */}
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">尚未安装？下载 App</p>
+                {/* Download App */}
+                <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Don&apos;t have the app? Download</p>
                 <div className="flex justify-center gap-2 mb-4">
                     <a href="#" className="opacity-90 hover:opacity-100 transition-all">
                         <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
@@ -197,27 +204,27 @@ function ConfirmContent() {
                     </a>
                 </div>
 
-                {/* 分隔：或 */}
+                {/* Divider: or */}
                 <div className="flex items-center gap-2 mb-3">
                     <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
-                    <span className="text-xs text-gray-400">或</span>
+                    <span className="text-xs text-gray-400">or</span>
                     <div className="h-px flex-1 bg-gray-200 dark:bg-gray-700" />
                 </div>
 
-                {/* 下移：去平台处理 */}
+                {/* Go to Platform */}
                 <button
                     onClick={openInWebApp}
                     className="w-full flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 py-2.5 rounded-xl transition-all active:scale-[0.98] font-medium text-sm border border-gray-200 dark:border-gray-600"
                 >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>去平台处理</span>
+                    <span>Go to Platform</span>
                 </button>
                 <button
                     onClick={copyToClipboard}
                     className="w-full flex items-center justify-center gap-2 mt-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 py-2 text-xs transition-colors"
                 >
                     {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copied ? "已复制链接" : "复制链接"}</span>
+                    <span>{copied ? "Link Copied" : "Copy Link"}</span>
                 </button>
             </div>
         </div>
