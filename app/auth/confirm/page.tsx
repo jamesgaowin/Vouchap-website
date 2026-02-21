@@ -63,6 +63,20 @@ function ConfirmContent() {
         }
     }, [mounted]);
 
+    // 移动端：自动尝试打开 Vouchap 应用（vouchap:// 深链），已安装则跳转进 App（必须在条件 return 之前声明，遵守 Hooks 规则）
+    useEffect(() => {
+        if (!mounted || !isMobile || typeof window === "undefined") return;
+        const t = setTimeout(() => {
+            const search = window.location.search || "";
+            const hash = (window.location.hash || "").substring(1);
+            const sp = new URLSearchParams(search);
+            if (hash) new URLSearchParams(hash).forEach((v, k) => sp.set(k, v));
+            const link = sp.toString() ? `${DEEP_LINK_SCHEME}?${sp.toString()}` : DEEP_LINK_SCHEME;
+            window.location.href = link;
+        }, 600);
+        return () => clearTimeout(t);
+    }, [mounted, isMobile]);
+
     // Continue in browser：跳转到 Cloudflare 部署的 Web 端应用确认页（NEXT_PUBLIC_WEB_APP_URL）
     const getPlatformConfirmUrl = () => {
         if (typeof window === "undefined") return WEB_APP_AUTH_CONFIRM;
@@ -91,20 +105,6 @@ function ConfirmContent() {
             </div>
         );
     }
-
-    // 移动端：自动尝试打开 Vouchap 应用（vouchap:// 深链），已安装则跳转进 App
-    useEffect(() => {
-        if (!mounted || !isMobile || typeof window === "undefined") return;
-        const t = setTimeout(() => {
-            const search = window.location.search || "";
-            const hash = (window.location.hash || "").substring(1);
-            const sp = new URLSearchParams(search);
-            if (hash) new URLSearchParams(hash).forEach((v, k) => sp.set(k, v));
-            const link = sp.toString() ? `${DEEP_LINK_SCHEME}?${sp.toString()}` : DEEP_LINK_SCHEME;
-            window.location.href = link;
-        }, 600);
-        return () => clearTimeout(t);
-    }, [mounted, isMobile]);
 
     const pageTitle = params.type === "recovery" ? "Reset Password" :
         params.type === "signup" ? "Confirm Email" :
