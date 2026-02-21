@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
@@ -18,14 +18,16 @@ function ConfirmContent() {
     const [currentUrl, setCurrentUrl] = useState("");
     const [deepLinkUrl, setDeepLinkUrl] = useState("");
     const [mounted, setMounted] = useState(false);
+    const initDone = useRef(false);
 
     useEffect(() => {
         setMounted(true);
     }, []);
 
-    // 仅依赖 mounted，避免 searchParams 引用变化导致无限重渲染（React #310）
+    // 仅执行一次：解析 URL 并设置 state，用 ref 防止重复执行导致 React #310 无限重渲染
     useEffect(() => {
-        if (!mounted || typeof window === "undefined") return;
+        if (!mounted || typeof window === "undefined" || initDone.current) return;
+        initDone.current = true;
         const search = window.location.search || "";
         const hash = (window.location.hash || "").substring(1);
         const newParams: Record<string, string> = {};
