@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
@@ -14,7 +13,6 @@ const WEB_APP_AUTH_CONFIRM = `${WEB_APP_BASE}/auth/confirm`;
 const DEEP_LINK_SCHEME = "vouchap://auth/confirm";
 
 function ConfirmContent() {
-    const searchParams = useSearchParams();
     const [params, setParams] = useState<Record<string, string>>({});
     const [isMobile, setIsMobile] = useState(false);
     const [currentUrl, setCurrentUrl] = useState("");
@@ -25,32 +23,27 @@ function ConfirmContent() {
         setMounted(true);
     }, []);
 
+    // 仅依赖 mounted，避免 searchParams 引用变化导致无限重渲染（React #310）
     useEffect(() => {
         if (!mounted || typeof window === "undefined") return;
+        const search = window.location.search || "";
+        const hash = (window.location.hash || "").substring(1);
         const newParams: Record<string, string> = {};
-        searchParams.forEach((value, key) => {
-            newParams[key] = value;
+        if (search) new URLSearchParams(search).forEach((value, key) => { newParams[key] = value; });
+        if (hash) hash.split("&").forEach((pair) => {
+            const eq = pair.indexOf("=");
+            if (eq > 0) newParams[pair.slice(0, eq)] = decodeURIComponent(pair.slice(eq + 1));
         });
-        const hash = window.location.hash.substring(1);
-        if (hash) {
-            hash.split("&").forEach((pair) => {
-                const [key, value] = pair.split("=");
-                if (key && value) newParams[key] = decodeURIComponent(value);
-            });
-        }
         setCurrentUrl(window.location.href);
         setParams(newParams);
 
-        // 构建 vouchap:// 深链，供移动端自动跳转、Open App 按钮、二维码使用（扫码打开应用）
-        const search = window.location.search || "";
-        const hashQs = hash || "";
         const sp = new URLSearchParams(search);
-        if (hashQs) new URLSearchParams(hashQs).forEach((v, k) => sp.set(k, v));
+        if (hash) new URLSearchParams(hash).forEach((v, k) => sp.set(k, v));
         setDeepLinkUrl(sp.toString() ? `${DEEP_LINK_SCHEME}?${sp.toString()}` : DEEP_LINK_SCHEME);
 
         const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
         setIsMobile(/android|ipad|iphone|ipod/i.test(userAgent));
-    }, [mounted, searchParams]);
+    }, [mounted]);
 
     // 密码重置（recovery）：自动跳转到 Web App 的确认页，直接进入设置新密码流程
     useEffect(() => {
