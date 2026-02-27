@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 
@@ -18,7 +18,7 @@ const APP_DEEP_LINK_SCHEME = "vouchap://invite";
 const APP_STORE_URL = "https://apps.apple.com/app/vouchap";
 const PLAY_STORE_URL = "https://play.google.com/"; // TODO: replace with real Play Store URL
 
-export default function ClientJoinPage() {
+function ClientJoinContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
   const firmNameParam =
@@ -171,6 +171,21 @@ export default function ClientJoinPage() {
         </p>
       </footer>
     </div>
+  );
+}
+
+export default function ClientJoinPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-slate-50">
+          <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+          <p className="mt-4 text-sm text-slate-500">Loading...</p>
+        </div>
+      }
+    >
+      <ClientJoinContent />
+    </Suspense>
   );
 }
 
