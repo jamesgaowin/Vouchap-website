@@ -50,27 +50,15 @@ function ClientJoinContent() {
     setIsMobile(/android|iphone|ipad|ipod/i.test(ua));
   }, []);
 
-  const handleAction = (type: "app" | "web") => {
-    const safeToken = token.trim();
+  const deepLinkUrl =
+    token.trim().length > 0
+      ? `${APP_DEEP_LINK_SCHEME}?token=${encodeURIComponent(token.trim())}`
+      : APP_DEEP_LINK_SCHEME;
 
-    if (type === "app") {
-      const deepLink =
-        safeToken.length > 0
-          ? `${APP_DEEP_LINK_SCHEME}?token=${encodeURIComponent(safeToken)}`
-          : APP_DEEP_LINK_SCHEME;
-      window.location.href = deepLink;
-
-      // Fallback：若未安装 App，大约 2 秒后跳转到应用商店
-      setTimeout(() => {
-        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
-        window.location.href = isIOS ? APP_STORE_URL : PLAY_STORE_URL;
-      }, 2000);
-    } else {
-      const base = PLATFORM_BASE.replace(/\/$/, "");
-      const query = safeToken.length > 0 ? `?token=${encodeURIComponent(safeToken)}` : "";
-      const url = `${base}${WEB_CLIENT_SETUP_PATH}${query}`;
-      window.location.href = url;
-    }
+  const openInWebApp = () => {
+    const base = PLATFORM_BASE.replace(/\/$/, "");
+    const query = token.trim().length > 0 ? `?token=${encodeURIComponent(token.trim())}` : "";
+    window.location.href = `${base}${WEB_CLIENT_SETUP_PATH}${query}`;
   };
 
   return (
@@ -91,11 +79,11 @@ function ClientJoinContent() {
           <h1 className="text-xl font-bold text-slate-900 leading-tight">
             {firmName}{" "}
             <span className="block text-base font-semibold text-slate-700 mt-1">
-              invites you to join your Secure Tax Portal
+              invites you to join the Secure Portal
             </span>
           </h1>
           <p className="mt-3 text-sm text-slate-500 leading-relaxed">
-            Your all-in-one space to safely organize receipts, track tax filings, and stay connected
+            All-in-one to safely organize expenses, income, and track tax filings, and stay connected
             with your tax professional.
           </p>
         </div>
