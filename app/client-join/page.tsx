@@ -10,13 +10,25 @@ const PLATFORM_BASE =
     : "https://platform.vouchap.com"
   ).replace(/\/$/, "");
 
+// Web 端：Client 邀请流程的实际入口路径，可通过环境变量覆盖
 const WEB_CLIENT_SETUP_PATH =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_WEB_CLIENT_SETUP_PATH) ||
   "/auth/setup";
 
-const APP_DEEP_LINK_SCHEME = "vouchap://invite";
-const APP_STORE_URL = "https://apps.apple.com/app/vouchap";
-const PLAY_STORE_URL = "https://play.google.com/"; // TODO: replace with real Play Store URL
+// App 端：深链完整 scheme（如 vouchap://invite）。若环境变量只填 vouchap，则自动补全为 vouchap://invite
+const _rawScheme =
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_CLIENT_DEEP_LINK_SCHEME) || "";
+const APP_DEEP_LINK_SCHEME =
+  _rawScheme && _rawScheme.includes("://") ? _rawScheme : "vouchap://invite";
+
+// App Store / Google Play 实际上线地址，推荐在 Vercel / 环境变量中配置
+const APP_STORE_URL =
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
+  "https://apps.apple.com/app/vouchap";
+
+const PLAY_STORE_URL =
+  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
+  "https://play.google.com/store/apps"; // 请在环境变量中配置为具体应用地址
 
 function ClientJoinContent() {
   const searchParams = useSearchParams();
