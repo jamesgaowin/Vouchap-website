@@ -128,14 +128,17 @@ function ClientJoinContent() {
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="text-lg font-bold text-slate-900 leading-tight">
-            {firmName}{" "}
-            <span className="block text-sm font-semibold text-slate-700 mt-0.5">
-              invites you to join the Secure Portal
+          {/* Firm 名称凸显：下划线贴近文本，两端加长 */}
+          <p className="mt-2 text-center">
+            <span className="text-lg font-bold text-[#6C5CE7] tracking-wide border-b-2 border-[#6C5CE7] pb-0 px-8 inline-block">
+              {firmName}
             </span>
-          </h1>
+          </p>
+          <p className="mt-2 text-sm font-semibold text-slate-700">
+            invites you to join the Secure Portal
+          </p>
           <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-          Securely track tax filings and collaborate with your professional.
+            Securely track tax filings and collaborate with your professional.
           </p>
         </div>
 
