@@ -21,14 +21,14 @@ const _rawScheme =
 const APP_DEEP_LINK_SCHEME =
   _rawScheme && _rawScheme.includes("://") ? _rawScheme : "vouchap://invite";
 
-// App Store / Google Play 实际上线地址，推荐在 Vercel / 环境变量中配置
+// App Store / Google Play：构建时从 NEXT_PUBLIC_* 内联。本地测试请在 .env.local 中配置并重启 dev server (npm run dev)
 const APP_STORE_URL =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
   "https://apps.apple.com/app/vouchap";
 
 const PLAY_STORE_URL =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
-  "https://play.google.com/store/apps"; // 请在环境变量中配置为具体应用地址
+  "https://play.google.com/store/apps";
 
 function ClientJoinContent() {
   const searchParams = useSearchParams();
@@ -40,9 +40,15 @@ function ClientJoinContent() {
     "";
   const firmLogo = searchParams.get("logo") || "/logo.png";
 
+  // 邀请链接一定来自 firm，无参数时用通用称呼确保标题始终打出 firm 名称
   const firmName = firmNameParam.trim() || "Your tax firm";
 
   const [isMobile, setIsMobile] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (typeof navigator === "undefined") return;
@@ -55,51 +61,141 @@ function ClientJoinContent() {
       ? `${APP_DEEP_LINK_SCHEME}?token=${encodeURIComponent(token.trim())}`
       : APP_DEEP_LINK_SCHEME;
 
+  // 移动端：稍停留后自动尝试打开 App（已安装则跳转进 App），与 auth/confirm 一致
+  useEffect(() => {
+    if (!mounted || !isMobile || typeof window === "undefined") return;
+    const t = setTimeout(() => {
+      window.location.href = deepLinkUrl;
+    }, 600);
+    return () => clearTimeout(t);
+  }, [mounted, isMobile, deepLinkUrl]);
+
   const openInWebApp = () => {
     const base = PLATFORM_BASE.replace(/\/$/, "");
     const query = token.trim().length > 0 ? `?token=${encodeURIComponent(token.trim())}` : "";
     window.location.href = `${base}${WEB_CLIENT_SETUP_PATH}${query}`;
   };
 
-  const handleAction = (target: "app" | "web") => {
-    if (target === "app") {
-      window.location.href = deepLinkUrl;
-    } else {
-      openInWebApp();
-    }
-  };
+  // 二维码：编码深链，扫码在手机端打开 App（与 auth/confirm 一致）
+  const qrCodeUrl = deepLinkUrl
+    ? `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(deepLinkUrl)}`
+    : "";
+
+  const storeButtonClass = "inline-flex h-8 w-[7.25rem] bg-black text-white px-3 rounded-lg items-center justify-center gap-1.5 text-xs font-medium";
+  const appStoreButton = (
+    <a
+      href={APP_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="opacity-90 hover:opacity-100 transition-all block"
+    >
+      <span className={storeButtonClass}>
+        {/* Apple logo (App Store) */}
+        <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+        </svg>
+        App Store
+      </span>
+    </a>
+  );
+  const playStoreButton = (
+    <a
+      href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="opacity-90 hover:opacity-100 transition-all block"
+    >
+      <span className={storeButtonClass}>
+        {/* Google Play logo */}
+        <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z" />
+        </svg>
+        Google Play
+      </span>
+    </a>
+  );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-8">
-      {/* Card */}
+    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-6">
       <div className="bg-white max-w-md w-full rounded-2xl shadow-xl overflow-hidden border border-slate-100">
-        {/* Firm branding + headline */}
-        <div className="p-8 text-center bg-gradient-to-b from-slate-50 to-white">
-          <div className="w-20 h-20 rounded-2xl mx-auto mb-4 shadow-sm overflow-hidden bg-slate-100 flex items-center justify-center">
+        <div className="p-6 text-center bg-gradient-to-b from-slate-50 to-white">
+          <div className="w-16 h-16 rounded-xl mx-auto mb-3 shadow-sm overflow-hidden bg-slate-100 flex items-center justify-center">
             <Image
               src={firmLogo}
               alt={firmName}
-              width={80}
-              height={80}
+              width={64}
+              height={64}
               className="w-full h-full object-cover"
             />
           </div>
-          <h1 className="text-xl font-bold text-slate-900 leading-tight">
+          <h1 className="text-lg font-bold text-slate-900 leading-tight">
             {firmName}{" "}
-            <span className="block text-base font-semibold text-slate-700 mt-1">
+            <span className="block text-sm font-semibold text-slate-700 mt-0.5">
               invites you to join the Secure Portal
             </span>
           </h1>
-          <p className="mt-3 text-sm text-slate-500 leading-relaxed">
+          <p className="mt-2 text-xs text-slate-500 leading-relaxed">
             All-in-one to safely organize expenses, income, and track tax filings, and stay connected
             with your tax professional.
           </p>
         </div>
 
-        {/* Value props + actions */}
-        <div className="px-8 pb-8 pt-4 space-y-6">
-          {/* Client-centric benefits */}
-          <div className="space-y-4">
+        <div className="px-6 pb-6 pt-1 space-y-4">
+          <div className="flex flex-col gap-2">
+            {!isMobile && (
+              <button
+                type="button"
+                onClick={openInWebApp}
+                className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm mb-3"
+              >
+                Continue in web Platform
+              </button>
+            )}
+            {isMobile ? (
+              <>
+                <p className="text-xs text-slate-500 mb-0.5">Tap below to open in the Vouchap app.</p>
+                <a
+                  href={deepLinkUrl}
+                  className="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all"
+                >
+                  Open App
+                </a>
+                <div className="flex gap-2 mt-2">
+                  {appStoreButton}
+                  {playStoreButton}
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="text-xs text-slate-500 mb-1.5">Prefer mobile? Scan to open in App</p>
+                <div className="flex justify-center">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-white p-1.5 rounded-xl border border-slate-100 flex-shrink-0">
+                      {deepLinkUrl ? (
+                        <img
+                          src={qrCodeUrl}
+                          alt="Scan to open in app"
+                          width={140}
+                          height={140}
+                          className="rounded-lg"
+                        />
+                      ) : (
+                        <div className="w-[140px] h-[140px] bg-slate-100 animate-pulse rounded-lg" />
+                      )}
+                    </div>
+                    <div className="flex flex-col gap-2 flex-shrink-0">
+                      {appStoreButton}
+                      {playStoreButton}
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          <hr className="border-slate-100" />
+
+          <div className="space-y-3">
             <FeatureItem
               icon="🔒"
               kicker="Secure storage"
@@ -125,57 +221,16 @@ function ClientJoinContent() {
               desc="Access your historical returns and receipts anytime, anywhere for future reference and reuse."
             />
           </div>
-
-          <hr className="border-slate-100" />
-
-          {/* Actions */}
-          <div className="flex flex-col gap-3">
-            {isMobile ? (
-              <>
-                <button
-                  onClick={() => handleAction("app")}
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg shadow-indigo-100 text-sm"
-                >
-                  Set up my secure space
-                </button>
-                <button
-                  onClick={() => handleAction("web")}
-                  className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm"
-                >
-                  Continue in browser
-                </button>
-                <p className="text-xs text-center text-slate-400">
-                  Use the app for the fastest document upload experience.
-                </p>
-              </>
-            ) : (
-              <>
-                <button
-                  onClick={() => handleAction("web")}
-                  className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3.5 rounded-xl transition-all shadow-lg shadow-slate-200 text-sm"
-                >
-                  Continue to my web portal
-                </button>
-                <button
-                  onClick={() => handleAction("app")}
-                  className="w-full border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold py-3 rounded-xl transition-all text-sm"
-                >
-                  Prefer mobile? Open in app
-                </button>
-              </>
-            )}
-          </div>
         </div>
       </div>
 
-      {/* Trust footer */}
-      <footer className="mt-6 text-center space-y-2">
-        <div className="flex items-center justify-center gap-2 text-slate-500 text-xs">
+      <footer className="mt-4 text-center space-y-1">
+        <div className="flex items-center justify-center gap-2 text-slate-500 text-[11px]">
           <span>🔒 SSL Encrypted &amp; SOC2 Compliant Storage</span>
         </div>
-        <p className="text-[11px] text-slate-400 max-w-xs leading-relaxed mx-auto">
-          This secure link was generated by {firmName} for official tax collaboration with you, powered
-          by Vouchap.
+        <p className="text-[10px] text-slate-400 max-w-xs leading-relaxed mx-auto">
+          This secure link was generated by {firmName} for official tax collaboration with you,
+          powered by Vouchap.
         </p>
       </footer>
     </div>
@@ -206,16 +261,16 @@ type FeatureItemProps = {
 
 function FeatureItem({ icon, kicker, title, desc }: FeatureItemProps) {
   return (
-    <div className="flex gap-4 items-start">
-      <div className="text-2xl bg-slate-50 w-12 h-12 flex items-center justify-center rounded-lg">
+    <div className="flex gap-3 items-start">
+      <div className="text-xl bg-slate-50 w-10 h-10 flex items-center justify-center rounded-lg flex-shrink-0">
         <span>{icon}</span>
       </div>
-      <div className="flex-1 text-left">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-indigo-500">
+      <div className="flex-1 min-w-0 text-left">
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-indigo-500">
           {kicker}
         </p>
-        <h3 className="text-sm font-bold text-slate-800 mt-0.5">{title}</h3>
-        <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{desc}</p>
+        <h3 className="text-xs font-bold text-slate-800 mt-0.5">{title}</h3>
+        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{desc}</p>
       </div>
     </div>
   );
