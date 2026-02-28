@@ -135,8 +135,7 @@ function ClientJoinContent() {
             </span>
           </h1>
           <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-            All-in-one to safely organize expenses, income, and track tax filings, and stay connected
-            with your tax professional.
+          Securely track tax filings and collaborate with your professional.
           </p>
         </div>
 
@@ -152,19 +151,18 @@ function ClientJoinContent() {
               </button>
             )}
             {isMobile ? (
-              <>
-                <p className="text-xs text-slate-500 mb-0.5">Tap below to open in the Vouchap app.</p>
+              <div className="flex flex-col gap-1.5">
                 <a
                   href={deepLinkUrl}
                   className="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all"
                 >
                   Open App
                 </a>
-                <div className="flex gap-2 mt-2">
+                <div className="flex justify-center gap-2 mt-1">
                   {appStoreButton}
                   {playStoreButton}
                 </div>
-              </>
+              </div>
             ) : (
               <>
                 <p className="text-xs text-slate-500 mb-1.5">Prefer mobile? Scan to open in App</p>
