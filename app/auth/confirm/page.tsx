@@ -73,7 +73,7 @@ function ConfirmContent() {
             if (hash) new URLSearchParams(hash).forEach((v, k) => sp.set(k, v));
             const link = sp.toString() ? `${DEEP_LINK_SCHEME}?${sp.toString()}` : DEEP_LINK_SCHEME;
             window.location.href = link;
-        }, 600);
+        }, 2000);
         return () => clearTimeout(t);
     }, [mounted, isMobile]);
 

@@ -66,7 +66,7 @@ function ClientJoinContent() {
     if (!mounted || !isMobile || typeof window === "undefined") return;
     const t = setTimeout(() => {
       window.location.href = deepLinkUrl;
-    }, 600);
+    }, 2000);
     return () => clearTimeout(t);
   }, [mounted, isMobile, deepLinkUrl]);
 
