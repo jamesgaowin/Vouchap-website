@@ -252,43 +252,29 @@ function ConfirmContent() {
                 </button>
             </div>
 
-            {/* Web 端：点击下载按钮时浮出应用市场链接二维码，扫码设备直达商店 */}
+            {/* 浮层：不影响排版，点击其他区域收起，无关闭按钮 */}
             {storeQrModal && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4"
                     onClick={() => setStoreQrModal(null)}
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Store link QR code"
+                    role="presentation"
                 >
                     <div
-                        className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-6 flex flex-col items-center max-w-xs w-full border border-gray-100 dark:border-gray-800"
+                        className="p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 shadow-lg flex flex-col items-center"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-2">
+                        <p className="text-xs font-medium text-gray-700 dark:text-gray-200 mb-2">
                             {storeQrModal === "appstore"
-                                ? "Scan to open App Store"
-                                : "Scan to open Google Play"}
+                                ? "Scan and go to App Store"
+                                : "Scan and go to Google Play"}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 text-center">
-                            Use your phone camera to scan and go to the store.
-                        </p>
-                        <div className="bg-white dark:bg-gray-900 p-2 rounded-xl border border-gray-200 dark:border-gray-700 mb-4">
-                            <img
-                                src={storeQrModal === "appstore" ? appStoreQrUrl : playStoreQrUrl}
-                                alt={storeQrModal === "appstore" ? "App Store link" : "Google Play link"}
-                                width={200}
-                                height={200}
-                                className="rounded-lg"
-                            />
-                        </div>
-                        <button
-                            type="button"
-                            onClick={() => setStoreQrModal(null)}
-                            className="w-full py-2.5 rounded-xl text-sm font-medium bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors"
-                        >
-                            Close
-                        </button>
+                        <img
+                            src={storeQrModal === "appstore" ? appStoreQrUrl : playStoreQrUrl}
+                            alt={storeQrModal === "appstore" ? "App Store" : "Google Play"}
+                            width={140}
+                            height={140}
+                            className="rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900"
+                        />
                     </div>
                 </div>
             )}
