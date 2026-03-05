@@ -12,12 +12,22 @@ const WEB_APP_BASE =
 const WEB_APP_AUTH_CONFIRM = `${WEB_APP_BASE}/auth/confirm`;
 const DEEP_LINK_SCHEME = "vouchap://auth/confirm";
 
+// App Store / Google Play：与 client-join 保持一致，供下载按钮和二维码复用
+const APP_STORE_URL =
+    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
+    "https://apps.apple.com/app/vouchap";
+
+const PLAY_STORE_URL =
+    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
+    "https://play.google.com/store/apps";
+
 function ConfirmContent() {
     const [params, setParams] = useState<Record<string, string>>({});
     const [isMobile, setIsMobile] = useState(false);
     const [currentUrl, setCurrentUrl] = useState("");
     const [deepLinkUrl, setDeepLinkUrl] = useState("");
     const [mounted, setMounted] = useState(false);
+    const [storeQrModal, setStoreQrModal] = useState<"appstore" | "playstore" | null>(null);
     const initDone = useRef(false);
     const fallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -101,6 +111,10 @@ function ConfirmContent() {
         ? `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(deepLinkUrl)}`
         : "";
 
+    // Web 端：应用市场链接的二维码，点击下载按钮时浮层展示，扫码设备直达商店
+    const appStoreQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(APP_STORE_URL)}`;
+    const playStoreQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(PLAY_STORE_URL)}`;
+
     // 未挂载（SSR 或首屏）：显示加载态，避免黑屏或报错
     if (!mounted) {
         return (
@@ -167,21 +181,58 @@ function ConfirmContent() {
                     </>
                 )}
 
-                {/* 下载 App：统一 */}
+                {/* 下载 App：统一；移动端直接跳商店，Web 端点击弹出商店链接二维码 */}
                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Don&apos;t have the app? Download</p>
                 <div className="flex justify-center gap-2 mb-4">
-                    <a href="#" className="opacity-90 hover:opacity-100 transition-all">
-                        <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.74 1.18 0 2.45-1.02 3.65-1.02.52 0 2 .09 3.1 1.09-1.55 1.15-1.89 3.55-.4 5.92-.76 1.89-1.85 3.8-3.43 6.24zm-2.81-16c.48-1.58 3.51-2.9 3.01.27-.67 2.65-4.27 2.51-3.01-.27z" /></svg>
-                            App Store
-                        </div>
-                    </a>
-                    <a href="#" className="opacity-90 hover:opacity-100 transition-all">
-                        <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
-                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.3,13.1L21.7,12.3C22.1,12.1 22.1,11.9 21.7,11.7L20.3,10.9L17.65,13.55L20.3,13.1M16.81,8.88L14.54,11.15L6.05,2.66L16.81,8.88Z" /></svg>
-                            Google Play
-                        </div>
-                    </a>
+                    {isMobile ? (
+                        <>
+                            <a
+                                href={APP_STORE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="opacity-90 hover:opacity-100 transition-all"
+                            >
+                                <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
+                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.74 1.18 0 2.45-1.02 3.65-1.02.52 0 2 .09 3.1 1.09-1.55 1.15-1.89 3.55-.4 5.92-.76 1.89-1.85 3.8-3.43 6.24zm-2.81-16c.48-1.58 3.51-2.9 3.01.27-.67 2.65-4.27 2.51-3.01-.27z" /></svg>
+                                    App Store
+                                </div>
+                            </a>
+                            <a
+                                href={PLAY_STORE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="opacity-90 hover:opacity-100 transition-all"
+                            >
+                                <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
+                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.3,13.1L21.7,12.3C22.1,12.1 22.1,11.9 21.7,11.7L20.3,10.9L17.65,13.55L20.3,13.1M16.81,8.88L14.54,11.15L6.05,2.66L16.81,8.88Z" /></svg>
+                                    Google Play
+                                </div>
+                            </a>
+                        </>
+                    ) : (
+                        <>
+                            <button
+                                type="button"
+                                onClick={() => setStoreQrModal("appstore")}
+                                className="opacity-90 hover:opacity-100 transition-all"
+                            >
+                                <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
+                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.74 1.18 0 2.45-1.02 3.65-1.02.52 0 2 .09 3.1 1.09-1.55 1.15-1.89 3.55-.4 5.92-.76 1.89-1.85 3.8-3.43 6.24zm-2.81-16c.48-1.58 3.51-2.9 3.01.27-.67 2.65-4.27 2.51-3.01-.27z" /></svg>
+                                    App Store
+                                </div>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setStoreQrModal("playstore")}
+                                className="opacity-90 hover:opacity-100 transition-all"
+                            >
+                                <div className="h-8 bg-black dark:bg-white text-white dark:text-black px-3 rounded-lg flex items-center gap-1.5 text-xs font-medium">
+                                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.3,13.1L21.7,12.3C22.1,12.1 22.1,11.9 21.7,11.7L20.3,10.9L17.65,13.55L20.3,13.1M16.81,8.88L14.54,11.15L6.05,2.66L16.81,8.88Z" /></svg>
+                                    Google Play
+                                </div>
+                            </button>
+                        </>
+                    )}
                 </div>
 
                 {/* 分隔线 or：统一 */}
@@ -200,6 +251,47 @@ function ConfirmContent() {
                     <span>Continue in browser</span>
                 </button>
             </div>
+
+            {/* Web 端：点击下载按钮时浮出应用市场链接二维码，扫码设备直达商店 */}
+            {storeQrModal && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+                    onClick={() => setStoreQrModal(null)}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Store link QR code"
+                >
+                    <div
+                        className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-6 flex flex-col items-center max-w-xs w-full border border-gray-100 dark:border-gray-800"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <p className="text-sm font-semibold text-gray-800 dark:text-gray-100 mb-2">
+                            {storeQrModal === "appstore"
+                                ? "Scan to open App Store"
+                                : "Scan to open Google Play"}
+                        </p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 text-center">
+                            Use your phone camera to scan and go to the store.
+                        </p>
+                        <div className="bg-white dark:bg-gray-900 p-2 rounded-xl border border-gray-200 dark:border-gray-700 mb-4">
+                            <img
+                                src={storeQrModal === "appstore" ? appStoreQrUrl : playStoreQrUrl}
+                                alt={storeQrModal === "appstore" ? "App Store link" : "Google Play link"}
+                                width={200}
+                                height={200}
+                                className="rounded-lg"
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setStoreQrModal(null)}
+                            className="w-full py-2.5 rounded-xl text-sm font-medium bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 transition-colors"
+                        >
+                            Close
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
