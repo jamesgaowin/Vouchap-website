@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { createClient } from "@supabase/supabase-js";
 
 const PLATFORM_BASE =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_WEB_APP_URL
@@ -21,6 +22,12 @@ const _rawScheme =
 const APP_DEEP_LINK_SCHEME =
   _rawScheme && _rawScheme.includes("://") ? _rawScheme : "vouchap://invite";
 
+// Supabase：用于在落地页实时校验邀请是否仍然有效（is_active、未过期、未达人数上限）
+const SUPABASE_URL =
+  typeof process !== "undefined" ? process.env.NEXT_PUBLIC_SUPABASE_URL : undefined;
+const SUPABASE_ANON_KEY =
+  typeof process !== "undefined" ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY : undefined;
+
 // App Store / Google Play：构建时从 NEXT_PUBLIC_* 内联。本地测试请在 .env.local 中配置并重启 dev server (npm run dev)
 const APP_STORE_URL =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
@@ -29,6 +36,8 @@ const APP_STORE_URL =
 const PLAY_STORE_URL =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
   "https://play.google.com/store/apps";
+
+type InviteStatus = "unknown" | "valid" | "invalid";
 
 function ClientJoinContent() {
   const searchParams = useSearchParams();
@@ -45,6 +54,7 @@ function ClientJoinContent() {
 
   const [isMobile, setIsMobile] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [inviteStatus, setInviteStatus] = useState<InviteStatus>("unknown");
 
   useEffect(() => {
     setMounted(true);
@@ -55,6 +65,52 @@ function ClientJoinContent() {
     const ua = navigator.userAgent || (navigator as any).vendor || (window as any).opera;
     setIsMobile(/android|iphone|ipad|ipod/i.test(ua));
   }, []);
+
+  // 校验邀请是否仍然有效：通过 Supabase RPC firm_get_client_invite_info，
+  // 与 App 端 auth/setup 使用的逻辑保持一致
+  useEffect(() => {
+    const trimmed = token.trim();
+
+    // 无 token 视为失效邀请
+    if (!trimmed) {
+      setInviteStatus("invalid");
+      return;
+    }
+
+    // 若未配置 Supabase 环境变量，则不做远程校验，回退为「始终视为有效」
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      setInviteStatus("valid");
+      return;
+    }
+
+    let cancelled = false;
+    const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    (async () => {
+      try {
+        const { data, error } = await client.rpc("firm_get_client_invite_info", {
+          p_token: trimmed,
+        });
+
+        if (cancelled) return;
+
+        const rows = Array.isArray(data) ? data : data ? [data] : [];
+        if (error || rows.length === 0) {
+          setInviteStatus("invalid");
+        } else {
+          setInviteStatus("valid");
+        }
+      } catch {
+        if (!cancelled) {
+          setInviteStatus("invalid");
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
 
   const deepLinkUrl =
     token.trim().length > 0
@@ -144,23 +200,48 @@ function ClientJoinContent() {
 
         <div className="px-6 pb-6 pt-1 space-y-4">
           <div className="flex flex-col gap-2">
-            {!isMobile && (
-              <button
-                type="button"
-                onClick={openInWebApp}
-                className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm mb-3"
-              >
-                Continue in web Platform
-              </button>
+            {inviteStatus === "invalid" ? (
+              <p className="text-xs text-red-500 text-center mb-1.5">
+                This invite link has expired or is no longer valid. 请联系税务服务方重新发送邀请。
+              </p>
+            ) : (
+              !isMobile && (
+                <button
+                  type="button"
+                  onClick={openInWebApp}
+                  className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm mb-3"
+                >
+                  Continue in web Platform
+                </button>
+              )
             )}
             {isMobile ? (
-              <div className="flex flex-col gap-1.5">
-                <a
-                  href={deepLinkUrl}
-                  className="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all"
-                >
-                  Open App
-                </a>
+              inviteStatus === "invalid" ? (
+                <div className="flex flex-col gap-1.5">
+                  <div className="text-xs text-slate-500 text-center">
+                    You can still download the Vouchap app below.
+                  </div>
+                  <div className="flex justify-center gap-2 mt-1">
+                    {appStoreButton}
+                    {playStoreButton}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={deepLinkUrl}
+                    className="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all"
+                  >
+                    Open App
+                  </a>
+                  <div className="flex justify-center gap-2 mt-1">
+                    {appStoreButton}
+                    {playStoreButton}
+                  </div>
+                </div>
+              )
+            ) : inviteStatus === "invalid" ? (
+              <div className="flex flex-col items-center gap-2">
                 <div className="flex justify-center gap-2 mt-1">
                   {appStoreButton}
                   {playStoreButton}
