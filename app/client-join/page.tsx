@@ -118,14 +118,7 @@ function ClientJoinContent() {
       ? `${APP_DEEP_LINK_SCHEME}?token=${encodeURIComponent(token.trim())}`
       : APP_DEEP_LINK_SCHEME;
 
-  // 移动端：稍停留后自动尝试打开 App（已安装则跳转进 App），与 auth/confirm 一致
-  useEffect(() => {
-    if (!mounted || !isMobile || typeof window === "undefined") return;
-    const t = setTimeout(() => {
-      window.location.href = deepLinkUrl;
-    }, 2000);
-    return () => clearTimeout(t);
-  }, [mounted, isMobile, deepLinkUrl]);
+  // No auto-redirect: user taps "Open App" or "Continue in web Platform" to proceed.
 
   const openInWebApp = () => {
     const base = PLATFORM_BASE.replace(/\/$/, "");

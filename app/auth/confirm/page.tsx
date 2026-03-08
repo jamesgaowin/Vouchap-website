@@ -29,7 +29,6 @@ function ConfirmContent() {
     const [mounted, setMounted] = useState(false);
     const [storeQrModal, setStoreQrModal] = useState<"appstore" | "playstore" | null>(null);
     const initDone = useRef(false);
-    const fallbackRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         setMounted(true);
@@ -58,41 +57,7 @@ function ConfirmContent() {
         setIsMobile(/android|ipad|iphone|ipod/i.test(userAgent));
     }, [mounted]);
 
-    // 密码重置（recovery）：仅 PC 端自动跳转 Web App 确认页（2 秒）；移动端优先走「打开 App」逻辑
-    useEffect(() => {
-        if (!mounted || isMobile || typeof window === "undefined") return;
-        const hash = window.location.hash;
-        const search = window.location.search;
-        const typeMatch = hash ? hash.match(/[?&]type=([^&]+)/) : null;
-        const type = typeMatch ? decodeURIComponent(typeMatch[1]) : new URLSearchParams(search).get("type");
-        if (type === "recovery" && (hash.includes("access_token") || search.includes("token_hash"))) {
-            const redirect = `${WEB_APP_AUTH_CONFIRM}${search}${hash}`;
-            const t = setTimeout(() => {
-                window.location.href = redirect;
-            }, 2000);
-            return () => clearTimeout(t);
-        }
-    }, [mounted, isMobile]);
-
-    // 移动端：2 秒后优先尝试打开 App（深链），未安装时约 2 秒后回退到 Web
-    useEffect(() => {
-        if (!mounted || !isMobile || typeof window === "undefined") return;
-        const t1 = setTimeout(() => {
-            const search = window.location.search || "";
-            const hash = (window.location.hash || "").substring(1);
-            const sp = new URLSearchParams(search);
-            if (hash) new URLSearchParams(hash).forEach((v, k) => sp.set(k, v));
-            const link = sp.toString() ? `${DEEP_LINK_SCHEME}?${sp.toString()}` : DEEP_LINK_SCHEME;
-            window.location.href = link;
-            fallbackRef.current = setTimeout(() => {
-                window.location.href = `${WEB_APP_AUTH_CONFIRM}${search}${hash ? "#" + hash : ""}`;
-            }, 2000);
-        }, 2000);
-        return () => {
-            clearTimeout(t1);
-            if (fallbackRef.current) clearTimeout(fallbackRef.current);
-        };
-    }, [mounted, isMobile]);
+    // No auto-redirect: user chooses "Open App" or "Continue in browser" to proceed.
 
     // Continue in browser：跳转到 Cloudflare 部署的 Web 端应用确认页（NEXT_PUBLIC_WEB_APP_URL）
     const getPlatformConfirmUrl = () => {
