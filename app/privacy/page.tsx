@@ -36,8 +36,7 @@ export default function PrivacyPolicy() {
                     <h3 className="text-xl font-semibold mb-2">2.1 Information You Provide</h3>
                     <ul className="list-disc pl-6 mb-4 space-y-2">
                         <li><strong>Account Information:</strong> Name, email address, password, and company details required for registration.</li>
-                        <li><strong>Service Data (Financial):</strong> Images of receipts, invoices, and bank transaction details you upload for processing.</li>
-                        <li><strong>QuickBooks Integration:</strong> If you link your QuickBooks account, we access data strictly defined by your authorization (e.g., Chart of Accounts, Vendors) to facilitate synchronization.</li>
+                        <li><strong>Service Data (Financial):</strong> Images of receipts, invoices, and bank transaction details you upload for processing, including data used for tax-filing workflows.</li>
                     </ul>
 
                     <h3 className="text-xl font-semibold mb-2">2.2 Automatically Collected Information</h3>
@@ -69,19 +68,7 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">5. QuickBooks Data Compliance</h2>
-                    <p className="mb-4">
-                        Vouchap adheres to the Intuit Developer Terms. Specifically regarding your QuickBooks data:
-                    </p>
-                    <ul className="list-disc pl-6 space-y-2">
-                        <li>We only access data necessary to perform the sync function you requested.</li>
-                        <li><strong>We do not sell, rent, or trade your QuickBooks financial data to any third parties.</strong></li>
-                        <li>Data received from Intuit APIs is used solely to provide the Vouchap service to you.</li>
-                    </ul>
-                </section>
-
-                <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">6. Data Sharing & Third Parties</h2>
+                    <h2 className="text-2xl font-bold mb-4">5. Data Sharing & Third Parties</h2>
                     <p className="mb-2">We share data only with essential sub-processors required to run our service:</p>
                     <ul className="list-disc pl-6 space-y-1">
                         <li><strong>Supabase:</strong> Database and Authentication services.</li>
@@ -92,7 +79,7 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">7. Your Rights (PIPEDA & GDPR)</h2>
+                    <h2 className="text-2xl font-bold mb-4">6. Your Rights (PIPEDA & GDPR)</h2>
                     <p className="mb-2">Under Canadian PIPEDA and EU GDPR, you have the right to:</p>
                     <ul className="list-disc pl-6 space-y-2">
                         <li>**Access:** Request a copy of the personal data we hold about you.</li>
@@ -107,14 +94,14 @@ export default function PrivacyPolicy() {
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">8. Data Retention</h2>
+                    <h2 className="text-2xl font-bold mb-4">7. Data Retention</h2>
                     <p>
                         We retain your data only as long as your account is active. Upon account cancellation, your data will be marked for deletion and permanently removed from our active databases within 60 days, unless a longer retention period is required by tax law or legal obligations.
                     </p>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">9. Contact Us</h2>
+                    <h2 className="text-2xl font-bold mb-4">8. Contact Us</h2>
                     <p className="mb-4">
                         If you have any questions about this Privacy Policy, please contact us at:
                     </p>
