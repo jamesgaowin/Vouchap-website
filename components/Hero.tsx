@@ -5,6 +5,10 @@ import { CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
+const SIGNUP_PATH = process.env.NEXT_PUBLIC_WEB_SIGNUP_PATH || "/register";
+const SIGNUP_URL = `${PLATFORM_BASE}${SIGNUP_PATH}`;
+
 export default function Hero() {
   return (
     <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
@@ -50,15 +54,18 @@ export default function Hero() {
             </ul>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
-              <button className="flex items-center justify-center space-x-2 bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-xl shadow-[#7C3AED]/20">
+              <Link
+                href={SIGNUP_URL}
+                className="flex items-center justify-center space-x-2 bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-xl shadow-[#7C3AED]/20"
+              >
                 <Building2 className="w-5 h-5" />
                 <span>Start as a Firm</span>
-              </button>
+              </Link>
               <Link
-                href="/client-join?demo=1"
+                href={SIGNUP_URL}
                 className="inline-flex items-center justify-center space-x-2 bg-white dark:bg-white/5 text-gray-900 dark:text-white border border-gray-200 dark:border-white/10 px-8 py-4 rounded-full font-bold hover:bg-gray-50 dark:hover:bg-white/10 transition-colors backdrop-blur-sm"
               >
-                <span>Preview client invite</span>
+                <span>I am a Client</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

@@ -8,6 +8,10 @@ import TargetAudience from "@/components/TargetAudience";
 import Roadmap from "@/components/Roadmap";
 import Footer from "@/components/Footer";
 
+const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
+const SIGNUP_PATH = process.env.NEXT_PUBLIC_WEB_SIGNUP_PATH || "/register";
+const SIGNUP_URL = `${PLATFORM_BASE}${SIGNUP_PATH}`;
+
 export default function Home() {
     return (
         <main className="min-h-screen bg-white dark:bg-black text-gray-900 dark:text-white selection:bg-[#7C3AED]/30 transition-colors">
@@ -29,11 +33,11 @@ export default function Home() {
                         Ready to simplify your finances?
                     </h2>
                     <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 text-balance">
-                        Join the thousands of smart founders who trust <span className="font-poppins font-bold">Vouchap</span>.
+                        Join the firms and clients who run tax season on <span className="font-poppins font-bold">Vouchap</span>.
                     </p>
-                    <Link href="/contact">
+                    <Link href={SIGNUP_URL}>
                         <button className="bg-black dark:bg-white text-white dark:text-black px-10 py-4 rounded-full text-lg font-bold hover:scale-105 transition-transform shadow-[0_0_40px_rgba(124,58,237,0.2)] dark:shadow-[0_0_40px_rgba(255,255,255,0.3)]">
-                            Get In Touch & Discuss Your Needs
+                            Start in the web app
                         </button>
                     </Link>
                 </div>

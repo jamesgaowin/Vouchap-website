@@ -1,4 +1,9 @@
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+
+const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
+const SIGNUP_PATH = process.env.NEXT_PUBLIC_WEB_SIGNUP_PATH || "/register";
+const SIGNUP_URL = `${PLATFORM_BASE}${SIGNUP_PATH}`;
 
 export default function Roadmap() {
     return (
@@ -17,9 +22,12 @@ export default function Roadmap() {
                                 Coming soon: richer firm-side client timelines, automation for recurring tax seasons, and more guided client checklists.
                             </p>
                         </div>
-                        <div className="bg-green-500 text-white dark:text-black font-bold px-6 py-3 rounded-full flex items-center shadow-lg shadow-green-500/30 dark:shadow-[0_0_20px_rgba(34,197,94,0.4)]">
+                        <Link
+                            href={SIGNUP_URL}
+                            className="bg-green-500 text-white dark:text-black font-bold px-6 py-3 rounded-full flex items-center shadow-lg shadow-green-500/30 dark:shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:shadow-green-500/50 transition-shadow"
+                        >
                             Join the waitlist <ArrowRight className="ml-2 w-4 h-4" />
-                        </div>
+                        </Link>
                     </div>
 
                     {/* Decorative */}
