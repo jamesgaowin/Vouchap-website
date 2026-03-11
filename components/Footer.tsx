@@ -12,6 +12,7 @@ export default function Footer() {
                 <div className="flex space-x-6 text-gray-500 dark:text-gray-400 items-center">
                     <SocialLinks />
                     <div className="flex space-x-6">
+                        <Link href="/help" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Help</Link>
                         <Link href="/privacy" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Privacy</Link>
                         <Link href="/terms" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Terms</Link>
                         <Link href="/contact" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Contact</Link>
