@@ -1,0 +1,111 @@
+import Image from "next/image";
+
+const items = [
+  {
+    id: 1,
+    title: "Receipts that actually show up at tax time",
+    pain: "Clients lose medical, tuition, and donation receipts in email and paper piles.",
+    solution:
+      "Vouchap turns every photo into a structured transaction—auto-categorized and searchable when tax season arrives.",
+    image: "/vouchap_landing_assets/client_receipts_list.png",
+    alt: "Client receipts list with categorized transactions in Vouchap",
+  },
+  {
+    id: 2,
+    title: "Clear tasks instead of \"Did you send that W‑2?\"",
+    pain: "Document requests are buried across email and chat; nobody is sure what’s missing.",
+    solution:
+      "Clients see a simple checklist like “Upload W‑2” and “Upload tuition receipt”, and firms track progress in one shared view.",
+    image: "/vouchap_landing_assets/client_upload_tasks.png",
+    alt: "Client upload tasks board showing W-2 and tax document requests",
+  },
+  {
+    id: 3,
+    title: "A CRM built for tax, not sales",
+    pain: "Generic CRMs are expensive, clunky, and not designed for recurring tax seasons.",
+    solution:
+      "Vouchap gives firms a lightweight client list with tax-year tags, assignees, and status—exactly what a tax team needs.",
+    image: "/vouchap_landing_assets/firm_client_list.png",
+    alt: "Firm client list tailored for tax engagements",
+  },
+  {
+    id: 4,
+    title: "Every client, every tax year, in one place",
+    pain: "Partners dig through emails and spreadsheets to remember what was agreed and what’s next.",
+    solution:
+      "See tags like “Tax 2024”, the responsible preparer, and follow-up history on a single client page.",
+    image: "/vouchap_landing_assets/firm_client_details.png",
+    alt: "Firm client detail view with tags, assignee, and follow-ups",
+  },
+  {
+    id: 5,
+    title: "One shared tax-filing project for both sides",
+    pain: "Clients don’t understand the process; firms can’t see at a glance what’s waiting on whom.",
+    solution:
+      "Shared tax projects with To‑Do / Review columns make the workflow visible to both the client and the firm.",
+    image: "/vouchap_landing_assets/shared_tax_project_todo.png",
+    alt: "Shared tax project board with client and firm tasks",
+  },
+  {
+    id: 6,
+    title: "A branded, secure portal instead of ad‑hoc email",
+    pain: "Sensitive tax documents are emailed or sent over chat, hurting both security and brand trust.",
+    solution:
+      "Vouchap gives firms a branded, encrypted document portal where every upload is tied to the right client and tax year.",
+    image: "/vouchap_landing_assets/secure_document_portal.png",
+    alt: "Secure document portal for uploading tax files in Vouchap",
+  },
+];
+
+export default function TaxPainSolutions() {
+  return (
+    <section id="tax-pains" className="py-24 bg-white dark:bg-black border-y border-gray-100 dark:border-white/5">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-14 max-w-3xl mx-auto">
+          <h2 className="text-3xl lg:text-5xl font-bold font-heading mb-4 text-gray-900 dark:text-white text-balance">
+            The real tax-season pains we designed Vouchap to solve
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 text-lg text-balance">
+            From missing receipts to chaotic document collection, Vouchap connects client apps and firm workspaces
+            into one tax-filing flow.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {items.map((item) => (
+            <div
+              key={item.id}
+              className="group h-full flex flex-col rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50/60 dark:bg-white/5 overflow-hidden shadow-sm hover:shadow-xl transition-shadow"
+            >
+              <div className="p-6 flex-1 flex flex-col">
+                <h3 className="text-lg font-bold mb-2 text-gray-900 dark:text-white text-balance">
+                  {item.title}
+                </h3>
+                <p className="text-xs font-semibold uppercase tracking-wide text-red-500/80 mb-1">
+                  Pain
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{item.pain}</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-500/80 mb-1">
+                  Our solution
+                </p>
+                <p className="text-sm text-gray-700 dark:text-gray-300">
+                  {item.solution}
+                </p>
+              </div>
+              <div className="relative aspect-[4/3] w-full bg-black/5 dark:bg-white/5">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+

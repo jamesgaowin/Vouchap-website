@@ -2,6 +2,8 @@ import Link from 'next/link';
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
+import FirmInviteHighlight from "@/components/FirmInviteHighlight";
+import TaxPainSolutions from "@/components/TaxPainSolutions";
 import TargetAudience from "@/components/TargetAudience";
 import Roadmap from "@/components/Roadmap";
 import Footer from "@/components/Footer";
@@ -12,6 +14,8 @@ export default function Home() {
             <Navbar />
             <Hero />
             <Features />
+            <FirmInviteHighlight />
+            <TaxPainSolutions />
             <TargetAudience />
             <Roadmap />
 
