@@ -9,15 +9,15 @@ export default function TermsOfService() {
     return (
         <div className="max-w-4xl mx-auto px-6 py-12 lg:py-20 text-gray-800 dark:text-gray-200">
             <h1 className="text-4xl font-bold font-heading mb-4">Terms of Service</h1>
-            <p className="text-sm text-gray-500 mb-8">Last Updated: February 1, 2026</p>
+            <p className="text-sm text-gray-500 mb-8">Last Updated: March 12, 2026</p>
 
             <div className="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-xl mb-12 border border-purple-100 dark:border-purple-800">
                 <h2 className="text-lg font-bold mb-2 text-purple-800 dark:text-purple-300">Key Highlights</h2>
                 <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                    <li><strong>Service Nature:</strong> Vouchap is a tool to assist with financial record-keeping, not a substitute for professional accounting advice.</li>
-                    <li><strong>Verification Duty:</strong> You are responsible for verifying the accuracy of all data (e.g., receipt amounts) processed by our AI before using it for tax or accounting purposes.</li>
-                    <li><strong>Data Ownership:</strong> You retain full ownership of your financial data. We only process it to provide the service.</li>
-                    <li><strong>Fair Termination:</strong> We will provide advanced notice for non-violation terminations to allow you to export your data.</li>
+                    <li><strong>What Vouchap is:</strong> A platform for receipt tracking, firm–client collaboration, and tax-filing workflows. It is a tool to assist with record-keeping and document collection, not a substitute for professional accounting or tax advice.</li>
+                    <li><strong>Your responsibility:</strong> You must verify the accuracy of data extracted by our AI (e.g. receipt amounts) before using it for tax, accounting, or reporting.</li>
+                    <li><strong>Data ownership:</strong> You keep ownership of your data. We process it only to provide the Service.</li>
+                    <li><strong>Termination:</strong> We may terminate access for breach. For other terminations we will give advance notice where reasonable so you can export your data.</li>
                 </ul>
             </div>
 
@@ -25,97 +25,105 @@ export default function TermsOfService() {
                 <section className="mb-10">
                     <h2 className="text-2xl font-bold mb-4">1. Acceptance of Terms</h2>
                     <p>
-                        By accessing or using the Vouchap mobile application, website, and services (collectively, the "Service"), you agree to be bound by these Terms of Service.
-                        The Service is provided by <strong>Adaven Consulting, Inc.</strong> ("Adaven", "we", "us"), a corporation registered in Manitoba, Canada.
-                        If you are using the Service on behalf of an organization, you represent that you have the authority to bind that organization to these terms.
+                        By accessing or using the Vouchap mobile application, web application, and related services (the “Service”), you agree to these Terms of Service. The Service is provided by <strong>Adaven Consulting, Inc.</strong> (“Adaven,” “we,” “us”), a corporation in Manitoba, Canada. If you use the Service on behalf of an organization (e.g. a firm), you represent that you have authority to bind that organization to these terms.
                     </p>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">2. Service & Data Accuracy</h2>
-                    <h3 className="text-xl font-semibold mb-2">2.1 AI and OCR Disclaimer</h3>
+                    <h2 className="text-2xl font-bold mb-4">2. Description of the Service</h2>
                     <p className="mb-4">
-                        Vouchap uses advanced Optical Character Recognition (OCR) and Artificial Intelligence to extract data from your documents. While we strive for high accuracy,
-                        <strong> errors can occur</strong> (e.g., misreading a handwritten total or confusing currency symbols).
+                        Vouchap provides:
+                    </p>
+                    <ul className="list-disc pl-6 mb-4 space-y-2">
+                        <li><strong>Receipt and document handling:</strong> Upload receipts and documents; we use OCR and AI to extract and categorize data to help you track income and expenses.</li>
+                        <li><strong>Firm features:</strong> If you use the Service as a firm, you can manage clients, create service orders, use a service catalog, assign labels and assignees, and maintain follow-up history. You can invite clients via a branded Secure Portal link.</li>
+                        <li><strong>Client features:</strong> If you are invited by a firm, you can join their secure portal, view shared tax-filing projects and to-do lists, and upload requested documents. You may also use receipt and expense tracking in your own space.</li>
+                        <li><strong>Collaboration:</strong> Shared projects and to-do items so firms and clients can see what is requested and what has been submitted, reducing reliance on ad-hoc email.</li>
+                    </ul>
+                    <p>
+                        The Service is offered “as is” for the purposes described. We may change or discontinue features with reasonable notice where practicable.
+                    </p>
+                </section>
+
+                <section className="mb-10">
+                    <h2 className="text-2xl font-bold mb-4">3. Data Accuracy & AI Disclaimer</h2>
+                    <p className="mb-4">
+                        We use OCR and AI to extract data from your documents. While we aim for high accuracy, <strong>errors can occur</strong> (e.g. misread amounts or handwriting).
                     </p>
                     <div className="bg-yellow-50 dark:bg-yellow-900/10 p-4 rounded-lg border-l-4 border-yellow-400 mb-4">
                         <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">
-                            <strong>Use Verification Responsibility:</strong> You acknowledge that you are solely responsible for reviewing and verifying the accuracy of all data extracted or generated by the Service before relying on it for accounting, tax filing, or financial reporting. Adaven is not liable for any tax penalties, interest, or financial losses resulting from unverified data.
+                            <strong>Verification responsibility:</strong> You are solely responsible for reviewing and verifying the accuracy of all data extracted or generated by the Service before relying on it for accounting, tax filing, or financial reporting. Adaven is not liable for tax penalties, interest, or financial losses resulting from unverified data.
                         </p>
                     </div>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">3. User Obligations & Restrictions</h2>
-                    <p className="mb-2">You agree NOT to:</p>
+                    <h2 className="text-2xl font-bold mb-4">4. User Obligations & Restrictions</h2>
+                    <p className="mb-2">You agree not to:</p>
                     <ul className="list-disc pl-6 space-y-2">
-                        <li>Use the Service for any illegal purpose or in violation of any local, provincial/state, national, or international law.</li>
-                        <li>Reverse engineer, decompile, or attempt to extract the source code of the software.</li>
-                        <li><strong>Competitor Scraping:</strong> Use the Service to compile data for the purpose of training competitive machine learning models or AI systems.</li>
-                        <li>Share your account credentials with unauthorized persons.</li>
+                        <li>Use the Service for any illegal purpose or in violation of applicable laws.</li>
+                        <li>Reverse engineer, decompile, or attempt to extract the source code of the Service.</li>
+                        <li>Use the Service to scrape or compile data to train competing AI or machine-learning models.</li>
+                        <li>Share your account credentials with unauthorized persons, or allow anyone else to access the Service through your account except as permitted (e.g. firm staff with proper roles).</li>
+                        <li>Upload content that infringes others’ rights or that contains malware or illegal material.</li>
                     </ul>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">4. Term, Termination & Data Export</h2>
-                    <h3 className="text-xl font-semibold mb-2">4.1 Termination for Cause</h3>
+                    <h2 className="text-2xl font-bold mb-4">5. Term, Termination & Data Export</h2>
+                    <h3 className="text-xl font-semibold mb-2">5.1 Termination for Cause</h3>
                     <p className="mb-4">
-                        We may terminate or suspend your access immediately if you materially breach these Terms (e.g., fraudulent use, scraping).
+                        We may suspend or terminate your access immediately if you materially breach these Terms (e.g. fraud, abuse, or violation of these rules).
                     </p>
-
-                    <h3 className="text-xl font-semibold mb-2">4.2 Termination for Convenience</h3>
+                    <h3 className="text-xl font-semibold mb-2">5.2 Other Termination</h3>
                     <p className="mb-4">
-                        We respect your business continuity. If we discontinue the Service or terminate your account for reasons other than a violation of these Terms,
-                        we will provide you with at least <strong>30 days' prior notice</strong> via email.
+                        If we discontinue the Service or terminate your account for reasons other than your breach, we will use reasonable efforts to give you at least <strong>30 days’ prior notice</strong> (e.g. by email) where practicable.
                     </p>
-
-                    <h3 className="text-xl font-semibold mb-2">4.3 Data Export</h3>
+                    <h3 className="text-xl font-semibold mb-2">5.3 Data Export</h3>
                     <p>
-                        Regardless of the reason for termination, we will make reasonable efforts to allow you access to your account for a period of <strong>30 days</strong> post-termination solely to export your User Content (e.g., receipt images and CSV data), subject to applicable laws.
+                        After termination, we will make reasonable efforts to allow you to access your account for a limited period (e.g. <strong>30 days</strong>) solely to export your data (e.g. receipt images and exported data), subject to applicable law and technical feasibility.
                     </p>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">5. Intellectual Property & Data Ownership</h2>
+                    <h2 className="text-2xl font-bold mb-4">6. Intellectual Property & Data Ownership</h2>
                     <ul className="list-disc pl-6 space-y-2">
-                        <li><strong>Your Data:</strong> You retain all rights, title, and ownership of the receipts, invoices, and financial data ("User Content") you upload. You grant Adaven a limited license to process this data solely to provide the Service to you.</li>
-                        <li><strong>Our IP:</strong> Adaven retains all rights to the Vouchap platform, including code, design, algorithms, and aggregated/anonymized usage data.</li>
+                        <li><strong>Your data:</strong> You retain ownership of the receipts, documents, and other content you upload (“User Content”). You grant Adaven a limited license to process, store, and display User Content only as needed to provide the Service to you and, where applicable, to other users you have linked (e.g. your firm or your clients).</li>
+                        <li><strong>Our IP:</strong> Adaven retains all rights in the Vouchap platform (software, design, algorithms, and aggregated or anonymized usage data).</li>
                     </ul>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">6. Payment & Taxes</h2>
+                    <h2 className="text-2xl font-bold mb-4">7. Payment & Taxes</h2>
                     <p className="mb-4">
-                        Fees are billed in advance on a monthly or annual basis. All fees are exclusive of applicable federal, provincial, state, local, or other governmental sales, goods and services (GST/HST), harmonized, or other taxes, fees, or charges.
-                        <strong> You are responsible for paying all applicable taxes associated with your use of the Service.</strong>
+                        If you subscribe to a paid plan, fees are as stated at the time of sign-up and may be billed in advance (e.g. monthly or annually). All fees are exclusive of applicable sales, GST/HST, or other taxes. <strong>You are responsible for any taxes due on your use of the Service.</strong>
                     </p>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">7. Limitation of Liability</h2>
+                    <h2 className="text-2xl font-bold mb-4">8. Limitation of Liability</h2>
                     <p className="mb-4 uppercase text-sm font-bold text-gray-600 dark:text-gray-400">
                         Please read this section carefully.
                     </p>
                     <p className="mb-4">
-                        To the maximum extent permitted by applicable law, Adaven Consulting, Inc. shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data (including original receipt images), or goodwill.
+                        To the maximum extent permitted by law, Adaven Consulting, Inc. shall not be liable for any indirect, incidental, special, consequential, or punitive damages (including loss of profits, data, or goodwill) arising from or related to the Service.
                     </p>
                     <p>
-                        In no event shall Adaven's aggregate liability for all claims relating to the Service exceed the greater of $100 CAD or the <strong>total amount of fees paid by you to Adaven in the 6 months preceding the claim</strong>.
-                    </p>
-                </section>
-
-                <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">8. Governing Law & Dispute Resolution</h2>
-                    <p>
-                        These Terms shall be governed by and construed in accordance with the laws of the <strong>Province of Manitoba</strong> and the laws of Canada applicable therein.
-                        Any disputes arising under this Agreement shall be resolved in the courts of Winnipeg, Manitoba.
+                        Our total aggregate liability for all claims relating to the Service shall not exceed the greater of <strong>$100 CAD</strong> or the <strong>total fees you paid to Adaven in the 6 months before the claim arose</strong>.
                     </p>
                 </section>
 
                 <section className="mb-10">
-                    <h2 className="text-2xl font-bold mb-4">9. Contact</h2>
+                    <h2 className="text-2xl font-bold mb-4">9. Governing Law & Disputes</h2>
                     <p>
-                        For notices or questions regarding these Terms, please contact us at: <a href="mailto:support@vouchap.com" className="text-purple-600 dark:text-purple-400 hover:underline">support@vouchap.com</a>
+                        These Terms are governed by the laws of the <strong>Province of Manitoba</strong> and the laws of Canada applicable therein. Disputes shall be resolved in the courts of Winnipeg, Manitoba.
+                    </p>
+                </section>
+
+                <section className="mb-10">
+                    <h2 className="text-2xl font-bold mb-4">10. Contact</h2>
+                    <p>
+                        For questions about these Terms: <a href="mailto:support@vouchap.com" className="text-purple-600 dark:text-purple-400 hover:underline">support@vouchap.com</a>
                     </p>
                 </section>
             </div>
