@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { securePortalInvitation } from '@/lib/landingAssets';
 
 const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
 const SIGNUP_PATH = process.env.NEXT_PUBLIC_WEB_SIGNUP_PATH || "/register";
@@ -91,10 +92,10 @@ export default function Hero() {
           >
             <div className="w-full max-w-md rounded-[32px] border border-gray-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl overflow-hidden">
               <Image
-                src="/vouchap_landing_assets/secure_portal_invitation.png"
+                src={securePortalInvitation.src}
                 alt="Client invite landing page for joining a secure Vouchap portal"
-                width={640}
-                height={800}
+                width={securePortalInvitation.width}
+                height={securePortalInvitation.height}
                 className="w-full h-auto object-cover"
                 priority
               />
