@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     title: "Vouchap - Snap Vouchers, Master Accounting",
     description: "Automate your bookkeeping with AI. Designed for new immigrants, entrepreneurs, and self-employed professionals.",
     icons: {
-        icon: '/logo.png',
-        shortcut: '/logo.png',
-        apple: '/logo.png',
+        icon: '/logo3.png',
+        shortcut: '/logo3.png',
+        apple: '/logo3.png',
     },
 };
 
