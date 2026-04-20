@@ -16,11 +16,19 @@ export default function Footer() {
                 >
                     <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
                         <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-                            <img
-                                src="/partner-aimlink.png"
-                                alt="aim.link"
-                                className="h-10 w-auto shrink-0 object-contain dark:brightness-110"
-                            />
+                            <div className="grid h-10 shrink-0 place-items-center [grid-template-areas:'stack']">
+                                <img
+                                    src="/partner-aimlink.png"
+                                    alt="aim.link"
+                                    className="[grid-area:stack] h-10 w-auto object-contain transition-opacity duration-200 dark:opacity-0"
+                                />
+                                <img
+                                    src="/partner-aimlink-dark.png"
+                                    alt=""
+                                    aria-hidden
+                                    className="[grid-area:stack] h-10 w-auto object-contain opacity-0 transition-opacity duration-200 dark:opacity-100"
+                                />
+                            </div>
                             <div className="max-w-xl">
                                 <div className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#7C3AED] dark:text-violet-300">
                                     Built on aim.link
