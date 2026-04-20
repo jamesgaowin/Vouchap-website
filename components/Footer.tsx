@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import SocialLinks from './SocialLinks';
 
 const AIMLINK_MARKETING_URL = process.env.NEXT_PUBLIC_AIMLINK_MARKETING_URL ?? 'https://aim.link';
@@ -38,21 +39,32 @@ export default function Footer() {
                     </div>
                 </a>
 
-                <div className="flex flex-col md:flex-row justify-between items-center">
-                <div className="mb-4 md:mb-0">
-                    <div className="text-2xl font-bold font-poppins text-gray-900 dark:text-white">Vouchap</div>
-                    <p className="text-sm text-gray-500 mt-2">© 2026 Adaven Consulting Inc. All rights reserved.</p>
-                </div>
-                <div className="flex space-x-6 text-gray-500 dark:text-gray-400 items-center">
-                    <SocialLinks />
-                    <div className="flex space-x-6">
-                        <Link href="/help" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Help</Link>
-                        <Link href="/privacy" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Privacy</Link>
-                        <Link href="/terms" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Terms</Link>
-                        <Link href="/contact" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Contact</Link>
+                <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div className="mb-0 flex flex-col items-center md:items-start">
+                        <Link href="/" className="inline-flex items-center gap-3">
+                            <Image
+                                src="/logo.png"
+                                alt="Vouchap"
+                                width={48}
+                                height={48}
+                                className="h-10 w-10 object-contain shrink-0"
+                            />
+                            <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
+                                Vouchap
+                            </span>
+                        </Link>
+                        <p className="text-sm text-gray-500 mt-2">© 2026 Adaven Consulting Inc. All rights reserved.</p>
+                    </div>
+                    <div className="flex flex-col items-center gap-4 sm:flex-row sm:space-x-6 text-gray-500 dark:text-gray-400 sm:items-center">
+                        <SocialLinks />
+                        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                            <Link href="/help" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Help</Link>
+                            <Link href="/privacy" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Privacy</Link>
+                            <Link href="/terms" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Terms</Link>
+                            <Link href="/contact" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Contact</Link>
+                        </div>
                     </div>
                 </div>
-            </div>
             </div>
         </footer>
     );
