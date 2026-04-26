@@ -92,8 +92,8 @@ export default function TaxPainSolutions() {
                   {item.solution}
                 </p>
               </div>
-              <div className="relative aspect-[4/3] w-full bg-black/5 dark:bg-white/5">
-                <div className="absolute inset-3 sm:inset-4">
+              <div className="relative aspect-[3/2] w-full bg-black/5 dark:bg-white/5">
+                <div className="absolute inset-2 sm:inset-3">
                   <Image
                     src={item.image}
                     alt={item.alt}
