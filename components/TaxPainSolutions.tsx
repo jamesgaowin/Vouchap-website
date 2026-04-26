@@ -93,13 +93,15 @@ export default function TaxPainSolutions() {
                 </p>
               </div>
               <div className="relative aspect-[4/3] w-full bg-black/5 dark:bg-white/5">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  className="object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
-                />
+                <div className="absolute inset-3 sm:inset-4">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    className="object-contain object-center group-hover:scale-[1.02] transition-transform duration-500"
+                    sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
+                  />
+                </div>
               </div>
             </div>
           ))}
