@@ -1,5 +1,5 @@
 import { Providers } from "./providers";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit, Poppins } from "next/font/google";
 import "./globals.css";
 
@@ -10,6 +10,11 @@ const poppins = Poppins({
     subsets: ["latin"],
     variable: "--font-poppins"
 });
+
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+};
 
 export const metadata: Metadata = {
     title: "Vouchap - Snap Vouchers, Master Accounting",
@@ -28,7 +33,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className={`${inter.variable} ${outfit.variable} ${poppins.variable}`} suppressHydrationWarning>
-            <body className="font-sans antialiased">
+            <body className="font-sans antialiased min-w-0 overflow-x-hidden">
                 <Providers>{children}</Providers>
             </body>
         </html>

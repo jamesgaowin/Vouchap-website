@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0a0a0a;

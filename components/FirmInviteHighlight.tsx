@@ -3,7 +3,7 @@ import { securePortalInvitation } from "@/lib/landingAssets";
 
 export default function FirmInviteHighlight() {
   return (
-    <section className="py-24 bg-gray-50/80 dark:bg-black/40 border-y border-gray-200 dark:border-white/5">
+    <section className="py-24 overflow-x-clip bg-gray-50/80 dark:bg-black/40 border-y border-gray-200 dark:border-white/5">
       <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#7C3AED] mb-3">
@@ -32,8 +32,8 @@ export default function FirmInviteHighlight() {
             </li>
           </ul>
         </div>
-        <div className="relative flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-sm group">
+        <div className="relative flex justify-center lg:justify-end min-w-0">
+          <div className="relative w-full max-w-sm group overflow-x-clip px-1 sm:overflow-visible sm:px-0">
             {/* Cody 批量邀请卡片（主卡） */}
             <div className="relative z-20 w-[76%] mx-auto rounded-[24px] border border-gray-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl overflow-hidden transition-transform transition-shadow duration-300 ease-out group-hover:-translate-y-1.5 group-hover:-translate-x-1 group-hover:shadow-[0_30px_80px_rgba(15,23,42,0.45)] group-hover:scale-[1.01] hover:z-30 hover:-translate-y-2 hover:-translate-x-1.5 hover:scale-[1.03]">
               <Image

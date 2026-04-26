@@ -14,7 +14,7 @@ const SIGNUP_URL = `${PLATFORM_BASE}${SIGNUP_PATH}`;
 
 export default function Home() {
     return (
-        <main className="min-h-screen bg-white dark:bg-black text-gray-900 dark:text-white selection:bg-[#7C3AED]/30 transition-colors">
+        <main className="min-h-screen min-w-0 overflow-x-hidden bg-white dark:bg-black text-gray-900 dark:text-white selection:bg-[#7C3AED]/30 transition-colors">
             <Navbar />
             <Hero />
             <Features />

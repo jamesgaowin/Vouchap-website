@@ -33,9 +33,9 @@ export default function Hero() {
               </span>
             </div>
 
-            <h1 className="text-3xl lg:text-5xl font-black font-poppins leading-tight mb-6 text-gray-900 dark:text-white pb-1 pr-4">
-              <span className="block whitespace-nowrap">Turn every client email</span>
-              <span className="block whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-blue-500 py-1">
+            <h1 className="text-3xl lg:text-5xl font-black font-poppins leading-tight mb-6 text-gray-900 dark:text-white pb-1 pr-4 break-words">
+              <span className="block sm:whitespace-nowrap">Turn every client email</span>
+              <span className="block sm:whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-blue-500 py-1">
                 into a secure tax portal invite
               </span>
             </h1>
