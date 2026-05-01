@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ASSET_V } from "@/lib/landingAssets";
+import { screenshotImage } from "@/lib/screenshotImage";
 
 const V = ASSET_V;
 
@@ -261,6 +262,7 @@ function SlideFigure({
             className={`relative min-h-[11rem] flex-1 overflow-hidden rounded-xl border-2 border-white/35 shadow-[0_24px_72px_rgba(0,0,0,0.6)] sm:min-h-[13rem] ${objectFit === "contain" ? "bg-slate-950" : "bg-black/40"}`}
         >
             <Image
+                {...screenshotImage}
                 src={src}
                 alt={alt}
                 fill
@@ -270,7 +272,7 @@ function SlideFigure({
                         ? "object-contain object-center p-1 sm:p-2"
                         : "object-cover object-top"
                 }
-                sizes="(max-width: 1024px) 100vw, 56vw"
+                sizes="(max-width: 1024px) 100vw, min(56vw, 1920px)"
             />
         </div>
     );

@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    images: {
+        // Wider breakpoints so optimized logos/icons can request enough pixels on retina when not using `unoptimized`
+        deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2560, 3840],
+        imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 512],
+        formats: ["image/webp"],
+    },
     async headers() {
         return [
             {

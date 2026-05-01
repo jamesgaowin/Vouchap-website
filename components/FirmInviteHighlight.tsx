@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { webCodyAssistant, webSecurePortalInvite } from "@/lib/landingAssets";
+import { screenshotImage } from "@/lib/screenshotImage";
 
 export default function FirmInviteHighlight() {
   return (
@@ -37,6 +38,7 @@ export default function FirmInviteHighlight() {
             {/* Primary: Secure Portal invite landing */}
             <div className="relative z-20 w-[76%] mx-auto rounded-[24px] border border-gray-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl overflow-hidden transition-transform transition-shadow duration-300 ease-out group-hover:-translate-y-1.5 group-hover:-translate-x-1 group-hover:shadow-[0_30px_80px_rgba(15,23,42,0.45)] group-hover:scale-[1.01] hover:z-30 hover:-translate-y-2 hover:-translate-x-1.5 hover:scale-[1.03]">
               <Image
+                {...screenshotImage}
                 src={webSecurePortalInvite.src}
                 alt="Secure Portal invite landing page with firm branding and continue on web"
                 width={webSecurePortalInvite.width}
@@ -48,6 +50,7 @@ export default function FirmInviteHighlight() {
             {/* Secondary: Cody client assistant */}
             <div className="absolute top-10 right-[2%] w-[52%] max-w-[280px] rounded-[22px] border border-gray-200 dark:border-white/20 bg-white dark:bg-black/90 shadow-xl overflow-hidden rotate-[14deg] origin-bottom-right transition-transform transition-shadow duration-300 ease-out z-10 group-hover:-translate-y-1.5 group-hover:translate-x-1.5 group-hover:rotate-[10deg] group-hover:scale-[0.99] hover:z-30 hover:-translate-y-2 hover:translate-x-2 hover:rotate-[6deg] hover:scale-[1.03]">
               <Image
+                {...screenshotImage}
                 src={webCodyAssistant.src}
                 alt="Cody client assistant chat extracting structured client details from uploads"
                 width={webCodyAssistant.width}

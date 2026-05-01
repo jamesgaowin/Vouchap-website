@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ASSET_V } from "@/lib/landingAssets";
+import { screenshotImage } from "@/lib/screenshotImage";
 
 const v = ASSET_V;
 const items = [
@@ -96,12 +97,12 @@ export default function TaxPainSolutions() {
               </div>
               <div className="w-full bg-black/5 dark:bg-white/5 p-2.5 sm:p-3">
                 <Image
+                  {...screenshotImage}
                   src={item.image}
                   alt={item.alt}
                   width={1024}
                   height={632}
                   className="w-full h-auto rounded-xl sm:rounded-2xl object-contain object-center group-hover:scale-[1.02] transition-transform duration-500"
-                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
                 />
               </div>
             </div>

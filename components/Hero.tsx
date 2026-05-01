@@ -5,6 +5,7 @@ import { CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { webSecurePortalInvite } from '@/lib/landingAssets';
+import { screenshotImage } from '@/lib/screenshotImage';
 
 const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
 const SIGNUP_PATH = process.env.NEXT_PUBLIC_WEB_SIGNUP_PATH || "/register";
@@ -92,6 +93,7 @@ export default function Hero() {
           >
             <div className="w-full max-w-[420px] rounded-[28px] border border-gray-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl overflow-hidden">
               <Image
+                {...screenshotImage}
                 src={webSecurePortalInvite.src}
                 alt="Branded Secure Portal invite page with continue on web, QR code, and app store links"
                 width={webSecurePortalInvite.width}

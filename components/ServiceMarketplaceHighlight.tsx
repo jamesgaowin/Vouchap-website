@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ASSET_V } from "@/lib/landingAssets";
+import { screenshotImage } from "@/lib/screenshotImage";
 
 const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
 /** Client Tax Filing → Service Marketplace catalog (web app). */
@@ -49,12 +50,12 @@ export default function ServiceMarketplaceHighlight() {
                 <div className="relative flex justify-center lg:justify-end">
                     <div className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.18)] dark:border-white/10 dark:bg-black/60 dark:shadow-[0_28px_80px_rgba(0,0,0,0.5)]">
                         <Image
+                            {...screenshotImage}
                             src={`/vouchap_landing_assets/web_tax_filing_marketplace.png?v=${ASSET_V}`}
                             alt="Vouchap Service Marketplace with US and Canada tax service cards"
                             width={1024}
                             height={632}
                             className="h-auto w-full object-contain"
-                            sizes="(max-width: 1024px) 100vw, 480px"
                             priority={false}
                         />
                     </div>
