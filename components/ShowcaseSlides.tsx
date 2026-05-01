@@ -3,6 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ASSET_V } from "@/lib/landingAssets";
+
+const V = ASSET_V;
 
 /**
  * Full-viewport 16:9 posters. Each slide is intentionally standalone—usable alone for venue rotation (~10s)
@@ -28,11 +31,11 @@ export default function ShowcaseSlides() {
                                 Branded intake, client roster, shared tasks—built for recurring tax season, not generic sales CRM.
                             </p>
                         </div>
-                        <SlideFigure
-                            src="/vouchap_landing_assets/firm_client_details.png"
-                            alt="Firm client profile with tax-year tags and assignee"
-                            priority
-                        />
+                            <SlideFigure
+                                src={`/vouchap_landing_assets/web_firm_clients.png?v=${V}`}
+                                alt="Firm Clients workspace with Cody client assistant"
+                                priority
+                            />
                     </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
@@ -52,8 +55,8 @@ export default function ShowcaseSlides() {
                             </p>
                         </div>
                         <SlideFigure
-                            src="/vouchap_landing_assets/client_upload_tasks.png"
-                            alt="Client checklist for W-2 and tax documents"
+                            src={`/vouchap_landing_assets/web_tax_collaboration.png?v=${V}`}
+                            alt="Tax engagement with Tina assistant classifying documents into tasks"
                         />
                     </PosterStack>
                 </SlideChrome>
@@ -79,7 +82,10 @@ export default function ShowcaseSlides() {
                                 <StatTile label="CA micro" value="74.6%" sub="Under 5 staff" />
                             </div>
                         </div>
-                        <SlideFigure src="/dashboard.png" alt="Firm dashboard workspace" />
+                        <SlideFigure
+                            src={`/vouchap_landing_assets/web_firm_insights.png?v=${V}`}
+                            alt="Firm Insights analytics dashboard"
+                        />
                     </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
@@ -99,8 +105,8 @@ export default function ShowcaseSlides() {
                             </p>
                         </div>
                         <SlideFigure
-                            src="/vouchap_landing_assets/shared_tax_project_todo.png"
-                            alt="Shared tax project board for firm and client"
+                            src={`/vouchap_landing_assets/web_firm_engagement.png?v=${V}`}
+                            alt="Firm tax engagement with shared todos and Tina assistant"
                         />
                     </PosterStack>
                 </SlideChrome>
@@ -123,8 +129,8 @@ export default function ShowcaseSlides() {
                             </p>
                         </div>
                         <SlideFigure
-                            src="/vouchap_landing_assets/service_marketplace.png"
-                            alt="Service Marketplace with US and Canada tax service catalog cards"
+                            src={`/vouchap_landing_assets/web_tax_filing_marketplace.png?v=${V}`}
+                            alt="Service Marketplace browsing published firm tax services"
                             objectFit="contain"
                         />
                     </PosterStack>
@@ -242,7 +248,8 @@ function SlideFigure({
     src,
     alt,
     priority,
-    objectFit = "cover",
+    /** Default contain: no crop/stretch; letterbox on 16:9 frame */
+    objectFit = "contain",
 }: {
     src: string;
     alt: string;
@@ -260,7 +267,7 @@ function SlideFigure({
                 priority={priority}
                 className={
                     objectFit === "contain"
-                        ? "object-contain object-left object-top p-1 sm:p-2"
+                        ? "object-contain object-center p-1 sm:p-2"
                         : "object-cover object-top"
                 }
                 sizes="(max-width: 1024px) 100vw, 56vw"

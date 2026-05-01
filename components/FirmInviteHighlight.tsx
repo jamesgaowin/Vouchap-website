@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { securePortalInvitation } from "@/lib/landingAssets";
+import { webCodyAssistant } from "@/lib/landingAssets";
 
 export default function FirmInviteHighlight() {
   return (
@@ -46,12 +46,12 @@ export default function FirmInviteHighlight() {
             </div>
 
             {/* 邀请落地页卡片（尺寸接近、略小 & 扇形偏转） */}
-            <div className="absolute top-10 right-[2%] w-[80%] rounded-[22px] border border-gray-200 dark:border-white/20 bg-white dark:bg-black/90 shadow-xl overflow-hidden rotate-[14deg] origin-bottom-right transition-transform transition-shadow duration-300 ease-out z-10 group-hover:-translate-y-1.5 group-hover:translate-x-1.5 group-hover:rotate-[10deg] group-hover:scale-[0.99] hover:z-30 hover:-translate-y-2 hover:translate-x-2 hover:rotate-[6deg] hover:scale-[1.03]">
+            <div className="absolute top-10 right-[2%] w-[52%] max-w-[280px] rounded-[22px] border border-gray-200 dark:border-white/20 bg-white dark:bg-black/90 shadow-xl overflow-hidden rotate-[14deg] origin-bottom-right transition-transform transition-shadow duration-300 ease-out z-10 group-hover:-translate-y-1.5 group-hover:translate-x-1.5 group-hover:rotate-[10deg] group-hover:scale-[0.99] hover:z-30 hover:-translate-y-2 hover:translate-x-2 hover:rotate-[6deg] hover:scale-[1.03]">
               <Image
-                src={securePortalInvitation.src}
-                alt="Client invite landing page for joining a secure Vouchap portal"
-                width={securePortalInvitation.width}
-                height={securePortalInvitation.height}
+                src={webCodyAssistant.src}
+                alt="Cody client assistant chat extracting structured client details from uploads"
+                width={webCodyAssistant.width}
+                height={webCodyAssistant.height}
                 className="w-full h-auto object-contain"
               />
             </div>

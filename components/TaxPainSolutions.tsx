@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { ASSET_V } from "@/lib/landingAssets";
 
+const v = ASSET_V;
 const items = [
   {
     id: 1,
@@ -7,8 +9,8 @@ const items = [
     pain: "Clients lose medical, tuition, and donation receipts in email and paper piles.",
     solution:
       "Vouchap turns every photo into a structured transaction—auto-categorized and searchable when tax season arrives.",
-    image: "/vouchap_landing_assets/client_receipts_list.png",
-    alt: "Client receipts list with categorized transactions in Vouchap",
+    image: `/vouchap_landing_assets/web_expenses.png?v=${v}`,
+    alt: "Vouchap web Expenses workspace with AI assistant categorizing receipt lines",
   },
   {
     id: 2,
@@ -16,8 +18,8 @@ const items = [
     pain: "Document requests are buried across email and chat; nobody is sure what’s missing.",
     solution:
       "Clients see a simple checklist like “Upload W‑2” and “Upload tuition receipt”, and firms track progress in one shared view.",
-    image: "/vouchap_landing_assets/client_upload_tasks.png",
-    alt: "Client upload tasks board showing W-2 and tax document requests",
+    image: `/vouchap_landing_assets/web_tax_collaboration.png?v=${v}`,
+    alt: "Tax filing engagement with shared tasks and Tina tax assistant routing documents",
   },
   {
     id: 3,
@@ -25,8 +27,8 @@ const items = [
     pain: "Generic CRMs are expensive, clunky, and not designed for recurring tax seasons.",
     solution:
       "Vouchap gives firms a lightweight client list with tax-year tags, assignees, and status—exactly what a tax team needs.",
-    image: "/vouchap_landing_assets/firm_client_list.png",
-    alt: "Firm client list tailored for tax engagements",
+    image: `/vouchap_landing_assets/web_firm_clients.png?v=${v}`,
+    alt: "Firm Clients table with status, assignee, and Cody client assistant",
   },
   {
     id: 4,
@@ -34,8 +36,8 @@ const items = [
     pain: "Partners dig through emails and spreadsheets to remember what was agreed and what’s next.",
     solution:
       "See tags like “Tax 2024”, the responsible preparer, and follow-up history on a single client page.",
-    image: "/vouchap_landing_assets/firm_client_details.png",
-    alt: "Firm client detail view with tags, assignee, and follow-ups",
+    image: `/vouchap_landing_assets/web_firm_insights.png?v=${v}`,
+    alt: "Firm Insights dashboard with clients by status and engagements overview",
   },
   {
     id: 5,
@@ -43,8 +45,8 @@ const items = [
     pain: "Clients don’t understand the process; firms can’t see at a glance what’s waiting on whom.",
     solution:
       "Shared tax projects with To‑Do / Review columns make the workflow visible to both the client and the firm.",
-    image: "/vouchap_landing_assets/shared_tax_project_todo.png",
-    alt: "Shared tax project board with client and firm tasks",
+    image: `/vouchap_landing_assets/web_firm_engagement.png?v=${v}`,
+    alt: "Firm engagement workspace with firm/client tasks and Tina tax assistant",
   },
   {
     id: 6,
@@ -52,8 +54,8 @@ const items = [
     pain: "Sensitive tax documents are emailed or sent over chat, hurting both security and brand trust.",
     solution:
       "Vouchap gives firms a branded, encrypted document portal where every upload is tied to the right client and tax year.",
-    image: "/vouchap_landing_assets/secure_document_portal.png",
-    alt: "Secure document portal for uploading tax files in Vouchap",
+    image: `/vouchap_landing_assets/web_firm_service_catalog.png?v=${v}`,
+    alt: "Firm Service Catalog with published US and Canada tax service templates",
   },
 ];
 
@@ -96,8 +98,8 @@ export default function TaxPainSolutions() {
                 <Image
                   src={item.image}
                   alt={item.alt}
-                  width={2000}
-                  height={985}
+                  width={1024}
+                  height={632}
                   className="w-full h-auto rounded-xl sm:rounded-2xl object-contain object-center group-hover:scale-[1.02] transition-transform duration-500"
                   sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
                 />
