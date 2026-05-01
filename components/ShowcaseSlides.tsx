@@ -8,9 +8,12 @@ import { screenshotImage } from "@/lib/screenshotImage";
 
 const V = ASSET_V;
 
+const img = (path: string) => `/vouchap_landing_assets/${path}?v=${V}`;
+
 /**
- * Full-viewport 16:9 posters. Each slide is intentionally standalone—usable alone for venue rotation (~10s)
- * or when organizers adopt only 2–3 frames.
+ * Two investor posters (16:9), scroll-snap:
+ * 1) aim.link foundation → Vouchap tax vertical (firm ↔ client)
+ * 2) AI last-mile + North American tax / compliance scale
  */
 export default function ShowcaseSlides() {
     return (
@@ -18,135 +21,163 @@ export default function ShowcaseSlides() {
             className="h-svh snap-y snap-mandatory overflow-y-scroll scroll-smooth pt-14"
             aria-label="Investor showcase posters"
         >
-            {/* 1 — Firm–client CRM (complete poster) */}
-            <ShowcaseSection ariaTitleId="slide-1-title">
-                <SlideChrome tone="violet">
-                    <SlideHeader logoPriority showVouchapLockup />
-                    <PosterStack>
-                        <div className="showcase-hero-panel shrink-0">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-violet-200">Tax CRM</p>
-                            <h1 id="slide-1-title" className="showcase-hero-title mt-1 sm:mt-2">
-                                One workspace for your firm and every client
-                            </h1>
-                            <p className="showcase-tagline mt-2 text-violet-50/95 sm:mt-3">
-                                Branded intake, client roster, shared tasks—built for recurring tax season, not generic sales CRM.
-                            </p>
-                        </div>
-                            <SlideFigure
-                                src={`/vouchap_landing_assets/web_firm_clients.png?v=${V}`}
-                                alt="Firm Clients workspace with Cody client assistant"
-                                priority
-                            />
-                    </PosterStack>
-                </SlideChrome>
-            </ShowcaseSection>
+            {/* Poster 1 — aim.link base · Vouchap vertical · firm–client */}
+            <ShowcaseSection ariaTitleId="poster-1-title">
+                <SlideChrome tone="foundation">
+                    <SlideHeader chip="Foundation" chipClass="text-violet-200" logoPriority showVouchapLockup />
+                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3">
+                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4 lg:items-stretch">
+                            <div className="showcase-hero-panel flex flex-col justify-center gap-2 lg:col-span-5">
+                                <p className="showcase-lede text-[clamp(0.6rem,1vw,0.78rem)] text-violet-300">
+                                    aim.link × Vouchap
+                                </p>
+                                <h1
+                                    id="poster-1-title"
+                                    className="showcase-hero-title text-[clamp(1.55rem,4.5vw,3.15rem)] leading-[1.05]"
+                                >
+                                    Shared architecture—tax collaboration as the vertical
+                                </h1>
+                                <p className="showcase-tagline text-[clamp(0.92rem,1.65vw,1.22rem)] leading-snug text-white/95">
+                                    <strong className="text-white">aim.link</strong> is the unified base: segregated Spaces,
+                                    multimodal workflow, semantic preprocessing.{" "}
+                                    <strong className="text-white">Vouchap</strong> deploys that stack for North American tax—so
+                                    firms and clients meet in one audit-minded loop, not a patchwork of tools.
+                                </p>
+                                <ul className="mt-1 space-y-1.5 border-t border-white/15 pt-3 text-[clamp(0.68rem,1.15vw,0.88rem)] leading-snug text-white/80">
+                                    <li className="flex gap-2">
+                                        <span className="text-violet-400">•</span>
+                                        Same engine for engagements, CRM, portal, and catalog—low marginal cost per vertical.
+                                    </li>
+                                    <li className="flex gap-2">
+                                        <span className="text-violet-400">•</span>
+                                        Firm ↔ client roles, tasks, and evidence on one foundation—built for recurring tax season.
+                                    </li>
+                                </ul>
+                            </div>
 
-            {/* 2 — AI last mile */}
-            <ShowcaseSection ariaTitleId="slide-2-title">
-                <SlideChrome tone="cyan">
-                    <SlideHeader chip="AI" chipClass="text-cyan-200" showVouchapLockup />
-                    <PosterStack>
-                        <div className="showcase-hero-panel shrink-0">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-cyan-200">Intent layer</p>
-                            <h2 id="slide-2-title" className="showcase-hero-title mt-1 sm:mt-2">
-                                AI closes the filing last mile—not just OCR
-                            </h2>
-                            <p className="showcase-tagline mt-2 text-cyan-50/95 sm:mt-3">
-                                Understands expense substance, checks what is missing, routes work before it hits the preparer queue.
-                            </p>
-                        </div>
-                        <SlideFigure
-                            src={`/vouchap_landing_assets/web_tax_collaboration.png?v=${V}`}
-                            alt="Tax engagement with Tina assistant classifying documents into tasks"
-                        />
-                    </PosterStack>
-                </SlideChrome>
-            </ShowcaseSection>
-
-            {/* 3 — Market */}
-            <ShowcaseSection ariaTitleId="slide-3-title">
-                <SlideChrome tone="amber">
-                    <SlideHeader chip="Market" chipClass="text-amber-200" showVouchapLockup />
-                    <PosterStack>
-                        <div className="showcase-hero-panel shrink-0">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-amber-200">North America</p>
-                            <h2 id="slide-3-title" className="showcase-hero-title mt-1 sm:mt-2">
-                                A $160B+ compliance arena—micro-firms need packaged AI
-                            </h2>
-                            <p className="showcase-tagline mt-2 text-amber-50/95 sm:mt-3">
-                                Mandatory, recurring spend; most practices are small teams—ideal wedge for Vouchap.
-                            </p>
-                            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3 md:grid-cols-4">
-                                <StatTile label="NA scale" value="$160B+" />
-                                <StatTile label="US" value="$145.5B" />
-                                <StatTile label="Canada ’24" value="$30.3B" />
-                                <StatTile label="CA micro" value="74.6%" sub="Under 5 staff" />
+                            <div className="flex min-h-0 flex-col gap-2 lg:col-span-7">
+                                <figure className="relative min-h-[9rem] flex-[1.35] overflow-hidden rounded-xl border-2 border-white/30 bg-slate-950 shadow-[0_20px_60px_rgba(0,0,0,0.55)]">
+                                    <Image
+                                        {...screenshotImage}
+                                        src={img("web_firm_engagement.png")}
+                                        alt="Firm tax engagement with shared firm and client tasks"
+                                        fill
+                                        priority
+                                        className="object-contain object-center p-1 sm:p-2"
+                                        sizes="(max-width: 1024px) 100vw, 58vw"
+                                    />
+                                    <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-1.5 text-center text-[clamp(0.5rem,0.85vw,0.65rem)] font-semibold uppercase tracking-widest text-white/85">
+                                        Firm ↔ client engagement
+                                    </figcaption>
+                                </figure>
+                                <div className="grid min-h-0 shrink-0 grid-cols-3 gap-2 sm:gap-2.5 [height:clamp(6.5rem,22vh,10rem)]">
+                                    <ThumbCaption
+                                        src={img("web_firm_clients.png")}
+                                        alt="Firm Clients CRM with assignees and status"
+                                        caption="CRM"
+                                    />
+                                    <ThumbCaption
+                                        src={img("web_secure_portal_invite.png")}
+                                        alt="Branded Secure Portal invite for clients"
+                                        caption="Portal"
+                                    />
+                                    <ThumbCaption
+                                        src={img("web_firm_service_catalog.png")}
+                                        alt="Firm Service Catalog published templates"
+                                        caption="Catalog"
+                                    />
+                                </div>
                             </div>
                         </div>
-                        <SlideFigure
-                            src={`/vouchap_landing_assets/web_firm_insights.png?v=${V}`}
-                            alt="Firm Insights analytics dashboard"
-                        />
-                    </PosterStack>
+                    </div>
                 </SlideChrome>
             </ShowcaseSection>
 
-            {/* 4 — aim.link platform */}
-            <ShowcaseSection ariaTitleId="slide-4-title">
-                <SlideChrome tone="platform">
-                    <SlideHeader chip="Platform" chipClass="text-violet-200" showVouchapLockup />
-                    <PosterStack>
+            {/* Poster 2 — AI last mile · market scale */}
+            <ShowcaseSection ariaTitleId="poster-2-title">
+                <SlideChrome tone="aimMarket">
+                    <SlideHeader chip="AI · Market" chipClass="text-teal-200" showVouchapLockup />
+                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3">
                         <div className="showcase-hero-panel shrink-0">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-violet-200">aim.link engine</p>
-                            <h2 id="slide-4-title" className="showcase-hero-title mt-1 sm:mt-2">
-                                Ship the stack once—launch every vertical faster
+                            <p className="showcase-lede text-[clamp(0.6rem,1vw,0.78rem)] text-teal-300">Automation · TAM</p>
+                            <h2
+                                id="poster-2-title"
+                                className="showcase-hero-title mt-1 text-[clamp(1.5rem,4.4vw,3.05rem)] leading-[1.06]"
+                            >
+                                AI at the filing last mile—in a massive North American lane
                             </h2>
-                            <p className="showcase-tagline mt-2 text-violet-50/95 sm:mt-3">
-                                Spaces, workflow, semantic AI: Vouchap is tax today; the same core amortizes R&amp;D for the next industry.
+                            <p className="showcase-tagline mt-2 text-[clamp(0.92rem,1.55vw,1.18rem)] leading-snug">
+                                Beyond OCR: classify intent, attach work to the right task, flag gaps{" "}
+                                <strong className="text-white">before</strong> preparer time burns. Non-discretionary compliance
+                                spend exceeds <strong className="text-white">$160B</strong> across North America—mostly small firms
+                                that need packaged AI, not bespoke R&amp;D.
                             </p>
                         </div>
-                        <SlideFigure
-                            src={`/vouchap_landing_assets/web_firm_engagement.png?v=${V}`}
-                            alt="Firm tax engagement with shared todos and Tina assistant"
-                        />
-                    </PosterStack>
-                </SlideChrome>
-            </ShowcaseSection>
 
-            {/* 5 — Service marketplace (product screenshot) */}
-            <ShowcaseSection ariaTitleId="slide-5-title">
-                <SlideChrome tone="marketplace">
-                    <SlideHeader chip="Marketplace" chipClass="text-emerald-200" showVouchapLockup />
-                    <PosterStack>
-                        <div className="showcase-hero-panel shrink-0">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-emerald-200">
-                                Service Marketplace
-                            </p>
-                            <h2 id="slide-5-title" className="showcase-hero-title mt-1 sm:mt-2">
-                                Firms publish SKUs—clients order filing like a product
-                            </h2>
-                            <p className="showcase-tagline mt-2 text-emerald-50/95 sm:mt-3">
-                                USA &amp; Canada templates (1040, T1, T2, 1120-S…), discoverable in-app—demand meets supply inside Vouchap.
-                            </p>
+                        <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
+                            <StatTile label="NA envelope" value="$160B+" hint="Compliance services scale" />
+                            <StatTile label="United States" value="$145.5B" hint="Industry-scale demand" />
+                            <StatTile label="Canada (2024)" value="$30.3B CAD" hint="30,427 firms" />
+                            <StatTile label="Micro firms (CA)" value="74.6%" hint="Under 5 staff" />
                         </div>
-                        <SlideFigure
-                            src={`/vouchap_landing_assets/web_tax_filing_marketplace.png?v=${V}`}
-                            alt="Service Marketplace browsing published firm tax services"
-                            objectFit="contain"
-                        />
-                    </PosterStack>
+
+                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+                            <figure className="relative min-h-[8rem] overflow-hidden rounded-xl border-2 border-teal-500/25 bg-slate-950 shadow-[0_18px_56px_rgba(0,0,0,0.5)]">
+                                <Image
+                                    {...screenshotImage}
+                                    src={img("web_tax_collaboration.png")}
+                                    alt="Tax assistant routing documents to engagement tasks"
+                                    fill
+                                    className="object-contain object-center p-1 sm:p-2"
+                                    sizes="(max-width: 640px) 100vw, 50vw"
+                                />
+                                <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/88 to-transparent px-2 py-1 text-[clamp(0.5rem,0.82vw,0.62rem)] font-semibold uppercase tracking-wider text-teal-100/95">
+                                    Intent → task routing
+                                </figcaption>
+                            </figure>
+                            <figure className="relative min-h-[8rem] overflow-hidden rounded-xl border-2 border-amber-500/25 bg-slate-950 shadow-[0_18px_56px_rgba(0,0,0,0.5)]">
+                                <Image
+                                    {...screenshotImage}
+                                    src={img("web_expenses.png")}
+                                    alt="AI-assisted expense lines and structured categories"
+                                    fill
+                                    className="object-contain object-center p-1 sm:p-2"
+                                    sizes="(max-width: 640px) 100vw, 50vw"
+                                />
+                                <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/88 to-transparent px-2 py-1 text-[clamp(0.5rem,0.82vw,0.62rem)] font-semibold uppercase tracking-wider text-amber-100/95">
+                                    Line-level substance
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
                 </SlideChrome>
             </ShowcaseSection>
 
-            <footer className="snap-start flex min-h-[20vh] flex-col items-center justify-center gap-2 px-6 pb-12 pt-6 text-center text-[0.8125rem] leading-relaxed text-white/45">
-                <p>
-                    Each slide is self-contained (pick any 2–3 for the organizer). 16:9 · vouchap.com/showcase
-                </p>
+            <footer className="snap-start flex min-h-[18vh] flex-col items-center justify-center gap-2 px-6 pb-10 pt-6 text-center text-[0.8125rem] leading-relaxed text-white/45">
+                <p>Two posters · 16:9 · aim.link foundation &amp; AI + market · vouchap.com/showcase</p>
                 <Link href="/" className="text-violet-300 underline-offset-4 hover:text-white hover:underline">
                     vouchap.com
                 </Link>
             </footer>
         </main>
+    );
+}
+
+function ThumbCaption({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+    return (
+        <figure className="relative h-full min-h-0 w-full overflow-hidden rounded-lg border border-white/25 bg-slate-950 shadow-inner">
+            <Image
+                {...screenshotImage}
+                src={src}
+                alt={alt}
+                fill
+                className="object-contain object-center p-0.5"
+                sizes="30vw"
+            />
+            <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-black/70 py-0.5 text-center text-[0.55rem] font-bold uppercase tracking-wider text-white/90 sm:text-[0.6rem]">
+                {caption}
+            </figcaption>
+        </figure>
     );
 }
 
@@ -161,20 +192,11 @@ function ShowcaseSection({ children, ariaTitleId }: { children: ReactNode; ariaT
     );
 }
 
-function PosterStack({ children }: { children: ReactNode }) {
-    return (
-        <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3 sm:gap-3">{children}</div>
-    );
-}
-
 const toneStyles = {
-    violet: "from-[#12081f] via-[#231047] to-[#07050f] border-white/15 shadow-[0_0_88px_rgba(124,58,237,0.28)]",
-    cyan: "from-[#061520] via-[#0c2842] to-[#030810] border-cyan-400/20 shadow-[0_0_80px_rgba(34,211,238,0.18)]",
-    amber: "from-[#140f0a] via-[#241c12] to-[#080604] border-amber-400/22 shadow-[0_0_78px_rgba(245,158,11,0.14)]",
-    platform:
-        "from-[#0e0618] via-[#1a0f32] to-[#040208] border-violet-400/25 shadow-[0_0_92px_rgba(167,139,250,0.22)]",
-    marketplace:
-        "from-[#051510] via-[#0d221c] to-[#030807] border-emerald-400/22 shadow-[0_0_84px_rgba(52,211,153,0.16)]",
+    foundation:
+        "from-[#080612] via-[#181038] to-[#040208] border-violet-500/25 shadow-[0_0_96px_rgba(124,58,237,0.22)]",
+    aimMarket:
+        "from-[#051015] via-[#0f2524] to-[#100805] border-teal-500/20 shadow-[0_0_88px_rgba(45,212,191,0.12)]",
 } as const;
 
 function SlideChrome({ tone, children }: { tone: keyof typeof toneStyles; children: ReactNode }) {
@@ -182,8 +204,8 @@ function SlideChrome({ tone, children }: { tone: keyof typeof toneStyles; childr
         <div
             className={`relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border bg-gradient-to-br p-[3%] sm:p-[3.5%] ${toneStyles[tone]}`}
         >
-            <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-white/[0.06] blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-black/50 blur-3xl" />
+            <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-violet-500/[0.07] blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-black/55 blur-3xl" />
             {children}
         </div>
     );
@@ -232,48 +254,15 @@ function SlideHeader({
             <div className="flex flex-wrap items-center justify-end gap-2">
                 {chip ? (
                     <span
-                        className={`rounded-md border-2 border-white/25 bg-black/60 px-2.5 py-1 text-[clamp(0.6rem,1.1vw,0.78rem)] font-extrabold uppercase tracking-widest backdrop-blur-sm ${chipClass ?? "text-white"}`}
+                        className={`rounded-md border-2 border-white/25 bg-black/60 px-2.5 py-1 text-[clamp(0.58rem,1vw,0.75rem)] font-extrabold uppercase tracking-widest backdrop-blur-sm ${chipClass ?? "text-white"}`}
                     >
                         {chip}
                     </span>
                 ) : null}
-                <span className="hidden rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-[clamp(0.55rem,0.95vw,0.65rem)] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm sm:inline-block">
+                <span className="hidden rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-[clamp(0.52rem,0.92vw,0.64rem)] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm sm:inline-block">
                     Investor
                 </span>
             </div>
-        </div>
-    );
-}
-
-function SlideFigure({
-    src,
-    alt,
-    priority,
-    /** Default contain: no crop/stretch; letterbox on 16:9 frame */
-    objectFit = "contain",
-}: {
-    src: string;
-    alt: string;
-    priority?: boolean;
-    objectFit?: "cover" | "contain";
-}) {
-    return (
-        <div
-            className={`relative min-h-[11rem] flex-1 overflow-hidden rounded-xl border-2 border-white/35 shadow-[0_24px_72px_rgba(0,0,0,0.6)] sm:min-h-[13rem] ${objectFit === "contain" ? "bg-slate-950" : "bg-black/40"}`}
-        >
-            <Image
-                {...screenshotImage}
-                src={src}
-                alt={alt}
-                fill
-                priority={priority}
-                className={
-                    objectFit === "contain"
-                        ? "object-contain object-center p-1 sm:p-2"
-                        : "object-cover object-top"
-                }
-                sizes="(max-width: 1024px) 100vw, min(56vw, 1920px)"
-            />
         </div>
     );
 }
@@ -289,17 +278,15 @@ function PosterFrame({ children }: { children: ReactNode }) {
     );
 }
 
-function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function StatTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
     return (
-        <div className="rounded-xl border-2 border-amber-400/35 bg-black/60 px-2.5 py-2 backdrop-blur-sm sm:px-3 sm:py-2.5">
-            <p className="text-[clamp(0.5rem,0.85vw,0.65rem)] font-extrabold uppercase tracking-wide text-amber-100">
+        <div className="rounded-xl border border-teal-400/30 bg-black/55 px-2 py-2 backdrop-blur-sm sm:px-2.5 sm:py-2">
+            <p className="text-[clamp(0.48rem,0.78vw,0.62rem)] font-extrabold uppercase tracking-wide text-teal-100/90">
                 {label}
             </p>
-            <p className="showcase-hero-title mt-0.5 text-[clamp(1rem,2.4vw,1.75rem)] leading-none tabular-nums">
-                {value}
-            </p>
-            {sub ? (
-                <p className="showcase-tagline mt-0.5 text-[clamp(0.55rem,0.85vw,0.68rem)] text-amber-100/90">{sub}</p>
+            <p className="showcase-hero-title mt-0.5 text-[clamp(0.95rem,2.2vw,1.45rem)] leading-none tabular-nums">{value}</p>
+            {hint ? (
+                <p className="mt-0.5 text-[clamp(0.52rem,0.78vw,0.62rem)] leading-tight text-white/55">{hint}</p>
             ) : null}
         </div>
     );

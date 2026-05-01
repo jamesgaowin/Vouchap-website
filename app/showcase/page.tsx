@@ -6,7 +6,7 @@ import ShowcaseSlides from "@/components/ShowcaseSlides";
 export const metadata: Metadata = {
     title: "Investor Showcase | Vouchap",
     description:
-        "Self-contained 16:9 slides for venue rotation: Vouchap tax CRM, AI last mile, North America market, aim.link platform, and Service Marketplace (SKU catalog)—aim.link + Vouchap branding.",
+        "Two 16:9 investor posters: aim.link platform foundation and Vouchap as the tax vertical for firm–client collaboration; AI for the filing last mile and North American market scale.",
 };
 
 export default function ShowcasePage() {
