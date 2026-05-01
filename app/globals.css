@@ -38,4 +38,27 @@ body {
   .brand-glow {
     @apply shadow-[0_0_40px_rgba(124, 58, 237, 0.3)];
   }
+
+  /* Investor showcase: 10s TV / conference rotation — high contrast + legible at distance */
+  .showcase-text-panel {
+    @apply rounded-2xl border border-white/20 bg-black/60 p-4 shadow-[0_12px_48px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-5 md:p-6;
+  }
+
+  .showcase-title {
+    @apply font-bold tracking-tight text-balance text-white;
+    text-shadow:
+      0 2px 12px rgb(0 0 0 / 0.95),
+      0 4px 28px rgb(0 0 0 / 0.65),
+      0 0 2px rgb(0 0 0 / 1);
+  }
+
+  .showcase-lede {
+    @apply font-semibold uppercase tracking-[0.18em] text-white/95;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.9);
+  }
+
+  .showcase-body {
+    @apply leading-snug text-white/95 text-pretty;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  }
 }
