@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { webCodyAssistant } from "@/lib/landingAssets";
+import { webCodyAssistant, webSecurePortalInvite } from "@/lib/landingAssets";
 
 export default function FirmInviteHighlight() {
   return (
@@ -34,18 +34,18 @@ export default function FirmInviteHighlight() {
         </div>
         <div className="relative flex justify-center lg:justify-end min-w-0">
           <div className="relative w-full max-w-sm group overflow-x-clip px-1 sm:overflow-visible sm:px-0">
-            {/* Cody 批量邀请卡片（主卡） */}
+            {/* Primary: Secure Portal invite landing */}
             <div className="relative z-20 w-[76%] mx-auto rounded-[24px] border border-gray-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl overflow-hidden transition-transform transition-shadow duration-300 ease-out group-hover:-translate-y-1.5 group-hover:-translate-x-1 group-hover:shadow-[0_30px_80px_rgba(15,23,42,0.45)] group-hover:scale-[1.01] hover:z-30 hover:-translate-y-2 hover:-translate-x-1.5 hover:scale-[1.03]">
               <Image
-                src="/vouchap_landing_assets/client_auto_invite.png"
-                alt="Cody assistant batch-sending Secure Portal invites"
-                width={640}
-                height={800}
+                src={webSecurePortalInvite.src}
+                alt="Secure Portal invite landing page with firm branding and continue on web"
+                width={webSecurePortalInvite.width}
+                height={webSecurePortalInvite.height}
                 className="w-full h-auto object-contain"
               />
             </div>
 
-            {/* 邀请落地页卡片（尺寸接近、略小 & 扇形偏转） */}
+            {/* Secondary: Cody client assistant */}
             <div className="absolute top-10 right-[2%] w-[52%] max-w-[280px] rounded-[22px] border border-gray-200 dark:border-white/20 bg-white dark:bg-black/90 shadow-xl overflow-hidden rotate-[14deg] origin-bottom-right transition-transform transition-shadow duration-300 ease-out z-10 group-hover:-translate-y-1.5 group-hover:translate-x-1.5 group-hover:rotate-[10deg] group-hover:scale-[0.99] hover:z-30 hover:-translate-y-2 hover:translate-x-2 hover:rotate-[6deg] hover:scale-[1.03]">
               <Image
                 src={webCodyAssistant.src}
@@ -61,4 +61,3 @@ export default function FirmInviteHighlight() {
     </section>
   );
 }
-

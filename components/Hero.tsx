@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle, Building2, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { webFirmClientsHero } from '@/lib/landingAssets';
+import { webSecurePortalInvite } from '@/lib/landingAssets';
 
 const PLATFORM_BASE = (process.env.NEXT_PUBLIC_WEB_APP_URL || "https://platform.vouchap.com").replace(/\/$/, "");
 const SIGNUP_PATH = process.env.NEXT_PUBLIC_WEB_SIGNUP_PATH || "/register";
@@ -83,19 +83,19 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Firm web product screenshot (Clients + Cody) */}
+          {/* Secure Portal invite landing (branded client entry) */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative flex justify-center lg:justify-end"
           >
-            <div className="w-full max-w-[720px] rounded-[28px] border border-gray-200 dark:border-white/15 bg-gray-100 dark:bg-black shadow-2xl overflow-hidden">
+            <div className="w-full max-w-[420px] rounded-[28px] border border-gray-200 dark:border-white/15 bg-white dark:bg-black shadow-2xl overflow-hidden">
               <Image
-                src={webFirmClientsHero.src}
-                alt="Vouchap firm web app showing Clients workspace with Cody client assistant"
-                width={webFirmClientsHero.width}
-                height={webFirmClientsHero.height}
+                src={webSecurePortalInvite.src}
+                alt="Branded Secure Portal invite page with continue on web, QR code, and app store links"
+                width={webSecurePortalInvite.width}
+                height={webSecurePortalInvite.height}
                 className="w-full h-auto object-contain object-center"
                 priority
               />
