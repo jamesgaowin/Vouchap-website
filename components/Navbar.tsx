@@ -26,6 +26,7 @@ export default function Navbar() {
                     <Link href="/#tax-pains" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Tax season pains</Link>
                     <Link href="/#audience" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">For firms & clients</Link>
                     <Link href="/#roadmap" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Roadmap</Link>
+                    <Link href="/showcase" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Showcase</Link>
                     <Link href="/help" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Help</Link>
                 </div>
 
