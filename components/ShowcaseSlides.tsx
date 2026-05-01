@@ -5,8 +5,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /**
- * Full-viewport slides, 16:9 poster canvas (1920×1080 baseline).
- * Optimized for venue rotation (~10s/slide): bold type, contrast panels, minimal copy.
+ * Full-viewport 16:9 posters. Each slide is intentionally standalone—usable alone for venue rotation (~10s)
+ * or when organizers adopt only 2–3 frames.
  */
 export default function ShowcaseSlides() {
     return (
@@ -14,168 +14,127 @@ export default function ShowcaseSlides() {
             className="h-svh snap-y snap-mandatory overflow-y-scroll scroll-smooth pt-14"
             aria-label="Investor showcase posters"
         >
-            {/* 1 — Firm–client CRM */}
+            {/* 1 — Firm–client CRM (complete poster) */}
             <ShowcaseSection ariaTitleId="slide-1-title">
                 <SlideChrome tone="violet">
-                    <SlideHeader logoPriority />
-                    <div className="relative grid min-h-0 flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-[5%]">
-                        <div className="showcase-text-panel order-2 lg:order-1">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.2vw,0.85rem)] text-violet-200">Vertical CRM</p>
-                            <h1
-                                id="slide-1-title"
-                                className="showcase-title mt-2 text-[clamp(1.5rem,4.2vw,3.5rem)] leading-[1.06]"
-                            >
-                                Tax firms &amp; clients—one shared workspace
+                    <SlideHeader logoPriority showVouchapLockup />
+                    <PosterStack>
+                        <div className="showcase-hero-panel shrink-0">
+                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-violet-200">Tax CRM</p>
+                            <h1 id="slide-1-title" className="showcase-hero-title mt-1 sm:mt-2">
+                                One workspace for your firm and every client
                             </h1>
-                            <p className="showcase-body mt-4 text-[clamp(1rem,1.85vw,1.45rem)]">
-                                <strong>Vouchap</strong> is the CRM for recurring tax engagements: branded intake, client lists, and
-                                shared tasks—no more invoice chaos in email threads.
+                            <p className="showcase-tagline mt-2 text-violet-50/95 sm:mt-3">
+                                Branded intake, client roster, shared tasks—built for recurring tax season, not generic sales CRM.
                             </p>
                         </div>
-                        <div className="order-1 lg:order-2">
-                            <SlideFigure
-                                src="/vouchap_landing_assets/firm_client_details.png"
-                                alt="Firm client profile with tax-year tags and assignee"
-                                priority
-                            />
-                        </div>
-                    </div>
+                        <SlideFigure
+                            src="/vouchap_landing_assets/firm_client_details.png"
+                            alt="Firm client profile with tax-year tags and assignee"
+                            priority
+                        />
+                    </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
 
             {/* 2 — AI last mile */}
             <ShowcaseSection ariaTitleId="slide-2-title">
                 <SlideChrome tone="cyan">
-                    <SlideHeader chip="AI" chipClass="text-cyan-200" />
-                    <div className="relative grid min-h-0 flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-[5%]">
-                        <div className="showcase-text-panel order-2 lg:order-1">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.2vw,0.85rem)] text-cyan-200">Intent, not just OCR</p>
-                            <h2
-                                id="slide-2-title"
-                                className="showcase-title mt-2 text-[clamp(1.45rem,4vw,3.25rem)] leading-[1.06]"
-                            >
-                                The filing last mile—business substance in seconds
+                    <SlideHeader chip="AI" chipClass="text-cyan-200" showVouchapLockup />
+                    <PosterStack>
+                        <div className="showcase-hero-panel shrink-0">
+                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-cyan-200">Intent layer</p>
+                            <h2 id="slide-2-title" className="showcase-hero-title mt-1 sm:mt-2">
+                                AI closes the filing last mile—not just OCR
                             </h2>
-                            <p className="showcase-body mt-4 text-[clamp(1rem,1.75vw,1.35rem)]">
-                                AI reads receipts <strong>and</strong> intent: categories aligned to the client profile, gaps flagged
-                                before the preparer sees the queue—more returns per senior hour.
+                            <p className="showcase-tagline mt-2 text-cyan-50/95 sm:mt-3">
+                                Understands expense substance, checks what is missing, routes work before it hits the preparer queue.
                             </p>
                         </div>
-                        <div className="order-1 lg:order-2">
-                            <SlideFigure
-                                src="/vouchap_landing_assets/client_upload_tasks.png"
-                                alt="Client task checklist for tax documents"
-                            />
-                        </div>
-                    </div>
+                        <SlideFigure
+                            src="/vouchap_landing_assets/client_upload_tasks.png"
+                            alt="Client checklist for W-2 and tax documents"
+                        />
+                    </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
 
             {/* 3 — Market */}
             <ShowcaseSection ariaTitleId="slide-3-title">
                 <SlideChrome tone="amber">
-                    <SlideHeader chip="Market" chipClass="text-amber-200" />
-                    <div className="relative grid min-h-0 flex-1 grid-cols-1 items-stretch gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-[4%]">
-                        <div className="showcase-text-panel flex flex-col justify-center">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.2vw,0.85rem)] text-amber-200">North America</p>
-                            <h2
-                                id="slide-3-title"
-                                className="showcase-title mt-2 text-[clamp(1.4rem,3.6vw,2.85rem)] leading-[1.08]"
-                            >
-                                Massive compliance spend—built for AI leverage
+                    <SlideHeader chip="Market" chipClass="text-amber-200" showVouchapLockup />
+                    <PosterStack>
+                        <div className="showcase-hero-panel shrink-0">
+                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-amber-200">North America</p>
+                            <h2 id="slide-3-title" className="showcase-hero-title mt-1 sm:mt-2">
+                                A $160B+ compliance arena—micro-firms need packaged AI
                             </h2>
-                            <p className="showcase-body mt-3 text-[clamp(0.95rem,1.55vw,1.2rem)]">
-                                Non-discretionary services; micro-firms dominate—ideal wedge for packaged AI.
+                            <p className="showcase-tagline mt-2 text-amber-50/95 sm:mt-3">
+                                Mandatory, recurring spend; most practices are small teams—ideal wedge for Vouchap.
                             </p>
-                            <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-2">
-                                <StatCard label="NA envelope" value="$160B+" />
-                                <StatCard label="US market" value="$145.5B" />
-                                <StatCard label="Canada ’24" value="$30.3B CAD" />
-                                <StatCard label="CA micro firms" value="74.6%" sub="under 5 staff" />
+                            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-3 md:grid-cols-4">
+                                <StatTile label="NA scale" value="$160B+" />
+                                <StatTile label="US" value="$145.5B" />
+                                <StatTile label="Canada ’24" value="$30.3B" />
+                                <StatTile label="CA micro" value="74.6%" sub="Under 5 staff" />
                             </div>
                         </div>
-                        <div className="flex min-h-0 items-center">
-                            <SlideFigure src="/dashboard.png" alt="Firm workspace dashboard overview" />
-                        </div>
-                    </div>
+                        <SlideFigure src="/dashboard.png" alt="Firm dashboard workspace" />
+                    </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
 
             {/* 4 — aim.link platform */}
             <ShowcaseSection ariaTitleId="slide-4-title">
                 <SlideChrome tone="platform">
-                    <SlideHeader chip="Platform" chipClass="text-violet-200" />
-                    <div className="relative grid min-h-0 flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-[5%]">
-                        <div className="showcase-text-panel order-2 lg:order-1">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.2vw,0.85rem)] text-violet-200">aim.link</p>
-                            <h2
-                                id="slide-4-title"
-                                className="showcase-title mt-2 text-[clamp(1.45rem,3.9vw,3.1rem)] leading-[1.06]"
-                            >
-                                One engine—Vouchap is the tax vertical
+                    <SlideHeader chip="Platform" chipClass="text-violet-200" showVouchapLockup />
+                    <PosterStack>
+                        <div className="showcase-hero-panel shrink-0">
+                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-violet-200">aim.link engine</p>
+                            <h2 id="slide-4-title" className="showcase-hero-title mt-1 sm:mt-2">
+                                Ship the stack once—launch every vertical faster
                             </h2>
-                            <p className="showcase-body mt-4 text-[clamp(1rem,1.7vw,1.3rem)]">
-                                Spaces, workflow, and semantic layers ship once; each new vertical reuses the stack—
-                                <strong>lower marginal R&amp;D</strong>, faster revenue than point tools.
+                            <p className="showcase-tagline mt-2 text-violet-50/95 sm:mt-3">
+                                Spaces, workflow, semantic AI: Vouchap is tax today; the same core amortizes R&amp;D for the next industry.
                             </p>
-                            <ul className="showcase-body mt-4 space-y-2 text-[clamp(0.95rem,1.45vw,1.15rem)]">
-                                <li className="flex gap-2">
-                                    <span className="text-violet-300">●</span>
-                                    Isolated firm/client data architecture
-                                </li>
-                                <li className="flex gap-2">
-                                    <span className="text-violet-300">●</span>
-                                    Multimodal automation &amp; task fabric
-                                </li>
-                                <li className="flex gap-2">
-                                    <span className="text-violet-300">●</span>
-                                    Policy-aware prompts for CRA / IRS workflows
-                                </li>
-                            </ul>
                         </div>
-                        <div className="order-1 lg:order-2">
-                            <SlideFigure
-                                src="/vouchap_landing_assets/shared_tax_project_todo.png"
-                                alt="Shared tax project board with firm and client tasks"
-                            />
-                        </div>
-                    </div>
+                        <SlideFigure
+                            src="/vouchap_landing_assets/shared_tax_project_todo.png"
+                            alt="Shared tax project board for firm and client"
+                        />
+                    </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
 
-            {/* 5 — Tax filing marketplace */}
+            {/* 5 — Service marketplace (product screenshot) */}
             <ShowcaseSection ariaTitleId="slide-5-title">
                 <SlideChrome tone="marketplace">
-                    <SlideHeader chip="Growth" chipClass="text-emerald-200" />
-                    <div className="relative grid min-h-0 flex-1 grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-[5%]">
-                        <div className="showcase-text-panel order-2 lg:order-1">
-                            <p className="showcase-lede text-[clamp(0.65rem,1.2vw,0.85rem)] text-emerald-200">
-                                Tax filing marketplace
+                    <SlideHeader chip="Marketplace" chipClass="text-emerald-200" showVouchapLockup />
+                    <PosterStack>
+                        <div className="showcase-hero-panel shrink-0">
+                            <p className="showcase-lede text-[clamp(0.65rem,1.15vw,0.8rem)] text-emerald-200">
+                                Service Marketplace
                             </p>
-                            <h2
-                                id="slide-5-title"
-                                className="showcase-title mt-2 text-[clamp(1.45rem,3.9vw,3.1rem)] leading-[1.06]"
-                            >
-                                Publish templates—clients order filing in one click
+                            <h2 id="slide-5-title" className="showcase-hero-title mt-1 sm:mt-2">
+                                Firms publish SKUs—clients order filing like a product
                             </h2>
-                            <p className="showcase-body mt-4 text-[clamp(1rem,1.7vw,1.3rem)]">
-                                Firms publish <strong>service templates</strong> (scopes, bundles, pricing signals). Clients discover the
-                                right offer and <strong>place an order</strong> for tax preparation—demand meets supply inside Vouchap,
-                                not only through referrals.
+                            <p className="showcase-tagline mt-2 text-emerald-50/95 sm:mt-3">
+                                USA &amp; Canada templates (1040, T1, T2, 1120-S…), discoverable in-app—demand meets supply inside Vouchap.
                             </p>
                         </div>
-                        <div className="order-1 lg:order-2">
-                            <SlideFigure
-                                src="/vouchap_landing_assets/secure_portal_invitation.png"
-                                alt="Branded client invitation to firm portal and services"
-                            />
-                        </div>
-                    </div>
+                        <SlideFigure
+                            src="/vouchap_landing_assets/service_marketplace.png"
+                            alt="Service Marketplace with US and Canada tax service catalog cards"
+                            objectFit="contain"
+                        />
+                    </PosterStack>
                 </SlideChrome>
             </ShowcaseSection>
 
-            <footer className="snap-start flex min-h-[22vh] flex-col items-center justify-center gap-2 px-6 pb-12 pt-6 text-center text-sm text-white/50">
-                <p>16:9 poster frames · five slides · vouchap.com/showcase</p>
+            <footer className="snap-start flex min-h-[20vh] flex-col items-center justify-center gap-2 px-6 pb-12 pt-6 text-center text-[0.8125rem] leading-relaxed text-white/45">
+                <p>
+                    Each slide is self-contained (pick any 2–3 for the organizer). 16:9 · vouchap.com/showcase
+                </p>
                 <Link href="/" className="text-violet-300 underline-offset-4 hover:text-white hover:underline">
                     vouchap.com
                 </Link>
@@ -184,16 +143,10 @@ export default function ShowcaseSlides() {
     );
 }
 
-function ShowcaseSection({
-    children,
-    ariaTitleId,
-}: {
-    children: ReactNode;
-    ariaTitleId: string;
-}) {
+function ShowcaseSection({ children, ariaTitleId }: { children: ReactNode; ariaTitleId: string }) {
     return (
         <section
-            className="snap-start snap-always flex min-h-[calc(100svh-3.5rem)] items-center justify-center px-3 py-6 sm:px-6"
+            className="snap-start snap-always flex min-h-[calc(100svh-3.5rem)] items-center justify-center px-2 py-5 sm:px-5"
             aria-labelledby={ariaTitleId}
         >
             <PosterFrame>{children}</PosterFrame>
@@ -201,29 +154,29 @@ function ShowcaseSection({
     );
 }
 
+function PosterStack({ children }: { children: ReactNode }) {
+    return (
+        <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3 sm:gap-3">{children}</div>
+    );
+}
+
 const toneStyles = {
-    violet: "from-[#1a0a2e] via-[#2d1b4e] to-[#0f172a] border-white/10 shadow-[0_0_80px_rgba(124,58,237,0.22)]",
-    cyan: "from-[#0a1828] via-[#0f2847] to-[#050f18] border-cyan-500/25 shadow-[0_0_70px_rgba(34,211,238,0.14)]",
-    amber: "from-[#1a1410] via-[#2a2218] to-[#0c0906] border-amber-500/20 shadow-[0_0_72px_rgba(245,158,11,0.1)]",
+    violet: "from-[#12081f] via-[#231047] to-[#07050f] border-white/15 shadow-[0_0_88px_rgba(124,58,237,0.28)]",
+    cyan: "from-[#061520] via-[#0c2842] to-[#030810] border-cyan-400/20 shadow-[0_0_80px_rgba(34,211,238,0.18)]",
+    amber: "from-[#140f0a] via-[#241c12] to-[#080604] border-amber-400/22 shadow-[0_0_78px_rgba(245,158,11,0.14)]",
     platform:
-        "from-[#12081f] via-[#1e1035] to-[#07040c] border-violet-400/22 shadow-[0_0_88px_rgba(167,139,250,0.16)]",
+        "from-[#0e0618] via-[#1a0f32] to-[#040208] border-violet-400/25 shadow-[0_0_92px_rgba(167,139,250,0.22)]",
     marketplace:
-        "from-[#061a14] via-[#0f2922] to-[#050a08] border-emerald-500/25 shadow-[0_0_80px_rgba(52,211,153,0.12)]",
+        "from-[#051510] via-[#0d221c] to-[#030807] border-emerald-400/22 shadow-[0_0_84px_rgba(52,211,153,0.16)]",
 } as const;
 
-function SlideChrome({
-    tone,
-    children,
-}: {
-    tone: keyof typeof toneStyles;
-    children: ReactNode;
-}) {
+function SlideChrome({ tone, children }: { tone: keyof typeof toneStyles; children: ReactNode }) {
     return (
         <div
-            className={`relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border bg-gradient-to-br p-[4%] ${toneStyles[tone]}`}
+            className={`relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border bg-gradient-to-br p-[3%] sm:p-[3.5%] ${toneStyles[tone]}`}
         >
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-black/40 blur-3xl" />
+            <div className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-white/[0.06] blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-black/50 blur-3xl" />
             {children}
         </div>
     );
@@ -233,31 +186,52 @@ function SlideHeader({
     chip,
     chipClass,
     logoPriority,
+    showVouchapLockup,
 }: {
     chip?: string;
     chipClass?: string;
     logoPriority?: boolean;
+    showVouchapLockup?: boolean;
 }) {
     return (
-        <div className="relative z-[1] flex shrink-0 flex-wrap items-center justify-between gap-3">
-            <Image
-                src="/partner-aimlink-dark.png"
-                alt="aim.link"
-                width={200}
-                height={48}
-                className="h-9 w-auto object-contain brightness-110 sm:h-11"
-                priority={logoPriority}
-            />
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="relative z-[1] flex shrink-0 flex-wrap items-center justify-between gap-2 sm:gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-4">
+                <Image
+                    src="/partner-aimlink-dark.png"
+                    alt="aim.link"
+                    width={200}
+                    height={48}
+                    className="h-8 w-auto shrink-0 object-contain brightness-110 sm:h-10"
+                    priority={logoPriority}
+                />
+                {showVouchapLockup ? (
+                    <>
+                        <span className="hidden h-8 w-px shrink-0 bg-white/25 sm:block" aria-hidden />
+                        <div className="flex items-center gap-2">
+                            <Image
+                                src="/logo.png"
+                                alt="Vouchap"
+                                width={40}
+                                height={40}
+                                className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
+                            />
+                            <span className="font-poppins text-base font-bold tracking-tight text-white sm:text-lg">
+                                Vouchap
+                            </span>
+                        </div>
+                    </>
+                ) : null}
+            </div>
+            <div className="flex flex-wrap items-center justify-end gap-2">
                 {chip ? (
                     <span
-                        className={`rounded-md border border-white/20 bg-black/45 px-2.5 py-1 text-[clamp(0.65rem,1.15vw,0.8rem)] font-bold uppercase tracking-widest backdrop-blur-sm ${chipClass ?? "text-white/90"}`}
+                        className={`rounded-md border-2 border-white/25 bg-black/60 px-2.5 py-1 text-[clamp(0.6rem,1.1vw,0.78rem)] font-extrabold uppercase tracking-widest backdrop-blur-sm ${chipClass ?? "text-white"}`}
                     >
                         {chip}
                     </span>
                 ) : null}
-                <span className="hidden rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[clamp(0.55rem,1vw,0.72rem)] font-semibold uppercase tracking-widest text-white/90 backdrop-blur-sm sm:inline-block">
-                    Investor showcase
+                <span className="hidden rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-[clamp(0.55rem,0.95vw,0.65rem)] font-bold uppercase tracking-widest text-white/90 backdrop-blur-sm sm:inline-block">
+                    Investor
                 </span>
             </div>
         </div>
@@ -268,20 +242,28 @@ function SlideFigure({
     src,
     alt,
     priority,
+    objectFit = "cover",
 }: {
     src: string;
     alt: string;
     priority?: boolean;
+    objectFit?: "cover" | "contain";
 }) {
     return (
-        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl border border-white/25 shadow-[0_16px_56px_rgba(0,0,0,0.5)] lg:aspect-[16/10]">
+        <div
+            className={`relative min-h-[11rem] flex-1 overflow-hidden rounded-xl border-2 border-white/35 shadow-[0_24px_72px_rgba(0,0,0,0.6)] sm:min-h-[13rem] ${objectFit === "contain" ? "bg-slate-950" : "bg-black/40"}`}
+        >
             <Image
                 src={src}
                 alt={alt}
                 fill
                 priority={priority}
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 96vw, 42vw"
+                className={
+                    objectFit === "contain"
+                        ? "object-contain object-left object-top p-1 sm:p-2"
+                        : "object-cover object-top"
+                }
+                sizes="(max-width: 1024px) 100vw, 56vw"
             />
         </div>
     );
@@ -290,7 +272,7 @@ function SlideFigure({
 function PosterFrame({ children }: { children: ReactNode }) {
     return (
         <div
-            className="flex w-[min(100vw-1rem,calc((100svh-5.5rem)*16/9))] shrink-0 items-center justify-center"
+            className="flex w-[min(100vw-0.75rem,calc((100svh-5.5rem)*16/9))] shrink-0 items-center justify-center"
             style={{ aspectRatio: "16 / 9" }}
         >
             <div className="flex h-full min-h-0 w-full flex-col">{children}</div>
@@ -298,12 +280,18 @@ function PosterFrame({ children }: { children: ReactNode }) {
     );
 }
 
-function StatCard({ label, value, sub }: { label: string; value: string; sub?: string }) {
+function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
     return (
-        <div className="rounded-xl border border-amber-400/25 bg-black/55 p-3 backdrop-blur-sm sm:p-3.5">
-            <p className="text-[clamp(0.55rem,1vw,0.72rem)] font-bold uppercase tracking-wide text-amber-100/90">{label}</p>
-            <p className="showcase-title mt-1 text-[clamp(1.15rem,2.6vw,1.85rem)] tabular-nums">{value}</p>
-            {sub ? <p className="showcase-body mt-0.5 text-[clamp(0.6rem,0.95vw,0.75rem)] text-white/80">{sub}</p> : null}
+        <div className="rounded-xl border-2 border-amber-400/35 bg-black/60 px-2.5 py-2 backdrop-blur-sm sm:px-3 sm:py-2.5">
+            <p className="text-[clamp(0.5rem,0.85vw,0.65rem)] font-extrabold uppercase tracking-wide text-amber-100">
+                {label}
+            </p>
+            <p className="showcase-hero-title mt-0.5 text-[clamp(1rem,2.4vw,1.75rem)] leading-none tabular-nums">
+                {value}
+            </p>
+            {sub ? (
+                <p className="showcase-tagline mt-0.5 text-[clamp(0.55rem,0.85vw,0.68rem)] text-amber-100/90">{sub}</p>
+            ) : null}
         </div>
     );
 }

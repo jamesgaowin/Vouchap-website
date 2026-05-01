@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import FirmInviteHighlight from "@/components/FirmInviteHighlight";
+import ServiceMarketplaceHighlight from "@/components/ServiceMarketplaceHighlight";
 import TaxPainSolutions from "@/components/TaxPainSolutions";
 import TargetAudience from "@/components/TargetAudience";
 import Roadmap from "@/components/Roadmap";
@@ -19,6 +20,7 @@ export default function Home() {
             <Hero />
             <Features />
             <FirmInviteHighlight />
+            <ServiceMarketplaceHighlight />
             <TaxPainSolutions />
             <TargetAudience />
             <Roadmap />
