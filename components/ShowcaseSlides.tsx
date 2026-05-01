@@ -29,26 +29,31 @@ export default function ShowcaseSlides() {
             <ShowcaseSection ariaTitleId="poster-a-title">
                 <SlideChrome tone="violet">
                     <SlideHeader chip="A · TAM & proof" chipClass="text-violet-200" logoPriority showVouchapLockup />
-                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3">
-                        <MergedBanner id="poster-a-title" />
-                        <StatRow />
-                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 lg:grid-cols-12 lg:gap-3">
+                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-1.5 sm:mt-3">
+                        <div className="shrink-0">
+                            <MergedBanner id="poster-a-title" />
+                        </div>
+                        <div className="shrink-0">
+                            <StatRow />
+                        </div>
+                        {/* Fixed cap height so Insights + siblings never eat the poster (was flex-1 + fill → full-screen) */}
+                        <div className="grid min-h-0 shrink-0 grid-cols-3 gap-1.5 sm:gap-2 lg:grid-cols-12 lg:gap-3 h-[clamp(6.5rem,22vh,11rem)] sm:h-[clamp(8rem,26vh,13rem)] lg:h-[clamp(8.5rem,28vh,14rem)]">
                             <Shot
-                                className="lg:col-span-5"
+                                className="h-full min-h-0 lg:col-span-5"
                                 src={img("web_firm_insights.png")}
                                 alt="Firm Insights dashboard"
                                 caption="Scale & pipeline"
                                 sizes="45vw"
                             />
                             <Shot
-                                className="lg:col-span-4"
+                                className="h-full min-h-0 lg:col-span-4"
                                 src={img("web_tax_collaboration.png")}
                                 alt="Tax assistant routing documents to tasks"
                                 caption="Intent → task"
                                 sizes="38vw"
                             />
                             <Shot
-                                className="lg:col-span-3"
+                                className="h-full min-h-0 lg:col-span-3"
                                 src={img("web_expenses.png")}
                                 alt="Structured expense lines"
                                 caption="Line substance"
@@ -96,16 +101,20 @@ export default function ShowcaseSlides() {
             <ShowcaseSection ariaTitleId="poster-c-title">
                 <SlideChrome tone="teal">
                     <SlideHeader chip="C · AI depth" chipClass="text-teal-200" showVouchapLockup />
-                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3">
-                        <MergedBanner id="poster-c-title" />
-                        <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-1.5 sm:mt-3">
+                        <div className="shrink-0">
+                            <MergedBanner id="poster-c-title" />
+                        </div>
+                        <div className="grid min-h-0 shrink-0 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 h-[clamp(7.5rem,26vh,12rem)] sm:h-[clamp(8.5rem,30vh,14rem)]">
                             <Shot
+                                className="h-full min-h-0"
                                 src={img("web_tax_collaboration.png")}
                                 alt="Document routing to engagement tasks"
                                 caption="Last mile: classify & attach"
                                 sizes="50vw"
                             />
                             <Shot
+                                className="h-full min-h-0"
                                 src={img("web_expenses.png")}
                                 alt="Expense categorization"
                                 caption="Beyond OCR: business lines"
@@ -233,7 +242,7 @@ function Shot({
 }) {
     return (
         <figure
-            className={`relative overflow-hidden rounded-xl border border-white/30 bg-slate-950 shadow-lg ${className ?? "min-h-[6rem]"}`}
+            className={`relative min-h-0 overflow-hidden rounded-xl border border-white/30 bg-slate-950 shadow-lg ${className ?? "min-h-[6rem]"}`}
         >
             <Image
                 {...screenshotImage}
