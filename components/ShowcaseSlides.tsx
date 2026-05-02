@@ -2,376 +2,424 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ASSET_V } from "@/lib/landingAssets";
 import { screenshotImage } from "@/lib/screenshotImage";
 
 const V = ASSET_V;
 const img = (path: string) => `/vouchap_landing_assets/${path}?v=${V}`;
 
-/** One merged story: aim.link base → Vouchap vertical (firm ↔ client) · AI last mile · NA scale */
-const MERGED = {
-    head: "aim.link → Vouchap · AI tax collaboration at national scale",
-    sub: "One stack for firms & clients — intent beyond OCR — $160B+ North America lane.",
+/** `public/logo.png` — transparent PNG, no background fill in layout. Bump cache when file is replaced. */
+const VOUCHAP_LOGO_MARK = "/logo.png";
+const VOUCHAP_LOGO_V = "20260501b";
+
+/** Poster QR — scan to open mail client for jamesgao@aim.link */
+const SHOWCASE_QR_MAILTO = "mailto:jamesgao@aim.link";
+
+/** Poster footer — platform (centered inside card) */
+const SHOWCASE_PLATFORM_URL = "https://platform.vouchap.com/";
+
+/** Same fallbacks as `app/client-join/page.tsx` — override via NEXT_PUBLIC_* */
+const APP_STORE_URL =
+    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
+    "https://apps.apple.com/app/vouchap";
+
+const PLAY_STORE_URL =
+    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
+    "https://play.google.com/store/apps";
+
+const COPY = {
+    /** Core strategy — implementation & value (primary headline) */
+    titleEn: "AI Implementation: Solving the Last Mile of Tax Filing Collaboration",
+    /** Technical substrate — brand written lowercase: aim.link */
+    subtitleLead:
+        "Based on aim.link — The Intelligent Collaborative Infrastructure — in tax filing collaboration scenarios.",
+    pillars: [
+        {
+            phaseEn: "Foundation",
+            name: "aim.link",
+            lineEn: "Intelligent collaborative infrastructure — the base everything runs on.",
+        },
+        {
+            phaseEn: "Application",
+            name: "Vouchap",
+            lineEn: "AI-driven tax portal for firms and clients, native to that stack.",
+        },
+        {
+            phaseEn: "Innovation",
+            name: "The Last Mile Re-engineered",
+            lineEn: "Solving the final mile of tax coordination with AI.",
+        },
+    ],
+    tamHead: "Total Addressable Market (TAM): $175.8B+",
+    tamLine: "USA: $145.5B | Canada: $30.3B",
+    tamNote: "(Based on IBISWorld & Statista Tax Services Analytics)",
 } as const;
 
 /**
- * Four 16:9 layout variants of the same merged pitch (scroll-snap).
- * Pick one frame for export / venue rotation.
+ * Investor poster — “Power & Implementation” dual-core:
+ * deep navy + aurora green / tech blue; right column = three stacked layers (no framed “aim.link OS” plate).
+ * Brand token “aim.link” is always lowercase in copy.
+ * Top: aim.link header + centered Vouchap hero; right: shots + compact trapezoid plinth (half-scale logos).
  */
 export default function ShowcaseSlides() {
-    return (
-        <main
-            className="h-svh snap-y snap-mandatory overflow-y-scroll scroll-smooth pt-14"
-            aria-label="Investor showcase posters"
-        >
-            {/* Variant A — TAM + proof strip (numbers + dashboard + AI shots) */}
-            <ShowcaseSection ariaTitleId="poster-a-title">
-                <SlideChrome tone="violet">
-                    <SlideHeader chip="A · TAM & proof" chipClass="text-violet-200" logoPriority showVouchapLockup />
-                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-1.5 sm:mt-3">
-                        <div className="shrink-0">
-                            <MergedBanner id="poster-a-title" />
-                        </div>
-                        <div className="shrink-0">
-                            <StatRow />
-                        </div>
-                        {/* Fixed cap height so Insights + siblings never eat the poster (was flex-1 + fill → full-screen) */}
-                        <div className="grid min-h-0 shrink-0 grid-cols-3 gap-1.5 sm:gap-2 lg:grid-cols-12 lg:gap-3 h-[clamp(6.5rem,22vh,11rem)] sm:h-[clamp(8rem,26vh,13rem)] lg:h-[clamp(8.5rem,28vh,14rem)]">
-                            <Shot
-                                className="h-full min-h-0 lg:col-span-5"
-                                src={img("web_firm_insights.png")}
-                                alt="Firm Insights dashboard"
-                                caption="Scale & pipeline"
-                                sizes="45vw"
-                            />
-                            <Shot
-                                className="h-full min-h-0 lg:col-span-4"
-                                src={img("web_tax_collaboration.png")}
-                                alt="Tax assistant routing documents to tasks"
-                                caption="Intent → task"
-                                sizes="38vw"
-                            />
-                            <Shot
-                                className="h-full min-h-0 lg:col-span-3"
-                                src={img("web_expenses.png")}
-                                alt="Structured expense lines"
-                                caption="Line substance"
-                                sizes="28vw"
-                            />
-                        </div>
-                    </div>
-                </SlideChrome>
-            </ShowcaseSection>
+    const [posterPointerInside, setPosterPointerInside] = useState(false);
 
-            {/* Variant B — Collaboration hero + rim strip */}
-            <ShowcaseSection ariaTitleId="poster-b-title">
-                <SlideChrome tone="indigo">
-                    <SlideHeader chip="B · Collaboration" chipClass="text-indigo-200" showVouchapLockup />
-                    <div className="relative z-[1] mt-2 grid min-h-0 flex-1 grid-cols-1 content-start gap-2 lg:grid-cols-12 lg:gap-3">
-                        <div className="showcase-hero-panel flex flex-col justify-center lg:col-span-4">
-                            <MergedBanner id="poster-b-title" compact />
-                            <div className="mt-3 flex flex-wrap gap-2">
-                                <Chip>Platform</Chip>
-                                <Chip>AI last mile</Chip>
-                                <Chip>$160B+ NA</Chip>
+    return (
+        <main className="flex min-h-[100svh] snap-start flex-col items-center justify-center overflow-y-auto px-3 py-4 sm:px-6 sm:py-8" aria-labelledby="showcase-main-title-en">
+            <section className="flex w-full flex-1 flex-col items-center justify-center" aria-label="Dual-core investor poster">
+                <PosterFrame>
+                    <div
+                        role="presentation"
+                        onMouseEnter={() => setPosterPointerInside(true)}
+                        onMouseLeave={() => setPosterPointerInside(false)}
+                        onTouchStartCapture={() => setPosterPointerInside(true)}
+                        className="showcase-dualcore-bg relative flex h-full min-h-0 w-full flex-col overflow-visible rounded-[1.25rem] border border-sky-500/10 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.75)] sm:rounded-[1.75rem]"
+                    >
+                        {/* Soft vignette + breathing room */}
+                        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(255,255,255,0.04),transparent_60%)]" />
+
+                        <div className="relative z-[1] flex min-h-0 flex-1 flex-col gap-1.5 overflow-visible px-[4%] pb-[4%] pt-2 sm:gap-3 sm:px-[5%] sm:pb-[5%] sm:pt-2.5 lg:gap-4">
+                            {/* Top row — aim.link left (nudged further left); close → home on top-right when pointer on poster */}
+                            <header className="-mb-2.5 flex w-full shrink-0 items-start justify-between gap-3 pt-2.5 sm:-mb-3 sm:pt-3">
+                                <div className="-translate-x-2 shrink-0 sm:-translate-x-3 md:-translate-x-4">
+                                    <Image
+                                        src="/partner-aimlink-dark.png"
+                                        alt="aim.link"
+                                        width={200}
+                                        height={48}
+                                        className="h-6 w-auto object-contain opacity-90 sm:h-8"
+                                        priority
+                                    />
+                                </div>
+                                <Link
+                                    href="/"
+                                    aria-label="Close and return to site home"
+                                    tabIndex={posterPointerInside ? 0 : -1}
+                                    className={`inline-flex h-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/15 bg-white/[0.06] text-white/90 shadow-sm transition-[max-width,opacity,transform,padding,border-color] duration-200 hover:bg-white/12 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:h-9 ${
+                                        posterPointerInside
+                                            ? "pointer-events-auto max-w-[3rem] translate-x-0 px-2 opacity-100 sm:max-w-[3rem] sm:px-2.5"
+                                            : "pointer-events-none max-w-0 translate-x-2 border-transparent px-0 opacity-0"
+                                    }`}
+                                >
+                                    <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                                        <path d="M18 6L6 18" />
+                                        <path d="M6 6l12 12" />
+                                    </svg>
+                                </Link>
+                            </header>
+
+                            {/* Centered Vouchap lockup (hero) — keep at top; trapezoid uses smaller duplicate */}
+                            <div className="flex shrink-0 justify-center pt-0">
+                                <div className="flex items-center gap-3 sm:gap-4 lg:gap-5">
+                                    <Image
+                                        src={`${VOUCHAP_LOGO_MARK}?v=${VOUCHAP_LOGO_V}`}
+                                        alt="Vouchap"
+                                        width={128}
+                                        height={128}
+                                        className="h-[4.25rem] w-auto shrink-0 object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:h-[4.75rem] lg:h-[5.25rem]"
+                                        priority
+                                    />
+                                    <span
+                                        className="font-poppins font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-[#c4b5fd] to-[#7c3aed]"
+                                        style={{ fontSize: "clamp(1.75rem, 5vw, 3.1rem)" }}
+                                    >
+                                        Vouchap
+                                    </span>
+                                </div>
+                            </div>
+
+                            {/* Main headline — primary slogan */}
+                            <div className="shrink-0 px-1 text-center">
+                                <h1
+                                    id="showcase-main-title-en"
+                                    className="text-balance font-bold leading-[1.12] text-white"
+                                    style={{ fontSize: "clamp(1.25rem, 3.6vw, 2.35rem)" }}
+                                >
+                                    {COPY.titleEn}
+                                </h1>
+                            </div>
+
+                            {/* Secondary line — infrastructure (single line; scroll horizontally on narrow viewports) */}
+                            <div className="shrink-0 border-y border-white/[0.06] py-3 text-center sm:py-4">
+                                <div className="overflow-x-auto px-1">
+                                    <p
+                                        className="mx-auto w-max whitespace-nowrap font-medium leading-snug text-sky-100/90"
+                                        style={{ fontSize: "clamp(0.78rem, 1.45vw, 1.05rem)" }}
+                                    >
+                                        {COPY.subtitleLead}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {/* Mid: trilogy + product strip */}
+                            <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
+                                {/* Shift trilogy column down; pb clears overlap with TAM row below on lg */}
+                                <div className="flex flex-col justify-center gap-4 pb-12 pt-6 sm:pb-14 sm:pt-8 lg:col-span-5 lg:pb-16 lg:pt-10">
+                                    {COPY.pillars.map((p) => {
+                                        const isBrand = p.name === "aim.link" || p.name === "Vouchap";
+                                        return (
+                                            <div key={p.phaseEn} className="space-y-1.5 border-l-2 border-emerald-400/35 pl-4">
+                                                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-sky-300/70">{p.phaseEn}</p>
+                                                <p
+                                                    className={
+                                                        isBrand
+                                                            ? "font-extrabold tracking-tight text-white"
+                                                            : "text-[0.95rem] font-semibold text-white sm:text-base"
+                                                    }
+                                                    style={
+                                                        isBrand
+                                                            ? { fontSize: "clamp(1.2rem, 2.75vw, 1.9rem)", lineHeight: 1.15 }
+                                                            : undefined
+                                                    }
+                                                >
+                                                    {p.name}
+                                                </p>
+                                                <p className="text-[0.82rem] leading-snug text-emerald-100/85 sm:text-[0.88rem]">{p.lineEn}</p>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+
+                                {/* Less pt = shots + trapezoids sit higher (do not shrink column width — breaks 3-up row) */}
+                                <div className="relative flex min-h-[16rem] flex-col justify-start overflow-visible pt-6 sm:pt-8 lg:col-span-7 lg:min-h-0 lg:pt-10">
+                                    <ShowcaseTripleStack />
+                                </div>
+                            </div>
+
+                            {/* Flow gap between mid grid and TAM — nudge TAM / total block downward */}
+                            <div className="h-40 w-full shrink-0 sm:h-44 lg:h-48" aria-hidden />
+
+                            {/* TAM + platform: mt-auto pins block to card bottom like before; spacer above stays small */}
+                            <div className="mt-auto flex w-full shrink-0 flex-col">
+                                <div className="relative z-[2] mt-12 flex min-h-0 shrink-0 flex-col gap-3 overflow-visible border-t border-white/[0.06] pt-16 pb-2 sm:mt-14 sm:flex-row sm:items-end sm:justify-between sm:gap-5 sm:pt-[4.25rem] sm:pb-3 lg:mt-16 lg:pt-[4.75rem]">
+                                    <div className="max-w-xl space-y-1.5 pr-0 sm:pr-36">
+                                        {/* ~1.3× vs prior 0.8/0.9 / 0.75/0.82 / 0.7 rem */}
+                                        <p className="text-[1.04rem] font-semibold tracking-wide text-white sm:text-[1.17rem]">{COPY.tamHead}</p>
+                                        <p className="font-mono text-[0.975rem] tabular-nums text-emerald-200/90 sm:text-[1.065rem]">{COPY.tamLine}</p>
+                                        <div className="max-w-full overflow-x-auto">
+                                            <p className="whitespace-nowrap text-[0.91rem] italic text-white/35">{COPY.tamNote}</p>
+                                        </div>
+                                    </div>
+                                    <ShowcaseEmailQr className="translate-y-[4rem] sm:absolute sm:bottom-0 sm:right-0 sm:z-10 sm:translate-y-[7rem]" />
+                                </div>
+
+                                <div className="relative z-[12] flex shrink-0 flex-col items-center px-2 pb-3 pt-3 translate-y-2 sm:pb-4 sm:pt-4 sm:translate-y-4">
+                                    <a
+                                        href={SHOWCASE_PLATFORM_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-mono text-[0.95rem] text-emerald-300/90 underline-offset-4 hover:text-white hover:underline sm:text-[1.05rem] lg:text-[1.1rem]"
+                                    >
+                                        {SHOWCASE_PLATFORM_URL}
+                                    </a>
+                                    <ShowcaseStoreBadges />
+                                </div>
                             </div>
                         </div>
-                        <div className="relative min-h-[11rem] lg:col-span-8 lg:min-h-0">
-                            <Shot
-                                className="min-h-[11rem] lg:absolute lg:inset-0 lg:min-h-0"
-                                src={img("web_firm_engagement.png")}
-                                alt="Shared firm and client engagement tasks"
-                                caption="Firm ↔ client on one stack"
-                                sizes="55vw"
-                                priority
-                            />
-                        </div>
-                        <div className="grid h-[clamp(5.25rem,16vh,6.5rem)] min-h-0 grid-cols-4 gap-1.5 lg:col-span-12">
-                            <Thumb src={img("web_firm_clients.png")} alt="CRM" label="CRM" />
-                            <Thumb src={img("web_secure_portal_invite.png")} alt="Portal invite" label="Portal" />
-                            <Thumb src={img("web_firm_service_catalog.png")} alt="Catalog" label="Catalog" />
-                            <Thumb src={img("web_tax_filing_marketplace.png")} alt="Marketplace" label="Demand" />
-                        </div>
                     </div>
-                </SlideChrome>
-            </ShowcaseSection>
-
-            {/* Variant C — AI-forward twin panels */}
-            <ShowcaseSection ariaTitleId="poster-c-title">
-                <SlideChrome tone="teal">
-                    <SlideHeader chip="C · AI depth" chipClass="text-teal-200" showVouchapLockup />
-                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-1.5 sm:mt-3">
-                        <div className="shrink-0">
-                            <MergedBanner id="poster-c-title" />
-                        </div>
-                        <div className="grid min-h-0 shrink-0 grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 h-[clamp(7.5rem,26vh,12rem)] sm:h-[clamp(8.5rem,30vh,14rem)]">
-                            <Shot
-                                className="h-full min-h-0"
-                                src={img("web_tax_collaboration.png")}
-                                alt="Document routing to engagement tasks"
-                                caption="Last mile: classify & attach"
-                                sizes="50vw"
-                            />
-                            <Shot
-                                className="h-full min-h-0"
-                                src={img("web_expenses.png")}
-                                alt="Expense categorization"
-                                caption="Beyond OCR: business lines"
-                                sizes="50vw"
-                            />
-                        </div>
-                        <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4">
-                            <MiniStat v="$160B+" k="NA envelope" />
-                            <MiniStat v="$145.5B" k="US" />
-                            <MiniStat v="$30.3B CAD" k="Canada ’24" />
-                            <MiniStat v="74.6%" k="CA micro firms" />
-                        </div>
-                    </div>
-                </SlideChrome>
-            </ShowcaseSection>
-
-            {/* Variant D — Four-tile story mosaic */}
-            <ShowcaseSection ariaTitleId="poster-d-title">
-                <SlideChrome tone="amber">
-                    <SlideHeader chip="D · Mosaic" chipClass="text-amber-200" showVouchapLockup />
-                    <div className="relative z-[1] mt-2 flex min-h-0 flex-1 flex-col gap-2 sm:mt-3">
-                        <div className="showcase-hero-panel shrink-0 py-3">
-                            <h2 id="poster-d-title" className="showcase-hero-title text-[clamp(1.35rem,3.8vw,2.65rem)] leading-[1.08]">
-                                {MERGED.head}
-                            </h2>
-                            <p className="showcase-tagline mt-1 text-[clamp(0.85rem,1.45vw,1.05rem)]">{MERGED.sub}</p>
-                        </div>
-                        <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2 sm:gap-2.5">
-                            <TileShot
-                                src={img("web_firm_engagement.png")}
-                                alt="Engagement"
-                                label="Vertical on aim.link"
-                            />
-                            <TileShot
-                                src={img("web_tax_collaboration.png")}
-                                alt="Collaboration AI"
-                                label="Intent routing"
-                            />
-                            <TileShot
-                                src={img("web_tax_filing_marketplace.png")}
-                                alt="Marketplace"
-                                label="National demand"
-                            />
-                            <TileShot
-                                src={img("web_firm_insights.png")}
-                                alt="Insights"
-                                label="Ops at scale"
-                            />
-                        </div>
-                    </div>
-                </SlideChrome>
-            </ShowcaseSection>
-
-            <footer className="snap-start flex min-h-[16vh] flex-col items-center justify-center gap-2 px-6 pb-10 pt-6 text-center text-[0.8125rem] leading-relaxed text-white/45">
-                <p>Four merged layouts (A–D) · same story · 16:9 · vouchap.com/showcase</p>
-                <Link href="/" className="text-violet-300 underline-offset-4 hover:text-white hover:underline">
-                    vouchap.com
-                </Link>
-            </footer>
+                </PosterFrame>
+            </section>
         </main>
     );
 }
 
-function MergedBanner({ id, compact }: { id: string; compact?: boolean }) {
+/** Intrinsic PNG dimensions — width scales with fixed row height via aspect ratio */
+const SHOTS = [
+    {
+        src: img("web_firm_engagement.png"),
+        alt: "Firm engagement workspace",
+        /** Actual asset: 1024×632 landscape — must match file or frame/object-fit mis-scales vs portraits */
+        intrinsicW: 1024,
+        intrinsicH: 632,
+    },
+    {
+        src: img("web_secure_portal_invite.png"),
+        alt: "Secure client portal invite",
+        intrinsicW: 550,
+        intrinsicH: 1024,
+    },
+    {
+        src: img("web_cody_assistant.png"),
+        alt: "Cody AI assistant",
+        intrinsicW: 504,
+        intrinsicH: 1024,
+    },
+] as const;
+
+/** Shots row + two-tier trapezoid plinth (perspective): upper Vouchap, lower aim.link */
+function ShowcaseTripleStack() {
+    /** Single row height for all three shots — children stretch + image h-full for equal rendered height */
+    const shotRowHeight = "h-[11.1rem] min-h-0 sm:h-[13.8rem] lg:h-[15.9rem]";
+
     return (
-        <div className={`showcase-hero-panel shrink-0 ${compact ? "py-3" : ""}`}>
-            <p className="showcase-lede text-[clamp(0.55rem,0.95vw,0.72rem)] text-violet-300/90">Merged pitch</p>
-            <h2
-                id={id}
-                className={`showcase-hero-title mt-1 leading-[1.06] ${compact ? "text-[clamp(1.2rem,3.2vw,2.35rem)]" : "text-[clamp(1.35rem,3.85vw,2.75rem)]"}`}
+        <div className="flex h-full w-full min-w-0 flex-col items-stretch justify-start gap-0 pb-2">
+            {/* Screenshots — one row, shared height; each frame width = intrinsic aspect × height */}
+            <div
+                className={`flex min-h-0 w-full min-w-0 shrink-0 flex-row flex-nowrap items-stretch justify-center gap-1.5 overflow-x-auto sm:gap-2 ${shotRowHeight}`}
             >
-                {MERGED.head}
-            </h2>
-            {!compact ? (
-                <p className="showcase-tagline mt-2 max-w-[95%] text-[clamp(0.85rem,1.45vw,1.12rem)]">{MERGED.sub}</p>
-            ) : (
-                <p className="mt-2 text-[clamp(0.78rem,1.2vw,0.95rem)] leading-snug text-white/85">{MERGED.sub}</p>
-            )}
+                {SHOTS.map((s, i) => (
+                    <RatioScreenshot
+                        key={s.src}
+                        src={s.src}
+                        alt={s.alt}
+                        intrinsicW={s.intrinsicW}
+                        intrinsicH={s.intrinsicH}
+                        priority={i === 0}
+                    />
+                ))}
+            </div>
+
+            {/* Two stacked trapezoids — directly under shots; shrink-0 avoids flex compression */}
+            <div
+                className="relative flex w-full shrink-0 flex-col items-center gap-0 pb-5 pt-0 sm:pb-6"
+                style={{ perspective: "520px", perspectiveOrigin: "50% 0%" }}
+            >
+                {/* Upper tier — Vouchap lockup */}
+                <div
+                    className="showcase-trapezoid-tier relative z-[2] flex w-full max-w-[96%] transform-gpu flex-col items-center justify-center px-3 pb-2.5 pt-3 sm:px-5 sm:pb-3 sm:pt-3.5"
+                    style={{
+                        clipPath: "polygon(2.5% 0, 97.5% 0, 92% 100%, 8% 100%)",
+                        transform: "rotateX(22deg) translateZ(0)",
+                        transformOrigin: "50% 0",
+                        transformStyle: "preserve-3d",
+                        backfaceVisibility: "hidden",
+                    }}
+                >
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cyan-500/[0.06] via-transparent to-sky-400/[0.05]" />
+                    <div className="relative flex flex-row items-center justify-center gap-1.5 sm:gap-2">
+                        <Image
+                            src={`${VOUCHAP_LOGO_MARK}?v=${VOUCHAP_LOGO_V}`}
+                            alt="Vouchap"
+                            width={128}
+                            height={128}
+                            className="h-[1.625rem] w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-[1.9rem] lg:h-[2.1rem]"
+                        />
+                        <span
+                            className="font-poppins font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-[#c4b5fd] to-[#7c3aed]"
+                            style={{ fontSize: "clamp(0.7rem, 2.1vw, 1.35rem)" }}
+                        >
+                            Vouchap
+                        </span>
+                    </div>
+                </div>
+
+                {/* Lower tier — aim.link (narrower, deeper tilt) */}
+                <div
+                    className="showcase-trapezoid-tier showcase-trapezoid-tier--lower relative z-[1] mt-3 flex w-full max-w-[70%] transform-gpu flex-col items-center justify-center px-3 pb-2 pt-2.5 sm:mt-4 sm:max-w-[64%] sm:pb-2.5 sm:pt-3"
+                    style={{
+                        clipPath: "polygon(4% 0, 96% 0, 87% 100%, 13% 100%)",
+                        transform: "rotateX(32deg) translateZ(-12px)",
+                        transformOrigin: "50% 0",
+                        transformStyle: "preserve-3d",
+                        backfaceVisibility: "hidden",
+                    }}
+                >
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-cyan-500/[0.06]" />
+                    <div className="relative flex justify-center">
+                        <Image
+                            src="/partner-aimlink-dark.png"
+                            alt="aim.link"
+                            width={300}
+                            height={70}
+                            className="h-5 w-auto object-contain opacity-[0.97] sm:h-6"
+                        />
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
 
-function Chip({ children }: { children: ReactNode }) {
-    return (
-        <span className="rounded-full border border-white/20 bg-black/40 px-2.5 py-1 text-[clamp(0.58rem,1vw,0.72rem)] font-semibold uppercase tracking-wider text-white/90">
-            {children}
-        </span>
-    );
-}
-
-function StatRow() {
-    return (
-        <div className="grid shrink-0 grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
-            <MiniStat v="$160B+" k="NA envelope" />
-            <MiniStat v="$145.5B" k="United States" />
-            <MiniStat v="$30.3B CAD" k="Canada ’24" />
-            <MiniStat v="74.6%" k="CA micro firms" />
-        </div>
-    );
-}
-
-function MiniStat({ v, k }: { v: string; k: string }) {
-    return (
-        <div className="rounded-lg border border-white/20 bg-black/50 px-2 py-1.5 text-center backdrop-blur-sm">
-            <p className="text-[clamp(0.48rem,0.75vw,0.6rem)] font-bold uppercase tracking-wide text-white/65">{k}</p>
-            <p className="showcase-hero-title text-[clamp(0.88rem,2vw,1.25rem)] leading-tight tabular-nums">{v}</p>
-        </div>
-    );
-}
-
-function Shot({
+/** Frame height = row height (same for all shots); frame width = intrinsic aspect × height. Image uses object-fit contain — no crop, no stretch. */
+function RatioScreenshot({
     src,
     alt,
-    caption,
-    className,
-    sizes,
+    intrinsicW,
+    intrinsicH,
     priority,
 }: {
     src: string;
     alt: string;
-    caption: string;
-    className?: string;
-    sizes: string;
+    intrinsicW: number;
+    intrinsicH: number;
     priority?: boolean;
 }) {
     return (
-        <figure
-            className={`relative min-h-0 overflow-hidden rounded-xl border border-white/30 bg-slate-950 shadow-lg ${className ?? "min-h-[6rem]"}`}
+        <div
+            className="flex h-full w-auto shrink-0 items-center justify-center overflow-hidden rounded-xl bg-black/15 shadow-[0_22px_48px_-12px_rgba(0,0,0,0.72)]"
+            style={{ aspectRatio: `${intrinsicW} / ${intrinsicH}` }}
         >
             <Image
                 {...screenshotImage}
                 src={src}
                 alt={alt}
-                fill
+                width={intrinsicW}
+                height={intrinsicH}
                 priority={priority}
-                className="object-contain object-center p-1"
-                sizes={sizes}
+                className="max-h-full max-w-full object-contain object-center"
             />
-            <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/88 to-transparent px-1.5 py-1 text-center text-[0.55rem] font-semibold uppercase tracking-wider text-white/90 sm:text-[0.58rem]">
-                {caption}
-            </figcaption>
-        </figure>
-    );
-}
-
-function Thumb({ src, alt, label }: { src: string; alt: string; label: string }) {
-    return (
-        <figure className="relative h-full min-h-0 overflow-hidden rounded-lg border border-white/25 bg-slate-950">
-            <Image {...screenshotImage} src={src} alt={alt} fill className="object-contain object-center p-0.5" sizes="25vw" />
-            <figcaption className="absolute bottom-0 left-0 right-0 bg-black/75 py-0.5 text-center text-[0.5rem] font-bold uppercase tracking-wide text-white/95">
-                {label}
-            </figcaption>
-        </figure>
-    );
-}
-
-function TileShot({ src, alt, label }: { src: string; alt: string; label: string }) {
-    return (
-        <figure className="relative min-h-[5.5rem] min-w-0 overflow-hidden rounded-xl border border-white/25 bg-slate-950 shadow-md">
-            <Image {...screenshotImage} src={src} alt={alt} fill className="object-contain object-center p-1" sizes="40vw" />
-            <figcaption className="pointer-events-none absolute bottom-0 left-0 right-0 bg-black/78 px-1 py-1 text-center text-[clamp(0.48rem,0.85vw,0.62rem)] font-semibold uppercase tracking-wide text-amber-100">
-                {label}
-            </figcaption>
-        </figure>
-    );
-}
-
-function ShowcaseSection({ children, ariaTitleId }: { children: ReactNode; ariaTitleId: string }) {
-    return (
-        <section
-            className="snap-start snap-always flex min-h-[calc(100svh-3.5rem)] items-center justify-center px-2 py-5 sm:px-5"
-            aria-labelledby={ariaTitleId}
-        >
-            <PosterFrame>{children}</PosterFrame>
-        </section>
-    );
-}
-
-const toneStyles = {
-    violet: "from-[#080612] via-[#1a0f38] to-[#05040e] border-violet-500/25 shadow-[0_0_88px_rgba(124,58,237,0.2)]",
-    indigo: "from-[#070818] via-[#141038] to-[#06040c] border-indigo-400/22 shadow-[0_0_84px_rgba(99,102,241,0.18)]",
-    teal: "from-[#051216] via-[#0f2826] to-[#080604] border-teal-400/22 shadow-[0_0_80px_rgba(45,212,191,0.14)]",
-    amber: "from-[#100a06] via-[#1e1810] to-[#080604] border-amber-400/20 shadow-[0_0_76px_rgba(245,158,11,0.1)]",
-} as const;
-
-function SlideChrome({ tone, children }: { tone: keyof typeof toneStyles; children: ReactNode }) {
-    return (
-        <div
-            className={`relative flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border bg-gradient-to-br p-[2.75%] sm:p-[3.25%] ${toneStyles[tone]}`}
-        >
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/[0.05] blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-black/55 blur-3xl" />
-            {children}
         </div>
     );
 }
 
-function SlideHeader({
-    chip,
-    chipClass,
-    logoPriority,
-    showVouchapLockup,
-}: {
-    chip?: string;
-    chipClass?: string;
-    logoPriority?: boolean;
-    showVouchapLockup?: boolean;
-}) {
+/** App Store / Google Play chips — SVG + label pattern aligned with `client-join` */
+function ShowcaseStoreBadges() {
     return (
-        <div className="relative z-[1] flex shrink-0 flex-wrap items-center justify-between gap-2 sm:gap-3">
-            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-4">
-                <Image
-                    src="/partner-aimlink-dark.png"
-                    alt="aim.link"
-                    width={200}
-                    height={48}
-                    className="h-8 w-auto shrink-0 object-contain brightness-110 sm:h-9"
-                    priority={logoPriority}
+        <div className="mt-3 flex flex-row flex-wrap items-center justify-center gap-2.5 sm:mt-4 sm:gap-3">
+            <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-white/90 shadow-sm transition-colors hover:border-white/25 hover:bg-white/12 hover:text-white"
+            >
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
+                </svg>
+                <span>App Store</span>
+            </a>
+            <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-white/90 shadow-sm transition-colors hover:border-white/25 hover:bg-white/12 hover:text-white"
+            >
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z" />
+                </svg>
+                <span>Google Play</span>
+            </a>
+        </div>
+    );
+}
+
+function ShowcaseEmailQr({ className }: { className?: string }) {
+    /** Raster ~1.5× prior 120 — matches visual `scale-[1.5]` for crisp modules */
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(SHOWCASE_QR_MAILTO)}`;
+    return (
+        <div className={`flex w-[168px] flex-col items-center gap-2 overflow-visible ${className ?? ""}`}>
+            {/* Layout column = scaled QR width (168px); img footprint stays 112×112 for poster layout */}
+            <div className="relative flex h-[112px] w-full shrink-0 items-end justify-center overflow-visible">
+                <img
+                    src={qrSrc}
+                    alt="QR code: compose email to jamesgao@aim.link"
+                    width={112}
+                    height={112}
+                    className="size-[112px] origin-bottom scale-[1.5] rounded-md bg-white p-1.5 opacity-95"
                 />
-                {showVouchapLockup ? (
-                    <>
-                        <span className="hidden h-8 w-px shrink-0 bg-white/25 sm:block" aria-hidden />
-                        <div className="flex items-center gap-2">
-                            <Image
-                                src="/logo.png"
-                                alt="Vouchap"
-                                width={40}
-                                height={40}
-                                className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
-                            />
-                            <span className="font-poppins text-sm font-bold tracking-tight text-white sm:text-base">
-                                Vouchap
-                            </span>
-                        </div>
-                    </>
-                ) : null}
             </div>
-            <div className="flex flex-wrap items-center justify-end gap-2">
-                {chip ? (
-                    <span
-                        className={`rounded-md border border-white/25 bg-black/55 px-2 py-0.5 text-[clamp(0.55rem,0.95vw,0.7rem)] font-extrabold uppercase tracking-widest backdrop-blur-sm ${chipClass ?? "text-white"}`}
-                    >
-                        {chip}
-                    </span>
-                ) : null}
-            </div>
+            <p className="w-full text-center text-[0.72rem] font-medium leading-snug text-white/45 sm:text-[0.78rem]">
+                Scan to email and discuss
+            </p>
         </div>
     );
 }
 
 function PosterFrame({ children }: { children: ReactNode }) {
+    /** Full-bleed showcase: no fixed chrome — max width from viewport minus page padding (~py-4 sm:py-8). */
     return (
-        <div
-            className="flex w-[min(100vw-0.75rem,calc((100svh-5.5rem)*16/9))] shrink-0 items-center justify-center"
-            style={{ aspectRatio: "16 / 9" }}
-        >
-            <div className="flex h-full min-h-0 w-full flex-col">{children}</div>
+        <div className="flex w-full max-w-[min(100vw-1.5rem,calc((100svh-5rem)*16/9))] shrink-0 flex-col justify-center sm:[aspect-ratio:16/9]">
+            <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col sm:h-full">{children}</div>
         </div>
     );
 }

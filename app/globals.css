@@ -39,13 +39,27 @@ body {
     @apply shadow-[0_0_40px_rgba(124, 58, 237, 0.3)];
   }
 
-  /* Investor showcase: 10s TV / conference — each slide is a complete poster; type must read from the back row */
-  .showcase-text-panel {
-    @apply rounded-2xl border border-white/20 bg-black/60 p-4 shadow-[0_12px_48px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-5 md:p-6;
+  /* Showcase poster — typography only; avoid boxed panels (see ShowcaseSlides) */
+  .showcase-hero-title {
+    @apply text-balance font-bold tracking-tight text-white;
+    font-size: clamp(1.65rem, 4.8vw, 3rem);
+    line-height: 1.07;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
   }
 
-  .showcase-hero-panel {
-    @apply rounded-2xl border-2 border-white/30 bg-black/80 p-4 shadow-[0_16px_56px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-5 md:p-6;
+  .showcase-tagline {
+    @apply font-normal leading-snug text-white/75;
+    font-size: clamp(0.92rem, 1.65vw, 1.2rem);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+  }
+
+  .showcase-lede {
+    @apply text-[0.65rem] font-medium uppercase tracking-[0.28em] text-white/40 sm:text-[0.7rem];
+  }
+
+  /* Legacy landing (unused by new showcase; kept for older references) */
+  .showcase-text-panel {
+    @apply rounded-2xl border border-white/20 bg-black/60 p-4 shadow-[0_12px_48px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-5 md:p-6;
   }
 
   .showcase-title {
@@ -56,31 +70,55 @@ body {
       0 0 2px rgb(0 0 0 / 1);
   }
 
-  .showcase-hero-title {
-    @apply text-balance font-extrabold tracking-tight text-white;
-    font-size: clamp(1.85rem, 5.8vw, 3.85rem);
-    line-height: 1.04;
-    text-shadow:
-      0 3px 16px rgb(0 0 0 / 0.95),
-      0 6px 40px rgb(0 0 0 / 0.75),
-      0 0 3px rgb(0 0 0 / 1);
-  }
-
-  .showcase-tagline {
-    @apply font-semibold leading-snug text-white;
-    font-size: clamp(1.05rem, 2.1vw, 1.65rem);
-    text-shadow:
-      0 2px 10px rgb(0 0 0 / 0.95),
-      0 2px 24px rgb(0 0 0 / 0.6);
-  }
-
-  .showcase-lede {
-    @apply font-semibold uppercase tracking-[0.18em] text-white/95;
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.9);
-  }
-
   .showcase-body {
     @apply leading-snug text-white/95 text-pretty;
     text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  }
+
+  /* Showcase — “Power & Implementation” dual-core poster */
+  .showcase-dualcore-bg {
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -30%, rgba(34, 211, 238, 0.09), transparent 55%),
+      radial-gradient(ellipse 90% 60% at 100% 100%, rgba(16, 185, 129, 0.06), transparent 50%),
+      linear-gradient(180deg, #030712 0%, #0a1628 45%, #060d18 100%);
+  }
+
+  .showcase-circuit-base {
+    background-color: rgba(15, 23, 42, 0.55);
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    box-shadow:
+      inset 0 0 80px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(56, 189, 248, 0.12);
+  }
+
+  /* Showcase trapezoid plates — lighter fill + visible rim on dark poster (single box-shadow source) */
+  .showcase-trapezoid-tier {
+    background-color: rgba(71, 85, 105, 0.78);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.52),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      inset 0 -24px 48px rgba(0, 0, 0, 0.18),
+      0 28px 50px -12px rgba(0, 0, 0, 0.65);
+  }
+
+  .showcase-trapezoid-tier--lower {
+    background-color: rgba(82, 96, 118, 0.76);
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 255, 255, 0.48),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+      inset 0 -20px 40px rgba(0, 0, 0, 0.2),
+      0 32px 52px -10px rgba(0, 0, 0, 0.72);
+  }
+
+  .showcase-aurora-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(110deg, #6ee7b7 0%, #22d3ee 45%, #38bdf8 100%);
   }
 }

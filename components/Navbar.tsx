@@ -23,11 +23,8 @@ export default function Navbar() {
 
                 <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300">
                     <Link href="/#features" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Product</Link>
-                    <Link href="/#marketplace" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Marketplace</Link>
                     <Link href="/#tax-pains" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Tax season pains</Link>
-                    <Link href="/#audience" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">For firms & clients</Link>
                     <Link href="/#roadmap" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Roadmap</Link>
-                    <Link href="/showcase" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Showcase</Link>
                     <Link href="/help" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Help</Link>
                 </div>
 
