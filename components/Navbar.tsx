@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ThemeToggle from './ThemeToggle';
 import SocialLinks from './SocialLinks';
+import { StoreDownloadBadges } from './StoreDownloadBadges';
 
 export default function Navbar() {
     return (
@@ -32,12 +33,15 @@ export default function Navbar() {
                     <SocialLinks className="hidden sm:flex" iconClassName="w-7 h-7" />
                     <div className="w-px h-6 bg-gray-200 dark:bg-white/10 hidden sm:block" />
                     <ThemeToggle />
-                    <Link 
-                        href="https://platform.vouchap.com" 
-                        className="px-5 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all transform hover:scale-105"
-                    >
-                        Login
-                    </Link>
+                    <div className="flex items-center gap-3">
+                        <Link
+                            href="https://platform.vouchap.com"
+                            className="px-5 py-2.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all transform hover:scale-105"
+                        >
+                            Login
+                        </Link>
+                        <StoreDownloadBadges layout="column" tone="navbar" />
+                    </div>
                 </div>
             </div>
         </nav>
