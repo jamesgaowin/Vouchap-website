@@ -29,7 +29,7 @@ export function StoreDownloadBadges({
 }: StoreDownloadBadgesProps) {
     const layoutCls =
         layout === "column"
-            ? "flex flex-col items-stretch gap-1"
+            ? "flex flex-col items-stretch gap-0.5"
             : "flex flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3";
 
     const chip = chipByTone[tone];

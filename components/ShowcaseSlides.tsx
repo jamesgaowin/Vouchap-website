@@ -12,7 +12,7 @@ const img = (path: string) => `/vouchap_landing_assets/${path}?v=${V}`;
 
 /** `public/logo.png` — transparent PNG, no background fill in layout. Bump cache when file is replaced. */
 const VOUCHAP_LOGO_MARK = "/logo.png";
-const VOUCHAP_LOGO_V = "20260501b";
+const VOUCHAP_LOGO_V = "20260722e";
 
 /** Poster QR — scan to open mail client for jamesgao@aim.link */
 const SHOWCASE_QR_MAILTO = "mailto:jamesgao@aim.link";
@@ -107,9 +107,9 @@ export default function ShowcaseSlides() {
                                     <Image
                                         src={`${VOUCHAP_LOGO_MARK}?v=${VOUCHAP_LOGO_V}`}
                                         alt="Vouchap"
-                                        width={128}
-                                        height={128}
-                                        className="h-[4.25rem] w-auto shrink-0 object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:h-[4.75rem] lg:h-[5.25rem]"
+                                        width={192}
+                                        height={192}
+                                        className="h-[6.375rem] w-auto shrink-0 object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:h-[7.125rem] lg:h-[7.875rem]"
                                         priority
                                     />
                                     <span
@@ -283,9 +283,9 @@ function ShowcaseTripleStack() {
                         <Image
                             src={`${VOUCHAP_LOGO_MARK}?v=${VOUCHAP_LOGO_V}`}
                             alt="Vouchap"
-                            width={128}
-                            height={128}
-                            className="h-[1.625rem] w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-[1.9rem] lg:h-[2.1rem]"
+                            width={192}
+                            height={192}
+                            className="h-[2.4375rem] w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-[2.85rem] lg:h-[3.15rem]"
                         />
                         <span
                             className="font-poppins font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-[#c4b5fd] to-[#7c3aed]"

@@ -51,11 +51,11 @@ export default function Footer() {
                     <div className="mb-0 flex flex-col items-center md:items-start">
                         <Link href="/showcase" className="inline-flex items-center gap-3">
                             <Image
-                                src="/logo.png"
+                                src="/logo.png?v=20260722e"
                                 alt="Vouchap"
-                                width={48}
-                                height={48}
-                                className="h-10 w-10 object-contain shrink-0"
+                                width={72}
+                                height={72}
+                                className="h-[3.75rem] w-[3.75rem] object-contain shrink-0"
                             />
                             <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
                                 Vouchap
