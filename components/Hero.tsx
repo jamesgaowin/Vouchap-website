@@ -23,7 +23,8 @@ export default function Hero() {
 
           {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            // Avoid opacity:0 initial — if client JS fails to hydrate, Hero must remain visible (SSR).
+            initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -86,7 +87,7 @@ export default function Hero() {
 
           {/* Secure Portal invite landing (branded client entry) */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 1, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative flex justify-center lg:justify-end"

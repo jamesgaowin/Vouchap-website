@@ -7,15 +7,15 @@ import { StoreDownloadBadges } from './StoreDownloadBadges';
 export default function Navbar() {
     return (
         <nav className="fixed top-0 w-full z-50 bg-white/70 dark:bg-black/60 backdrop-blur-lg border-b border-gray-200 dark:border-white/5 transition-colors">
-            {/* Row ~76px: below original h-20, above over-tight h-14; logo stays at ~72px (150% size). */}
-            <div className="mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between px-6">
+            {/* Row ~68px; logo ~60px so the new mark does not dominate the bar. */}
+            <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between px-6">
                 <Link href="/" className="flex items-center gap-3">
                     <Image
                         src="/logo.png?v=20260722e"
                         alt="Vouchap Logo"
-                        width={96}
-                        height={96}
-                        className="h-[4.5rem] w-[4.5rem] shrink-0 object-contain object-center"
+                        width={80}
+                        height={80}
+                        className="h-[3.75rem] w-[3.75rem] shrink-0 object-contain object-center"
                         priority
                     />
                     <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">

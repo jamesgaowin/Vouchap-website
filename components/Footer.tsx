@@ -53,9 +53,9 @@ export default function Footer() {
                             <Image
                                 src="/logo.png?v=20260722e"
                                 alt="Vouchap"
-                                width={72}
-                                height={72}
-                                className="h-[3.75rem] w-[3.75rem] object-contain shrink-0"
+                                width={56}
+                                height={56}
+                                className="h-12 w-12 object-contain shrink-0"
                             />
                             <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
                                 Vouchap
