@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy | Vouchap",
-    description: "Privacy Policy for Vouchap",
+    title: "Privacy Policy | Receiptap",
+    description: "Privacy Policy for Receiptap",
 };
 
 export default function PrivacyPolicy() {
@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
                 <section className="mb-10">
                     <h2 className="text-2xl font-bold mb-4">1. Introduction</h2>
                     <p>
-                        Vouchap (“we,” “us,” or “our”) is a service provided by <strong>Adaven Consulting, Inc.</strong>, located in Winnipeg, Manitoba, Canada.
+                        Receiptap (“we,” “us,” or “our”) is a service provided by <strong>Adaven Consulting, Inc.</strong>, located in Winnipeg, Manitoba, Canada.
                         We are committed to protecting the privacy and security of your data.
                         This Privacy Policy explains how we collect, use, and safeguard your information when you use our <strong>mobile application</strong>, <strong>web application</strong> (e.g. platform.vouchap.com), and <strong>marketing website</strong> (vouchap.com) (together, the “Service”).
                     </p>

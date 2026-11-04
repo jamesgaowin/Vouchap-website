@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ShowcaseSlides from "@/components/ShowcaseSlides";
 
 export const metadata: Metadata = {
-    title: "Investor Showcase | Vouchap",
+    title: "Investor Showcase | Receiptap",
     description:
-        "Power & Implementation dual-core poster: aim.link infrastructure, Vouchap AI tax portal, last-mile implementation, and North American TAM.",
+        "Power & Implementation dual-core poster: aim.link infrastructure, Receiptap AI tax portal, last-mile implementation, and North American TAM.",
 };
 
 export default function ShowcasePage() {

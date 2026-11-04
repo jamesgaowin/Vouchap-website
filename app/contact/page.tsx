@@ -26,7 +26,7 @@ export default function ContactPage() {
                         Get in touch
                     </h1>
                     <p className="text-xl text-gray-600 dark:text-gray-400 mb-12 leading-relaxed">
-                        Have questions about Vouchap? We're here to help you simplify your bookkeeping journey.
+                        Have questions about Receiptap? We're here to help you simplify your bookkeeping journey.
                     </p>
 
                     <div className="space-y-8">

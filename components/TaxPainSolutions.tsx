@@ -9,9 +9,9 @@ const items = [
     title: "Receipts that actually show up at tax time",
     pain: "Clients lose medical, tuition, and donation receipts in email and paper piles.",
     solution:
-      "Vouchap turns every photo into a structured transaction—auto-categorized and searchable when tax season arrives.",
+      "Receiptap turns every photo into a structured transaction—auto-categorized and searchable when tax season arrives.",
     image: `/vouchap_landing_assets/web_expenses.png?v=${v}`,
-    alt: "Vouchap web Expenses workspace with AI assistant categorizing receipt lines",
+    alt: "Receiptap web Expenses workspace with AI assistant categorizing receipt lines",
   },
   {
     id: 2,
@@ -27,7 +27,7 @@ const items = [
     title: "A CRM built for tax, not sales",
     pain: "Generic CRMs are expensive, clunky, and not designed for recurring tax seasons.",
     solution:
-      "Vouchap gives firms a lightweight client list with tax-year tags, assignees, and status—exactly what a tax team needs.",
+      "Receiptap gives firms a lightweight client list with tax-year tags, assignees, and status—exactly what a tax team needs.",
     image: `/vouchap_landing_assets/web_firm_clients.png?v=${v}`,
     alt: "Firm Clients table with status, assignee, and Cody client assistant",
   },
@@ -54,7 +54,7 @@ const items = [
     title: "A branded, secure portal instead of ad‑hoc email",
     pain: "Sensitive tax documents are emailed or sent over chat, hurting both security and brand trust.",
     solution:
-      "Vouchap gives firms a branded, encrypted document portal where every upload is tied to the right client and tax year.",
+      "Receiptap gives firms a branded, encrypted document portal where every upload is tied to the right client and tax year.",
     image: `/vouchap_landing_assets/web_firm_service_catalog.png?v=${v}`,
     alt: "Firm Service Catalog with published US and Canada tax service templates",
   },
@@ -66,10 +66,10 @@ export default function TaxPainSolutions() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-14 max-w-3xl mx-auto">
           <h2 className="text-3xl lg:text-5xl font-bold font-heading mb-4 text-gray-900 dark:text-white text-balance">
-            The real tax-season pains we designed Vouchap to solve
+            The real tax-season pains we designed Receiptap to solve
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg text-balance">
-            From missing receipts to chaotic document collection, Vouchap connects client apps and firm workspaces
+            From missing receipts to chaotic document collection, Receiptap connects client apps and firm workspaces
             into one tax-filing flow.
           </p>
         </div>

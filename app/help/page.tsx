@@ -131,7 +131,7 @@ export default function HelpPage() {
               HELP CENTER
             </p>
             <h1 className="text-3xl lg:text-4xl font-bold font-heading text-gray-900 dark:text-white mb-4 text-balance">
-              Using Vouchap as a Firm or as a Client
+              Using Receiptap as a Firm or as a Client
             </h1>
             <p className="text-gray-600 dark:text-gray-400 text-base leading-relaxed max-w-2xl">
               This guide walks through the key workflows for both sides of the tax‑filing relationship. Pick the

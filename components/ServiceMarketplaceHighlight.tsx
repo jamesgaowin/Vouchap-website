@@ -52,7 +52,7 @@ export default function ServiceMarketplaceHighlight() {
                         <Image
                             {...screenshotImage}
                             src={`/vouchap_landing_assets/web_tax_filing_marketplace.png?v=${ASSET_V}`}
-                            alt="Vouchap Service Marketplace with US and Canada tax service cards"
+                            alt="Receiptap Service Marketplace with US and Canada tax service cards"
                             width={1024}
                             height={632}
                             className="h-auto w-full object-contain"

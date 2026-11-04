@@ -35,7 +35,7 @@ export default function Home() {
                         Ready to simplify your finances?
                     </h2>
                     <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 text-balance">
-                        Join the firms and clients who run tax season on <span className="font-poppins font-bold">Vouchap</span>.
+                        Join the firms and clients who run tax season on <span className="font-poppins font-bold">Receiptap</span>.
                     </p>
                     <Link href={SIGNUP_URL}>
                         <button className="bg-black dark:bg-white text-white dark:text-black px-10 py-4 rounded-full text-lg font-bold hover:scale-105 transition-transform shadow-[0_0_40px_rgba(124,58,237,0.2)] dark:shadow-[0_0_40px_rgba(255,255,255,0.3)]">
