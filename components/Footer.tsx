@@ -34,7 +34,7 @@ export default function Footer() {
                                     Built on aim.link
                                 </div>
                                 <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                                    Vouchap is a vertical application on the aim.link collaboration platform—projects, tasks, and team work in one foundation.
+                                    Receiptap is a vertical application on the aim.link collaboration platform—projects, tasks, and team work in one foundation.
                                 </p>
                             </div>
                         </div>
@@ -51,14 +51,14 @@ export default function Footer() {
                     <div className="mb-0 flex flex-col items-center md:items-start">
                         <Link href="/showcase" className="inline-flex items-center gap-3">
                             <Image
-                                src="/logo.png?v=20260722e"
-                                alt="Vouchap"
+                                src="/logo.png?v=20261104"
+                                alt="Receiptap"
                                 width={56}
                                 height={56}
                                 className="h-12 w-12 object-contain shrink-0"
                             />
                             <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
-                                Vouchap
+                                Receiptap
                             </span>
                         </Link>
                         <p className="text-sm text-gray-500 mt-2">© 2026 Adaven Consulting Inc. All rights reserved.</p>

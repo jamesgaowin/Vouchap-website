@@ -11,15 +11,15 @@ export default function Navbar() {
             <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between px-6">
                 <Link href="/" className="flex items-center gap-3">
                     <Image
-                        src="/logo.png?v=20260722e"
-                        alt="Vouchap Logo"
+                        src="/logo.png?v=20261104"
+                        alt="Receiptap Logo"
                         width={80}
                         height={80}
                         className="h-[3.75rem] w-[3.75rem] shrink-0 object-contain object-center"
                         priority
                     />
                     <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
-                        Vouchap
+                        Receiptap
                     </span>
                 </Link>
 

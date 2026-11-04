@@ -17,15 +17,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-    title: "Vouchap - Snap Vouchers, Master Accounting",
+    title: "Receiptap - Snap Vouchers, Master Accounting",
     description: "Automate your bookkeeping with AI. Designed for new immigrants, entrepreneurs, and self-employed professionals.",
     icons: {
         icon: [
             { url: '/favicon.ico', sizes: 'any' },
-            { url: '/logo.png?v=20260722e', type: 'image/png' },
+            { url: '/logo.png?v=20261104', type: 'image/png' },
         ],
         shortcut: '/favicon.ico',
-        apple: '/logo.png?v=20260722e',
+        apple: '/logo.png?v=20261104',
     },
 };
 
