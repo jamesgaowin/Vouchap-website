@@ -12,7 +12,7 @@ const img = (path: string) => `/vouchap_landing_assets/${path}?v=${V}`;
 
 /** `public/logo.png` — transparent PNG, no background fill in layout. Bump cache when file is replaced. */
 const VOUCHAP_LOGO_MARK = "/logo.png";
-const VOUCHAP_LOGO_V = "20261104";
+const VOUCHAP_LOGO_V = "20261105";
 
 /** Poster QR — scan to open mail client for jamesgao@aim.link */
 const SHOWCASE_QR_MAILTO = "mailto:jamesgao@aim.link";
@@ -34,7 +34,7 @@ const COPY = {
         },
         {
             phaseEn: "Application",
-            name: "Receiptap",
+            name: "Portalflow",
             lineEn: "AI-driven tax portal for firms and clients, native to that stack.",
         },
         {
@@ -106,7 +106,7 @@ export default function ShowcaseSlides() {
                                 <div className="flex items-center gap-3 sm:gap-4 lg:gap-5">
                                     <Image
                                         src={`${VOUCHAP_LOGO_MARK}?v=${VOUCHAP_LOGO_V}`}
-                                        alt="Receiptap"
+                                        alt="Portalflow"
                                         width={192}
                                         height={192}
                                         className="h-[6.375rem] w-[6.375rem] shrink-0 rounded-[22%] object-cover drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:h-[7.125rem] sm:w-[7.125rem] lg:h-[7.875rem] lg:w-[7.875rem]"
@@ -116,7 +116,7 @@ export default function ShowcaseSlides() {
                                         className="font-poppins font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-[#c4b5fd] to-[#7c3aed]"
                                         style={{ fontSize: "clamp(1.75rem, 5vw, 3.1rem)" }}
                                     >
-                                        Receiptap
+                                        Portalflow
                                     </span>
                                 </div>
                             </div>
@@ -149,7 +149,7 @@ export default function ShowcaseSlides() {
                                 {/* Shift trilogy column down; pb clears overlap with TAM row below on lg */}
                                 <div className="flex flex-col justify-center gap-4 pb-12 pt-6 sm:pb-14 sm:pt-8 lg:col-span-5 lg:pb-16 lg:pt-10">
                                     {COPY.pillars.map((p) => {
-                                        const isBrand = p.name === "aim.link" || p.name === "Receiptap";
+                                        const isBrand = p.name === "aim.link" || p.name === "Portalflow";
                                         return (
                                             <div key={p.phaseEn} className="space-y-1.5 border-l-2 border-emerald-400/35 pl-4">
                                                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-sky-300/70">{p.phaseEn}</p>
@@ -282,7 +282,7 @@ function ShowcaseTripleStack() {
                     <div className="relative flex flex-row items-center justify-center gap-1.5 sm:gap-2">
                         <Image
                             src={`${VOUCHAP_LOGO_MARK}?v=${VOUCHAP_LOGO_V}`}
-                            alt="Receiptap"
+                            alt="Portalflow"
                             width={192}
                             height={192}
                             className="h-[2.4375rem] w-[2.4375rem] shrink-0 rounded-[22%] object-cover drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-[2.85rem] sm:w-[2.85rem] lg:h-[3.15rem] lg:w-[3.15rem]"
@@ -291,7 +291,7 @@ function ShowcaseTripleStack() {
                             className="font-poppins font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-[#c4b5fd] to-[#7c3aed]"
                             style={{ fontSize: "clamp(0.7rem, 2.1vw, 1.35rem)" }}
                         >
-                            Receiptap
+                            Portalflow
                         </span>
                     </div>
                 </div>

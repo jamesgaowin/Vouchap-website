@@ -3,8 +3,8 @@ import { Camera, ClipboardList, ShieldCheck, Building2, User, Merge } from 'luci
 const features = [
     {
         icon: User,
-        title: "For Clients: AI Bookkeeping on Autopilot",
-        description: "Effortlessly record daily income and expenses. Snap a photo of a receipt, and our AI will automatically extract categories, tax IDs, and match payment accounts."
+        title: "Receiptap",
+        description: "The independent bookkeeping app. Snap receipts and record income and expenses on their own—the same way Focusing stands beside the main workspace."
     },
     {
         icon: Building2,
@@ -40,7 +40,7 @@ export default function Features() {
                 <div className="text-center mb-16">
                     <h2 className="text-3xl lg:text-5xl font-bold font-heading mb-4 text-gray-900 dark:text-white">Built for <span className="font-poppins font-bold text-[#7C3AED]">Synergy</span></h2>
                     <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-balance">
-                        Receiptap bridges the gap between tax professionals and their clients. Finally, a single platform designed to serve both sides of the tax season equation.
+                        Portalflow is the firm and client workspace. Receiptap is its standalone bookkeeping app.
                     </p>
                 </div>
 

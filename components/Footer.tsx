@@ -34,7 +34,7 @@ export default function Footer() {
                                     Built on aim.link
                                 </div>
                                 <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                                    Receiptap is a vertical application on the aim.link collaboration platform—projects, tasks, and team work in one foundation.
+                                    Portalflow is the firm and client workspace on aim.link. Receiptap is its standalone bookkeeping app.
                                 </p>
                             </div>
                         </div>
@@ -51,14 +51,14 @@ export default function Footer() {
                     <div className="mb-0 flex flex-col items-center md:items-start">
                         <Link href="/showcase" className="inline-flex items-center gap-3">
                             <Image
-                                src="/logo.png?v=20261104"
-                                alt="Receiptap"
+                                src="/logo.png?v=20261105"
+                                alt="Portalflow"
                                 width={56}
                                 height={56}
                                 className="h-12 w-12 shrink-0 rounded-[22%] object-cover"
                             />
                             <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
-                                Receiptap
+                                Portalflow
                             </span>
                         </Link>
                         <p className="text-sm text-gray-500 mt-2">© 2026 Adaven Consulting Inc. All rights reserved.</p>

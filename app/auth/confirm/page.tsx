@@ -71,7 +71,7 @@ function ConfirmContent() {
         window.location.href = getPlatformConfirmUrl();
     };
 
-    // 二维码：编码 vouchap:// 深链，扫码在手机端打开 Receiptap 应用
+    // 二维码：编码 vouchap:// 深链，扫码在手机端打开 Portalflow 应用
     const qrCodeUrl = deepLinkUrl
         ? `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(deepLinkUrl)}`
         : "";
@@ -113,17 +113,17 @@ function ConfirmContent() {
                 <div className="flex items-center justify-center gap-2 mb-2">
                     <div className="w-[3.75rem] h-[3.75rem] rounded-xl bg-gradient-to-tr from-purple-600 to-blue-600 p-0.5 shadow flex-shrink-0">
                         <div className="w-full h-full bg-white dark:bg-gray-900 rounded-[10px] flex items-center justify-center overflow-hidden">
-                            <Image src="/logo.png?v=20261104" alt="Receiptap" width={60} height={60} className="h-full w-full rounded-[22%] object-cover" />
+                            <Image src="/logo.png?v=20261105" alt="Portalflow" width={60} height={60} className="h-full w-full rounded-[22%] object-cover" />
                         </div>
                     </div>
-                    <span className="text-lg font-bold font-poppins tracking-tight text-gray-900 dark:text-white">Receiptap</span>
+                    <span className="text-lg font-bold font-poppins tracking-tight text-gray-900 dark:text-white">Portalflow</span>
                 </div>
                 <h1 className="text-base font-semibold text-gray-700 dark:text-gray-200 mb-3">{pageTitle}</h1>
 
                 {/* 中间区域：移动端 = Open App 按钮，PC 端 = 二维码 */}
                 {isMobile ? (
                     <>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">Tap below to open in the Receiptap app.</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">Tap below to open in the Portalflow app.</p>
                         <a
                             href={deepLinkUrl || DEEP_LINK_SCHEME}
                             className="inline-flex items-center justify-center w-full bg-gradient-to-r from-[#6C5CE7] to-[#A29BFE] text-white px-8 py-3 rounded-xl font-medium shadow-lg hover:opacity-95 active:scale-[0.98] transition-all mb-4"

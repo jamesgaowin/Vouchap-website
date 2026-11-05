@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Terms of Service | Receiptap",
-    description: "Terms of Service for Receiptap",
+    title: "Terms of Service | Portalflow",
+    description: "Terms of Service for Portalflow",
 };
 
 export default function TermsOfService() {
@@ -14,7 +14,7 @@ export default function TermsOfService() {
             <div className="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-xl mb-12 border border-purple-100 dark:border-purple-800">
                 <h2 className="text-lg font-bold mb-2 text-purple-800 dark:text-purple-300">Key Highlights</h2>
                 <ul className="list-disc pl-5 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                    <li><strong>What Receiptap is:</strong> A platform for receipt tracking, firm–client collaboration, and tax-filing workflows. It is a tool to assist with record-keeping and document collection, not a substitute for professional accounting or tax advice.</li>
+                    <li><strong>What Portalflow is:</strong> A platform for receipt tracking, firm–client collaboration, and tax-filing workflows. It is a tool to assist with record-keeping and document collection, not a substitute for professional accounting or tax advice.</li>
                     <li><strong>Your responsibility:</strong> You must verify the accuracy of data extracted by our AI (e.g. receipt amounts) before using it for tax, accounting, or reporting.</li>
                     <li><strong>Data ownership:</strong> You keep ownership of your data. We process it only to provide the Service.</li>
                     <li><strong>Termination:</strong> We may terminate access for breach. For other terminations we will give advance notice where reasonable so you can export your data.</li>
@@ -25,14 +25,14 @@ export default function TermsOfService() {
                 <section className="mb-10">
                     <h2 className="text-2xl font-bold mb-4">1. Acceptance of Terms</h2>
                     <p>
-                        By accessing or using the Receiptap mobile application, web application, and related services (the “Service”), you agree to these Terms of Service. The Service is provided by <strong>Adaven Consulting, Inc.</strong> (“Adaven,” “we,” “us”), a corporation in Manitoba, Canada. If you use the Service on behalf of an organization (e.g. a firm), you represent that you have authority to bind that organization to these terms.
+                        By accessing or using the Portalflow mobile application, web application, and related services (the “Service”), you agree to these Terms of Service. The Service is provided by <strong>Adaven Consulting, Inc.</strong> (“Adaven,” “we,” “us”), a corporation in Manitoba, Canada. If you use the Service on behalf of an organization (e.g. a firm), you represent that you have authority to bind that organization to these terms.
                     </p>
                 </section>
 
                 <section className="mb-10">
                     <h2 className="text-2xl font-bold mb-4">2. Description of the Service</h2>
                     <p className="mb-4">
-                        Receiptap provides:
+                        Portalflow provides:
                     </p>
                     <ul className="list-disc pl-6 mb-4 space-y-2">
                         <li><strong>Receipt and document handling:</strong> Upload receipts and documents; we use OCR and AI to extract and categorize data to help you track income and expenses.</li>
@@ -89,7 +89,7 @@ export default function TermsOfService() {
                     <h2 className="text-2xl font-bold mb-4">6. Intellectual Property & Data Ownership</h2>
                     <ul className="list-disc pl-6 space-y-2">
                         <li><strong>Your data:</strong> You retain ownership of the receipts, documents, and other content you upload (“User Content”). You grant Adaven a limited license to process, store, and display User Content only as needed to provide the Service to you and, where applicable, to other users you have linked (e.g. your firm or your clients).</li>
-                        <li><strong>Our IP:</strong> Adaven retains all rights in the Receiptap platform (software, design, algorithms, and aggregated or anonymized usage data).</li>
+                        <li><strong>Our IP:</strong> Adaven retains all rights in the Portalflow platform (software, design, algorithms, and aggregated or anonymized usage data).</li>
                     </ul>
                 </section>
 
