@@ -113,7 +113,7 @@ function ConfirmContent() {
                 <div className="flex items-center justify-center gap-2 mb-2">
                     <div className="w-[3.75rem] h-[3.75rem] rounded-xl bg-gradient-to-tr from-purple-600 to-blue-600 p-0.5 shadow flex-shrink-0">
                         <div className="w-full h-full bg-white dark:bg-gray-900 rounded-[10px] flex items-center justify-center overflow-hidden">
-                            <Image src="/logo.png?v=20261104" alt="Receiptap" width={60} height={60} className="w-full h-full object-contain" />
+                            <Image src="/logo.png?v=20261104" alt="Receiptap" width={60} height={60} className="h-full w-full rounded-[22%] object-cover" />
                         </div>
                     </div>
                     <span className="text-lg font-bold font-poppins tracking-tight text-gray-900 dark:text-white">Receiptap</span>

@@ -109,7 +109,7 @@ export default function ShowcaseSlides() {
                                         alt="Receiptap"
                                         width={192}
                                         height={192}
-                                        className="h-[6.375rem] w-auto shrink-0 object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:h-[7.125rem] lg:h-[7.875rem]"
+                                        className="h-[6.375rem] w-[6.375rem] shrink-0 rounded-[22%] object-cover drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:h-[7.125rem] sm:w-[7.125rem] lg:h-[7.875rem] lg:w-[7.875rem]"
                                         priority
                                     />
                                     <span
@@ -285,7 +285,7 @@ function ShowcaseTripleStack() {
                             alt="Receiptap"
                             width={192}
                             height={192}
-                            className="h-[2.4375rem] w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-[2.85rem] lg:h-[3.15rem]"
+                            className="h-[2.4375rem] w-[2.4375rem] shrink-0 rounded-[22%] object-cover drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:h-[2.85rem] sm:w-[2.85rem] lg:h-[3.15rem] lg:w-[3.15rem]"
                         />
                         <span
                             className="font-poppins font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-[#c4b5fd] to-[#7c3aed]"

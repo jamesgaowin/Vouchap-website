@@ -204,7 +204,7 @@ function ClientJoinContent() {
               alt={firmName}
               width={64}
               height={64}
-              className="w-full h-full object-cover"
+              className="h-full w-full rounded-[22%] object-cover"
             />
           </div>
           {/* Firm 名称凸显：下划线贴近文本，两端加长 */}

@@ -15,7 +15,7 @@ export default function Navbar() {
                         alt="Receiptap Logo"
                         width={80}
                         height={80}
-                        className="h-[3.75rem] w-[3.75rem] shrink-0 object-contain object-center"
+                        className="h-[3.75rem] w-[3.75rem] shrink-0 rounded-[22%] object-cover object-center"
                         priority
                     />
                     <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">

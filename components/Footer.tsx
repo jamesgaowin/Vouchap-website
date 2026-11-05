@@ -55,7 +55,7 @@ export default function Footer() {
                                 alt="Receiptap"
                                 width={56}
                                 height={56}
-                                className="h-12 w-12 object-contain shrink-0"
+                                className="h-12 w-12 shrink-0 rounded-[22%] object-cover"
                             />
                             <span className="text-2xl font-bold font-poppins tracking-tight text-gray-900 dark:text-white">
                                 Receiptap
