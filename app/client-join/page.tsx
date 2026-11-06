@@ -8,33 +8,13 @@ import { createClient } from "@supabase/supabase-js";
 const PLATFORM_BASE = "https://portalflow.aim.link";
 
 // Web 端：Client 邀请流程的实际入口路径，可通过环境变量覆盖
-const WEB_CLIENT_SETUP_PATH =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_WEB_CLIENT_SETUP_PATH) ||
-  "/auth/setup";
+const WEB_CLIENT_SETUP_PATH = "/portal/join";
 
-// App 端：深链。环境变量可填 receiptap 或 receiptap://invite
-const _rawScheme =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_CLIENT_DEEP_LINK_SCHEME) || "";
-const APP_DEEP_LINK_SCHEME = !_rawScheme
-  ? "receiptap://invite"
-  : _rawScheme.includes("://")
-    ? _rawScheme
-    : `${_rawScheme}://invite`;
-
-// Supabase：用于在落地页实时校验邀请是否仍然有效（is_active、未过期、未达人数上限）
 const SUPABASE_URL =
   typeof process !== "undefined" ? process.env.NEXT_PUBLIC_SUPABASE_URL : undefined;
 const SUPABASE_ANON_KEY =
   typeof process !== "undefined" ? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY : undefined;
 
-// App Store / Google Play：构建时从 NEXT_PUBLIC_* 内联。本地测试请在 .env.local 中配置并重启 dev server (npm run dev)
-const APP_STORE_URL =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
-  "https://apps.apple.com/us/app/receiptap/id6758536342";
-
-const PLAY_STORE_URL =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
-  "https://play.google.com/store/apps/details?id=com.vouchap.app";
 
 type InviteStatus = "unknown" | "valid" | "invalid";
 
@@ -50,148 +30,42 @@ function ClientJoinContent() {
 
   // 邀请链接一定来自 firm，无参数时用通用称呼确保标题始终打出 firm 名称
   const firmName = firmNameParam.trim() || "Your tax firm";
-
-  const [isMobile, setIsMobile] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [inviteStatus, setInviteStatus] = useState<InviteStatus>("unknown");
-  const [storeQrModal, setStoreQrModal] = useState<"appstore" | "playstore" | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (typeof navigator === "undefined") return;
-    const ua = navigator.userAgent || (navigator as any).vendor || (window as any).opera;
-    setIsMobile(/android|iphone|ipad|ipod/i.test(ua));
-  }, []);
-
-  // 校验邀请是否仍然有效：通过 Supabase RPC firm_get_client_invite_info，
-  // 与 App 端 auth/setup 使用的逻辑保持一致
   useEffect(() => {
     const trimmed = token.trim();
-
-    // 无 token 视为失效邀请
     if (!trimmed) {
       setInviteStatus("invalid");
       return;
     }
-
-    // 若未配置 Supabase 环境变量，则不做远程校验，回退为「始终视为有效」
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
       setInviteStatus("valid");
       return;
     }
-
     let cancelled = false;
     const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
     (async () => {
       try {
         const { data, error } = await client.rpc("provider_get_consumer_invite_info", {
           p_token: trimmed,
         });
-
         if (cancelled) return;
-
         const rows = Array.isArray(data) ? data : data ? [data] : [];
-        if (error || rows.length === 0) {
-          setInviteStatus("invalid");
-        } else {
-          setInviteStatus("valid");
-        }
+        setInviteStatus(error || rows.length === 0 ? "invalid" : "valid");
       } catch {
-        if (!cancelled) {
-          setInviteStatus("invalid");
-        }
+        if (!cancelled) setInviteStatus("invalid");
       }
     })();
-
     return () => {
       cancelled = true;
     };
   }, [token]);
 
-  const deepLinkUrl =
-    token.trim().length > 0
-      ? `${APP_DEEP_LINK_SCHEME}?token=${encodeURIComponent(token.trim())}`
-      : APP_DEEP_LINK_SCHEME;
-
-  // No auto-redirect: user taps "Open App" or "Continue in web Platform" to proceed.
-
   const openInWebApp = () => {
-    const base = PLATFORM_BASE.replace(/\/$/, "");
     const query = token.trim().length > 0 ? `?token=${encodeURIComponent(token.trim())}` : "";
-    window.location.href = `${base}${WEB_CLIENT_SETUP_PATH}${query}`;
+    window.location.href = `${PLATFORM_BASE}${WEB_CLIENT_SETUP_PATH}${query}`;
   };
 
-  // 二维码：编码深链，扫码在手机端打开 App（与 auth/confirm 一致）
-  const qrCodeUrl = deepLinkUrl
-    ? `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(deepLinkUrl)}`
-    : "";
-
-  // Web 端：应用市场链接的二维码，点击下载按钮时浮层展示，扫码设备直达商店
-  const appStoreQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(APP_STORE_URL)}`;
-  const playStoreQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(PLAY_STORE_URL)}`;
-
-  const storeButtonClass = "inline-flex h-8 w-[7.25rem] bg-black text-white px-3 rounded-lg items-center justify-center gap-1.5 text-xs font-medium";
-  // Web 端（!isMobile）：点击弹出商店链接二维码浮层；移动端：直接跳转商店
-  const appStoreButton = isMobile ? (
-    <a
-      href={APP_STORE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="opacity-90 hover:opacity-100 transition-all block"
-    >
-      <span className={storeButtonClass}>
-        <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-        </svg>
-        App Store
-      </span>
-    </a>
-  ) : (
-    <button
-      type="button"
-      onClick={() => setStoreQrModal("appstore")}
-      className="opacity-90 hover:opacity-100 transition-all block text-left"
-    >
-      <span className={storeButtonClass}>
-        <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-        </svg>
-        App Store
-      </span>
-    </button>
-  );
-  const playStoreButton = isMobile ? (
-    <a
-      href={PLAY_STORE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="opacity-90 hover:opacity-100 transition-all block"
-    >
-      <span className={storeButtonClass}>
-        <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z" />
-        </svg>
-        Google Play
-      </span>
-    </a>
-  ) : (
-    <button
-      type="button"
-      onClick={() => setStoreQrModal("playstore")}
-      className="opacity-90 hover:opacity-100 transition-all block text-left"
-    >
-      <span className={storeButtonClass}>
-        <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z" />
-        </svg>
-        Google Play
-      </span>
-    </button>
-  );
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 py-6">
@@ -232,73 +106,13 @@ function ClientJoinContent() {
                 </p>
               </div>
             ) : (
-              !isMobile && (
-                <button
-                  type="button"
-                  onClick={openInWebApp}
-                  className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm mb-3"
-                >
-                  Continue in web Platform
-                </button>
-              )
-            )}
-            {isMobile ? (
-              inviteStatus === "invalid" ? (
-                <div className="flex flex-col gap-1.5">
-                  <p className="text-xs text-slate-600 text-center font-medium">
-                    You can still download the Receiptap app below.
-                  </p>
-                  <div className="flex justify-center gap-2 mt-1">
-                    {appStoreButton}
-                    {playStoreButton}
-                  </div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-1.5">
-                  <a
-                    href={deepLinkUrl}
-                    className="inline-flex items-center justify-center w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg hover:opacity-95 active:scale-[0.98] transition-all"
-                  >
-                    Open App
-                  </a>
-                  <div className="flex justify-center gap-2 mt-1">
-                    {appStoreButton}
-                    {playStoreButton}
-                  </div>
-                </div>
-              )
-            ) : inviteStatus === "invalid" ? (
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex justify-center gap-2 mt-1">
-                  {appStoreButton}
-                  {playStoreButton}
-                </div>
-              </div>
-            ) : (
-              <>
-                <p className="text-xs text-slate-500 mb-1.5">Prefer mobile? Scan to open in App</p>
-                <div className="flex justify-center">
-                  <div className="flex items-center gap-2">
-                    <div className="bg-white p-1.5 rounded-xl border border-slate-100 flex-shrink-0">
-                      {deepLinkUrl ? (
-                        <img
-                          src={qrCodeUrl}
-                          alt="Scan to open in app"
-                          width={140}
-                          height={140}
-                          className="rounded-lg"
-                        />
-                      ) : (
-                        <div className="w-[140px] h-[140px] bg-slate-100 animate-pulse rounded-lg" />
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-2 flex-shrink-0">
-                      {appStoreButton}
-                      {playStoreButton}
-                    </div>
-                  </div>
-                </div>
-              </>
+              <button
+                type="button"
+                onClick={openInWebApp}
+                className="w-full bg-slate-900 hover:bg-slate-950 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm mb-3"
+              >
+                Continue
+              </button>
             )}
           </div>
 
@@ -342,33 +156,6 @@ function ClientJoinContent() {
           powered by Portalflow.
         </p>
       </footer>
-
-      {/* 浮层：不影响排版，点击其他区域收起，无关闭按钮 */}
-      {storeQrModal && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center p-4"
-          onClick={() => setStoreQrModal(null)}
-          role="presentation"
-        >
-          <div
-            className="p-3 rounded-xl border border-slate-200 bg-slate-50 shadow-lg flex flex-col items-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="text-xs font-medium text-slate-700 mb-2">
-              {storeQrModal === "appstore"
-                ? "Scan and go to App Store"
-                : "Scan and go to Google Play"}
-            </p>
-            <img
-              src={storeQrModal === "appstore" ? appStoreQrUrl : playStoreQrUrl}
-              alt={storeQrModal === "appstore" ? "App Store" : "Google Play"}
-              width={140}
-              height={140}
-              className="rounded-lg border border-slate-200 bg-white"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
