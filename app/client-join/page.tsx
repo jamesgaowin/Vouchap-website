@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 
-const PLATFORM_BASE = "https://portalflow.pages.dev";
+const PLATFORM_BASE = "https://portalflow.aim.link";
 
 // Web 端：Client 邀请流程的实际入口路径，可通过环境变量覆盖
 const WEB_CLIENT_SETUP_PATH =
