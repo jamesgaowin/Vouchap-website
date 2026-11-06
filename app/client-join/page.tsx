@@ -5,11 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 
-const PLATFORM_BASE =
-  (typeof process !== "undefined" && process.env.NEXT_PUBLIC_WEB_APP_URL
-    ? process.env.NEXT_PUBLIC_WEB_APP_URL
-    : "https://platform.vouchap.com"
-  ).replace(/\/$/, "");
+const PLATFORM_BASE = "https://portalflow.pages.dev";
 
 // Web 端：Client 邀请流程的实际入口路径，可通过环境变量覆盖
 const WEB_CLIENT_SETUP_PATH =
@@ -92,7 +88,7 @@ function ClientJoinContent() {
 
     (async () => {
       try {
-        const { data, error } = await client.rpc("firm_get_client_invite_info", {
+        const { data, error } = await client.rpc("provider_get_consumer_invite_info", {
           p_token: trimmed,
         });
 
