@@ -10,16 +10,16 @@ const WEB_APP_BASE =
         ? process.env.NEXT_PUBLIC_WEB_APP_URL.replace(/\/$/, "")
         : "https://platform.vouchap.com";
 const WEB_APP_AUTH_CONFIRM = `${WEB_APP_BASE}/auth/confirm`;
-const DEEP_LINK_SCHEME = "vouchap://auth/confirm";
+const DEEP_LINK_SCHEME = "receiptap://auth/confirm";
 
 // App Store / Google Play：与 client-join 保持一致，供下载按钮和二维码复用
 const APP_STORE_URL =
     (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
-    "https://apps.apple.com/app/vouchap";
+    "https://apps.apple.com/us/app/receiptap/id6758536342";
 
 const PLAY_STORE_URL =
     (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
-    "https://play.google.com/store/apps";
+    "https://play.google.com/store/apps/details?id=com.vouchap.app";
 
 function ConfirmContent() {
     const [params, setParams] = useState<Record<string, string>>({});
@@ -71,7 +71,7 @@ function ConfirmContent() {
         window.location.href = getPlatformConfirmUrl();
     };
 
-    // 二维码：编码 vouchap:// 深链，扫码在手机端打开 Portalflow 应用
+    // 二维码：编码 receiptap:// 深链，扫码打开已安装的 Receiptap
     const qrCodeUrl = deepLinkUrl
         ? `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(deepLinkUrl)}`
         : "";
@@ -123,7 +123,7 @@ function ConfirmContent() {
                 {/* 中间区域：移动端 = Open App 按钮，PC 端 = 二维码 */}
                 {isMobile ? (
                     <>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">Tap below to open in the Portalflow app.</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">Tap below to open in the Receiptap app.</p>
                         <a
                             href={deepLinkUrl || DEEP_LINK_SCHEME}
                             className="inline-flex items-center justify-center w-full bg-gradient-to-r from-[#6C5CE7] to-[#A29BFE] text-white px-8 py-3 rounded-xl font-medium shadow-lg hover:opacity-95 active:scale-[0.98] transition-all mb-4"

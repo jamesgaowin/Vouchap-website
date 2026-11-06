@@ -16,11 +16,14 @@ const WEB_CLIENT_SETUP_PATH =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_WEB_CLIENT_SETUP_PATH) ||
   "/auth/setup";
 
-// App 端：深链完整 scheme（如 vouchap://invite）。若环境变量只填 vouchap，则自动补全为 vouchap://invite
+// App 端：深链。环境变量可填 receiptap 或 receiptap://invite
 const _rawScheme =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_CLIENT_DEEP_LINK_SCHEME) || "";
-const APP_DEEP_LINK_SCHEME =
-  _rawScheme && _rawScheme.includes("://") ? _rawScheme : "vouchap://invite";
+const APP_DEEP_LINK_SCHEME = !_rawScheme
+  ? "receiptap://invite"
+  : _rawScheme.includes("://")
+    ? _rawScheme
+    : `${_rawScheme}://invite`;
 
 // Supabase：用于在落地页实时校验邀请是否仍然有效（is_active、未过期、未达人数上限）
 const SUPABASE_URL =
@@ -31,11 +34,11 @@ const SUPABASE_ANON_KEY =
 // App Store / Google Play：构建时从 NEXT_PUBLIC_* 内联。本地测试请在 .env.local 中配置并重启 dev server (npm run dev)
 const APP_STORE_URL =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_APP_STORE_URL) ||
-  "https://apps.apple.com/app/vouchap";
+  "https://apps.apple.com/us/app/receiptap/id6758536342";
 
 const PLAY_STORE_URL =
   (typeof process !== "undefined" && process.env.NEXT_PUBLIC_PLAY_STORE_URL) ||
-  "https://play.google.com/store/apps";
+  "https://play.google.com/store/apps/details?id=com.vouchap.app";
 
 type InviteStatus = "unknown" | "valid" | "invalid";
 
@@ -247,7 +250,7 @@ function ClientJoinContent() {
               inviteStatus === "invalid" ? (
                 <div className="flex flex-col gap-1.5">
                   <p className="text-xs text-slate-600 text-center font-medium">
-                    You can still download the Portalflow app below.
+                    You can still download the Receiptap app below.
                   </p>
                   <div className="flex justify-center gap-2 mt-1">
                     {appStoreButton}
