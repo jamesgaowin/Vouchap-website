@@ -50,7 +50,7 @@ function ClientJoinContent() {
     searchParams.get("firm_name") ||
     searchParams.get("firm") ||
     "";
-  const firmLogo = searchParams.get("logo") || "/logo.png?v=20261105";
+  const firmLogo = searchParams.get("logo") || "/logo.png?v=20261106";
 
   // 邀请链接一定来自 firm，无参数时用通用称呼确保标题始终打出 firm 名称
   const firmName = firmNameParam.trim() || "Your tax firm";

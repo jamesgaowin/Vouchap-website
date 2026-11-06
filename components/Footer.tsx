@@ -51,7 +51,7 @@ export default function Footer() {
                     <div className="mb-0 flex flex-col items-center md:items-start">
                         <Link href="/showcase" className="inline-flex items-center gap-3">
                             <Image
-                                src="/logo.png?v=20261105"
+                                src="/logo.png?v=20261106"
                                 alt="Portalflow"
                                 width={56}
                                 height={56}

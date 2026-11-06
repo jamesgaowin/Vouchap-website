@@ -22,10 +22,10 @@ export const metadata: Metadata = {
     icons: {
         icon: [
             { url: '/favicon.ico', sizes: 'any' },
-            { url: '/logo.png?v=20261105', type: 'image/png' },
+            { url: '/logo.png?v=20261106', type: 'image/png' },
         ],
         shortcut: '/favicon.ico',
-        apple: '/logo.png?v=20261105',
+        apple: '/logo.png?v=20261106',
     },
 };
 

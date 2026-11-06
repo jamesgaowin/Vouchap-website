@@ -11,7 +11,7 @@ export default function Navbar() {
             <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between px-6">
                 <Link href="/" className="flex items-center gap-3">
                     <Image
-                        src="/logo.png?v=20261105"
+                        src="/logo.png?v=20261106"
                         alt="Portalflow Logo"
                         width={80}
                         height={80}

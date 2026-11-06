@@ -12,7 +12,7 @@ const img = (path: string) => `/vouchap_landing_assets/${path}?v=${V}`;
 
 /** `public/logo.png` — transparent PNG, no background fill in layout. Bump cache when file is replaced. */
 const VOUCHAP_LOGO_MARK = "/logo.png";
-const VOUCHAP_LOGO_V = "20261105";
+const VOUCHAP_LOGO_V = "20261106";
 
 /** Poster QR — scan to open mail client for jamesgao@aim.link */
 const SHOWCASE_QR_MAILTO = "mailto:jamesgao@aim.link";
