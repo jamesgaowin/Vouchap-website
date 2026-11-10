@@ -34,7 +34,7 @@ export default function Footer() {
                                     Built on aim.link
                                 </div>
                                 <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                                    Portalflow is the firm and client workspace on aim.link. Receiptap is its standalone bookkeeping app.
+                                    Portalflow is the firm and client workspace on aim.link. Vouchap is its standalone bookkeeping app.
                                 </p>
                             </div>
                         </div>
