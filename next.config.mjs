@@ -23,6 +23,20 @@ const nextConfig = {
             },
         ];
     },
+    async redirects() {
+        return [
+            {
+                source: '/privacy',
+                destination: 'https://www.aim.link/privacy',
+                permanent: true,
+            },
+            {
+                source: '/terms',
+                destination: 'https://www.aim.link/terms',
+                permanent: true,
+            },
+        ];
+    },
 };
 
 export default nextConfig;

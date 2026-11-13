@@ -67,8 +67,8 @@ export default function Footer() {
                         <SocialLinks />
                         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
                             <Link href="/help" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Help</Link>
-                            <Link href="/privacy" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Privacy</Link>
-                            <Link href="/terms" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Terms</Link>
+                            <a href="https://www.aim.link/privacy" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Privacy</a>
+                            <a href="https://www.aim.link/terms" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">Terms</a>
                             <Link href="/contact" className="hover:text-[#7C3AED] dark:hover:text-white transition-colors">Contact</Link>
                         </div>
                     </div>
